@@ -1,0 +1,242 @@
+{
+  "name": "t7_rand_02",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7702): step, side, holes, holes, slot",
+  "step": "step/t7_rand_02.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 74.12436296,
+        "W": 39.527728853,
+        "H": 17.336972899
+      },
+      "origin": [
+        152.510381479,
+        -60.5009883,
+        -49.884919268
+      ]
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "note": "stepped band on +X end",
+      "dims": {
+        "L": 22.862193664,
+        "depth": 5.444657078
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "-X",
+      "profile": "rect",
+      "dims": {
+        "W": 7.332084825,
+        "H": 12.629379415999999,
+        "depth": 11.62541745
+      },
+      "open_top": true
+    },
+    {
+      "type": "skipped",
+      "kind": "holes",
+      "why": "no room for hole pattern"
+    },
+    {
+      "pattern": "linear 3",
+      "pitch": 7.189847972,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 3.400205949,
+        "D2": 1.521929833,
+        "depth": 17.336972899
+      },
+      "extent": "through",
+      "n": 3
+    },
+    {
+      "pattern": "linear 3",
+      "pitch": 11.795172644,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 1.6,
+        "D2": 6.830374783,
+        "depth": 2.030821446
+      },
+      "extent": "blind",
+      "n": 3
+    },
+    {
+      "type": "Pocket",
+      "profile": "obround",
+      "dims": {
+        "L": 24.859953335,
+        "W": 4.574732889,
+        "depth": 10.514553467
+      },
+      "extent": "blind",
+      "center": [
+        173.9847052205,
+        -46.9751720595
+      ]
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 74.12436296,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 39.527728853,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 17.336972899,
+      "alt": []
+    },
+    {
+      "name": "StepL",
+      "value": 22.862193664,
+      "alt": [
+        51.262169295999996
+      ]
+    },
+    {
+      "name": "StepDepth",
+      "value": 5.444657078,
+      "alt": [
+        11.892315821
+      ]
+    },
+    {
+      "name": "SideW",
+      "value": 7.332084825,
+      "alt": []
+    },
+    {
+      "name": "SideDepth",
+      "value": 11.62541745,
+      "alt": []
+    },
+    {
+      "name": "HoleD3.4",
+      "value": 3.400205949,
+      "alt": [
+        1.7001029745
+      ]
+    },
+    {
+      "name": "HoleD1.52",
+      "value": 1.521929833,
+      "alt": [
+        0.7609649165
+      ]
+    },
+    {
+      "name": "HolePitch",
+      "value": 7.189847972,
+      "alt": []
+    },
+    {
+      "name": "HoleD1.6",
+      "value": 1.6,
+      "alt": [
+        0.8
+      ]
+    },
+    {
+      "name": "HoleD6.83",
+      "value": 6.830374783,
+      "alt": [
+        3.4151873915
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 2.030821446,
+      "alt": [
+        15.306151452999998
+      ]
+    },
+    {
+      "name": "HolePitch",
+      "value": 11.795172644,
+      "alt": []
+    },
+    {
+      "name": "SlotW",
+      "value": 4.574732889,
+      "alt": [
+        2.2873664445
+      ]
+    },
+    {
+      "name": "SlotL",
+      "value": 24.859953335,
+      "alt": [
+        20.285220446
+      ]
+    },
+    {
+      "name": "SlotDepth",
+      "value": 10.514553467,
+      "alt": [
+        6.8224194319999985
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": 152.510381479,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": -60.5009883,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": -49.884919268,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 43222.43446799868,
+  "area": 10900.403149188263,
+  "bbox": [
+    152.510381479,
+    -60.5009883,
+    -49.884919268,
+    226.634744439,
+    -20.973259447,
+    -32.547946369
+  ],
+  "bbox_size": [
+    74.12436296000001,
+    39.527728853,
+    17.336972898999996
+  ],
+  "n_faces": 26,
+  "n_edges": 61,
+  "faces_by_type": {
+    "Cylinder": 8,
+    "Plane": 18
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 5.050125730125488e-16,
+  "built_volume": 43222.43446799866,
+  "seed": 7702,
+  "n_random_features": 5
+}

@@ -16,6 +16,11 @@ C = Sketcher.Constraint
 H_AXIS, V_AXIS, ROOT = -1, -2, -1
 
 
+def fmt_shift(v):
+    from .naming import fmt_num
+    return f"{fmt_num(v)}mm"
+
+
 class SketchResult:
     def __init__(self):
         self.dims = []          # (constraint name, alias)
@@ -28,6 +33,10 @@ class SketchResult:
 class SketchBuilder:
     def __init__(self, sk, dims, prefix, axis, tol_ang=1e-7, revolve_axis=None):
         self.revolve_axis = revolve_axis   # 'H_Axis' / 'V_Axis' for turned half-profiles
+        self.nearest = None                # callable(global_axis, value) -> (coord, expr) | None
+        self.overcut_alias = None
+        self.overcut = 0.0
+        self.local_shift = (0.0, 0.0)      # global = local + shift (in-plane attachment offset)
         self.sym_axes = set()
         self.sk, self.dims, self.prefix, self.axis = sk, dims, prefix, axis
         self.ua, self.va = FRAME_UV_AXES[axis]
@@ -63,10 +72,12 @@ class SketchBuilder:
         self.dof = dof
         return idx
 
-    def add_dim(self, c, base, value, desc, unit="mm"):
+    def add_dim(self, c, base, value, desc, unit="mm", tmpl=None):
+        """tmpl: None -> 'Dims.<alias>'; a string containing '{alias}'; or a fixed expression
+        (no '{alias}': no alias is created)."""
         idx = self.try_add(c)
         if idx is not None:
-            self.named.append((idx, base, value, unit, desc))
+            self.named.append((idx, base, value, unit, desc, tmpl))
         return idx
 
     # ---------------------------------------------------------- geometry
@@ -298,11 +309,42 @@ class SketchBuilder:
             return False
         lines = sorted([(s.length(), s, g) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"],
                        key=lambda t: (0 if spans_axis(t[1]) else 1, t[0]))
+        arc_ends = set()
+        for ids in self.geo:
+            n = len(ids)
+            for i in range(n):
+                s_, g_, sp_, ep_ = ids[i]
+                t_, h_, tsp_, tep_ = ids[(i + 1) % n]
+                if s_.kind == "arc" or t_.kind == "arc":
+                    arc_ends.add((g_, ep_)); arc_ends.add((h_, tsp_))
+        line_pos = {g: (sp, ep) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"}
+        # slanted edges joining two perpendicular lines are widths (e.g. a notch at an angle)
+        width_edges = set()
+        for ids in self.geo:
+            n = len(ids)
+            for i in range(n):
+                s0, g0 = ids[i - 1][0], ids[i - 1][1]
+                s1, g1 = ids[i][0], ids[i][1]
+                s2 = ids[(i + 1) % n][0]
+                if s1.kind == s0.kind == s2.kind == "line" and n >= 4:
+                    d1 = (s1.p1[0] - s1.p0[0], s1.p1[1] - s1.p0[1])
+                    ok = True
+                    for t in (s0, s2):
+                        dt = (t.p1[0] - t.p0[0], t.p1[1] - t.p0[1])
+                        c = abs(d1[0] * dt[0] + d1[1] * dt[1]) / (math.hypot(*d1) * math.hypot(*dt))
+                        ok = ok and c < 1e-7
+                    if ok:
+                        width_edges.add(g1)
         for _, s, g in lines:
             if self.dof == 0:
                 return
             dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
             L = math.hypot(dx, dy)
+            sp_, ep_ = line_pos[g]
+            if (g, sp_) in arc_ends or (g, ep_) in arc_ends:
+                continue    # its length is implied by the arcs: no chained totals (review M5)
+            if abs(dy) > 1e-4 * L and abs(dx) > 1e-4 * L and g not in width_edges:
+                continue    # slanted: its end points get positions instead
             name = f"{p}Edge{self.n_line + 1}"
             if abs(dy) <= 1e-4 * L:
                 a, b = (1, 2) if s.p1[0] >= s.p0[0] else (2, 1)
@@ -314,19 +356,6 @@ class SketchBuilder:
                 ok = self.add_dim(C("Distance", g, L), name, L, "edge length")
             if ok is not None:
                 self.n_line += 1
-        # angles of slanted lines
-        for ids in self.geo:
-            for s, g, sp, ep in ids:
-                if self.dof == 0:
-                    return
-                if s.kind != "line":
-                    continue
-                dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
-                L = math.hypot(dx, dy)
-                if abs(dy) > 1e-4 * L and abs(dx) > 1e-4 * L:
-                    a = math.atan2(dy, dx)
-                    self.n_ang += 1
-                    self.add_dim(C("Angle", g, a), f"{p}Angle{self.n_ang}", deg(a), "edge angle", unit="deg")
         # positions: centres first, then vertices nearest the origin
         cand = sorted(self.points, key=lambda q: (0 if q[3] == "center" else 1, abs(q[2][0]) + abs(q[2][1])))
         self._positions(cand)
@@ -400,15 +429,45 @@ class SketchBuilder:
 
     def _positions(self, cand):
         p = self.prefix
-        for g, pos, xy, kind in cand:
-            if self.dof == 0:
-                return
-            for i, (cname, ax, axis_id) in enumerate((("DistanceX", self.ua, V_AXIS), ("DistanceY", self.va, H_AXIS))):
+        for i, (cname, ax, axis_id) in enumerate((("DistanceX", self.ua, V_AXIS), ("DistanceY", self.va, H_AXIS))):
+            shift = self.local_shift[i]
+
+            def lv(q):
+                if self.nearest is None:
+                    return None
+                return self.nearest(ax, q[2][i] + shift)
+            # prefer the point that sits closest to a known level (stock edge, earlier feature)
+            def dist(q):
+                r = lv(q)
+                if not r:
+                    return 1e9
+                d = abs(q[2][i] + shift - r[0])
+                return 0.0 if (self.overcut_alias and abs(d - self.overcut) < 1e-9) else d
+            order = sorted(cand, key=lambda q: (dist(q),
+                                                0 if q[3] == "center" else 1, abs(q[2][i])))
+            for q in order:
                 if self.dof == 0:
                     return
+                g, pos, xy, kind = q
                 val = xy[i]
-                if abs(val) < 1e-9:
+                ref = lv(q)
+                if abs(val) < 1e-9 and (ref is None or abs(ref[0] - shift) < 1e-9):
                     self.try_add(C("PointOnObject", g, pos, axis_id))
+                    continue
+                if ref is not None and ref[1] != "0":
+                    c, e = ref
+                    e_loc = e if abs(shift) < 1e-12 else f"{e} - ({fmt_shift(shift)})"
+                    off = val + shift - c
+                    if abs(off) < 1e-9:
+                        self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val,
+                                     f"position along {ax} (on a known level)", tmpl=e_loc)
+                    elif self.overcut_alias and abs(abs(off) - self.overcut) < 1e-9:
+                        sg = "+" if off > 0 else "-"
+                        self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val,
+                                     "open side past the stock boundary", tmpl=f"{e_loc} {sg} Dims.{self.overcut_alias}")
+                    else:
+                        self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}Off{ax}", off,
+                                     f"offset along {ax} from a related edge", tmpl=e_loc + " + Dims.{alias}")
                 else:
                     self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val, f"position along {ax}")
 
@@ -449,13 +508,21 @@ class SketchBuilder:
         self._dims(groups)
         sk = self.sk
         # name constraints and bind them to Dims
-        for idx, base, value, unit, desc in self.named:
-            alias = self.dims.add(base, value, desc, unit=unit)
+        nref = 0
+        for idx, base, value, unit, desc, tmpl in self.named:
+            if tmpl is not None and "{alias}" not in tmpl:
+                nref += 1
+                name = f"{self.prefix}Ref{nref}"
+                expr = tmpl
+            else:
+                alias = self.dims.add(base, value, desc, unit=unit)
+                name = alias
+                expr = f"Dims.{alias}" if tmpl is None else tmpl.replace("{alias}", alias)
             try:
-                sk.renameConstraint(idx, alias)
+                sk.renameConstraint(idx, name)
             except Exception:
                 pass
-            res.dims.append((alias, alias))
+            res.dims.append((name, expr, idx))
         sk.solve()
         res.dof = sk.DoF
         res.n_constraints = sk.ConstraintCount
@@ -466,5 +533,32 @@ class SketchBuilder:
         return res
 
     def bind_expressions(self, res):
-        for name, alias in res.dims:
-            self.sk.setExpression(f"Constraints.{name}", f"Dims.{alias}")
+        for name, expr, idx in res.dims:
+            self.sk.setExpression(f"Constraints.{name}", expr)
+
+    def coordinate_levels(self, res):
+        """[(global axis, value, expression)] for every derivable point coordinate."""
+        from .coords import derive
+        kinds = {}
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                kinds[g] = s.kind
+        expr_of = {idx: expr for name, expr, idx in res.dims}
+        try:
+            d = derive(self.sk, expr_of, kinds)
+        except Exception:
+            return []
+        out = []
+        for (g, pos), (eu, ev) in d.items():
+            try:
+                pt = self.sk.getPoint(g, pos)
+            except Exception:
+                continue
+            for i, (e, ax, val) in enumerate(((eu, self.ua, pt.x), (ev, self.va, pt.y))):
+                if e is None:
+                    continue
+                sh = self.local_shift[i]
+                if abs(sh) > 1e-12:
+                    e = f"{e} + {fmt_shift(sh)}"
+                out.append((ax, val + sh, e))
+        return out

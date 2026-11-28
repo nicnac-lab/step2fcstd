@@ -1,0 +1,105 @@
+{
+  "name": "t7_coaxial_two_dia",
+  "tier": "T7",
+  "description": "Review probe: 40x40x20 block, D20x8 blind hole from top and D10x8 blind hole from bottom, coaxial, 4 mm web",
+  "step": "step/t7_coaxial_two_dia.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 40,
+        "W": 40,
+        "H": 20
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 20,
+        "depth": 8
+      },
+      "face": "+Z"
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 10,
+        "depth": 8
+      },
+      "face": "-Z"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "TopDia",
+      "value": 20.0,
+      "alt": [
+        10.0
+      ]
+    },
+    {
+      "name": "BottomDia",
+      "value": 10.0,
+      "alt": [
+        5.0
+      ]
+    },
+    {
+      "name": "TopDepth",
+      "value": 8.0,
+      "alt": [
+        12.0
+      ]
+    },
+    {
+      "name": "BottomDepth",
+      "value": 8.0,
+      "alt": [
+        12.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 28858.407346410204,
+  "area": 7153.9822368615505,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    40.0,
+    20.0
+  ],
+  "bbox_size": [
+    40.0,
+    40.0,
+    20.0
+  ],
+  "n_faces": 10,
+  "n_edges": 18,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 28858.407346410204
+}

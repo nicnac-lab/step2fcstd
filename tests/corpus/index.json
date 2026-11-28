@@ -203,5 +203,140 @@
     "name": "t6_kindlestand",
     "tier": "T6",
     "description": "Real Plasticity export (HOOPS): 3 touching solids, unrounded dims, BSpline cable-bend bridge that must be flagged or approximated"
+  },
+  {
+    "name": "t7_d2_hole",
+    "tier": "T7",
+    "description": "Review probe: 50x40x6 plate with one D2 hole (OCC offset crash class, H1)"
+  },
+  {
+    "name": "t7_tiny_0p5mm",
+    "tier": "T7",
+    "description": "Review probe: 0.5x0.4x0.2 part with a D0.1 through hole"
+  },
+  {
+    "name": "t7_big_1000mm",
+    "tier": "T7",
+    "description": "Review probe: 1000x600x40 plate, D50 through hole, 300x200x15 open-top pocket (H3 param edit)"
+  },
+  {
+    "name": "t7_two_disjoint",
+    "tier": "T7",
+    "description": "Review probe: two disjoint boxes in one STEP; one Body cannot hold both, so the tool must flag (partial)"
+  },
+  {
+    "name": "t7_edge_touch",
+    "tier": "T7",
+    "description": "Review probe: two 10 mm cubes sharing only an edge (non-manifold); expect clean partial"
+  },
+  {
+    "name": "t7_inch_box",
+    "tier": "T7",
+    "description": "Review probe: STEP in INCH units, 2x1.5x0.5 in with a 0.25 in hole (50.8x38.1x12.7 mm, D6.35)"
+  },
+  {
+    "name": "t7_coaxial_two_dia",
+    "tier": "T7",
+    "description": "Review probe: 40x40x20 block, D20x8 blind hole from top and D10x8 blind hole from bottom, coaxial, 4 mm web"
+  },
+  {
+    "name": "t7_rand_00",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7700): corner_r, step, side"
+  },
+  {
+    "name": "t7_rand_01",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7701): slot, holes"
+  },
+  {
+    "name": "t7_rand_02",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7702): step, side, holes, holes, slot"
+  },
+  {
+    "name": "t7_rand_03",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7703): edge, pocket"
+  },
+  {
+    "name": "t7_rand_04",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7704): step, holes, holes, side"
+  },
+  {
+    "name": "t7_rand_05",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7705): corner_r, cbore, holes, holes, side"
+  },
+  {
+    "name": "t7_rand_06",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7706): pocket, cbore, side, holes, side"
+  },
+  {
+    "name": "t7_rand_07",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7707): corner_r, side"
+  },
+  {
+    "name": "t7_rand_08",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7708): edge, pocket"
+  },
+  {
+    "name": "t7_rand_09",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7709): corner_r, edge, side, pocket, holes"
+  },
+  {
+    "name": "t7_rand_10",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7710): step, slot, slot, pocket"
+  },
+  {
+    "name": "t7_rand_11",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7711): edge, side, side, side"
+  },
+  {
+    "name": "t7_rand_12",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7712): corner_r, step, slot"
+  },
+  {
+    "name": "t7_rand_13",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7713): holes, holes"
+  },
+  {
+    "name": "t7_rand_14",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7714): edge, pocket, slot, pocket, pocket"
+  },
+  {
+    "name": "t7_rand_15",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7715): corner_r, step, pocket, pocket, slot, pocket"
+  },
+  {
+    "name": "t7_rand_16",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7716): edge, pocket, pocket, holes"
+  },
+  {
+    "name": "t7_rand_17",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7717): corner_r, step, pocket, cbore"
+  },
+  {
+    "name": "t7_rand_18",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7718): corner_r, edge, holes, pocket, side, holes"
+  },
+  {
+    "name": "t7_rand_19",
+    "tier": "T7",
+    "description": "Seeded random composition (seed 7719): corner_r, holes"
   }
 ]

@@ -1,0 +1,227 @@
+{
+  "name": "t7_rand_05",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7705): corner_r, cbore, holes, holes, side",
+  "step": "step/t7_rand_05.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 134.135575775,
+        "W": 47.989006388,
+        "H": 24.740069654
+      },
+      "origin": [
+        -99.516719506,
+        32.219929632,
+        -52.365061246
+      ]
+    },
+    {
+      "type": "profile_arcs",
+      "dims": {
+        "R": 6.837572026
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "kind": "counterbore",
+      "dims": {
+        "D": 3.4,
+        "CD": 6.32958414,
+        "cdepth": 3.399181403
+      },
+      "center": [
+        18.519756116,
+        58.412868665
+      ]
+    },
+    {
+      "pattern": "linear 3",
+      "pitch": 10.960148984,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 4.2,
+        "D2": 5.5,
+        "depth": 24.740069654
+      },
+      "extent": "through",
+      "n": 3
+    },
+    {
+      "pattern": "polar 6",
+      "pcd": 14.851204806,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 1.6,
+        "D2": 1.6,
+        "depth": 6.419475857
+      },
+      "extent": "blind",
+      "n": 6
+    },
+    {
+      "type": "Pocket",
+      "face": "-X",
+      "profile": "rect",
+      "dims": {
+        "W": 14.560692834,
+        "H": 8.846414312999997,
+        "depth": 14.03436419
+      },
+      "open_top": false
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 134.135575775,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 47.989006388,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 24.740069654,
+      "alt": []
+    },
+    {
+      "name": "CornerR",
+      "value": 6.837572026,
+      "alt": [
+        13.675144052
+      ]
+    },
+    {
+      "name": "CboreHole",
+      "value": 3.4,
+      "alt": [
+        1.7
+      ]
+    },
+    {
+      "name": "CboreDia",
+      "value": 6.32958414,
+      "alt": [
+        3.16479207
+      ]
+    },
+    {
+      "name": "CboreDepth",
+      "value": 3.399181403,
+      "alt": [
+        21.340888251
+      ]
+    },
+    {
+      "name": "HoleD4.2",
+      "value": 4.2,
+      "alt": [
+        2.1
+      ]
+    },
+    {
+      "name": "HoleD5.5",
+      "value": 5.5,
+      "alt": [
+        2.75
+      ]
+    },
+    {
+      "name": "HolePitch",
+      "value": 10.960148984,
+      "alt": []
+    },
+    {
+      "name": "HoleD1.6",
+      "value": 1.6,
+      "alt": [
+        0.8
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 6.419475857,
+      "alt": [
+        18.320593797
+      ]
+    },
+    {
+      "name": "HolePCD",
+      "value": 14.851204806,
+      "alt": [
+        7.425602403
+      ]
+    },
+    {
+      "name": "SideW",
+      "value": 14.560692834,
+      "alt": []
+    },
+    {
+      "name": "SideDepth",
+      "value": 14.03436419,
+      "alt": []
+    },
+    {
+      "name": "SideH",
+      "value": 8.846414312999997,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": -99.516719506,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": 32.219929632,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": -52.365061246,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 154800.5363060939,
+  "area": 23620.348858111596,
+  "bbox": [
+    -99.516719506,
+    32.219929632,
+    -52.365061246,
+    34.618856269000005,
+    80.20893602000001,
+    -27.624991592
+  ],
+  "bbox_size": [
+    134.135575775,
+    47.98900638800001,
+    24.740069654000003
+  ],
+  "n_faces": 33,
+  "n_edges": 69,
+  "faces_by_type": {
+    "Cylinder": 15,
+    "Plane": 18
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 154800.5363060939,
+  "seed": 7705,
+  "n_random_features": 5
+}

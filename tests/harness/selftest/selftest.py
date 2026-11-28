@@ -54,6 +54,9 @@ def main():
     in_channel = all(b[0] >= -2.0 and b[3] <= 2.0 for b in xs)
     good = (0.44 <= dev['max'] <= 0.50 and in_channel and C['sketches']['ok'] and C['dims']['ok']
             and C['param']['ok'] and C['body']['ok'])
+    sw = C.get('param_sweep', {})
+    print('     KindleStand PoC param sweep: %s/%s robust edits, failing %s' % (
+        sw.get('n_robust'), sw.get('n_edits'), [(f['alias'], f['factor']) for f in sw.get('failing', [])][:6]))
     print('%-4s KindleStand PoC: max dev %.4f mm, faces>tol all in cable channel: %s, sketches %s, dims %s, param %s, verify %.1fs'
           % ('OK' if good else 'BAD', dev['max'], in_channel, C['sketches']['ok'], C['dims']['ok'],
              C['param']['ok'], r['verify_s']))
@@ -66,8 +69,11 @@ def main():
         r = json.load(open(os.path.join(out, 'results.json')))['results'][0]
         why = '; '.join(r['reasons'])
         good = r['grade'] == want and sub in why
+        if mode == 'honest' and part.startswith('t1_'):
+            good &= r.get('param_robust_ratio') == 1.0   # bbox mock is fully parametric
         ok &= good
-        print('%-4s mock %-9s %-20s -> %-7s (want %s) %s' % ('OK' if good else 'BAD', mode, part, r['grade'], want, why[:110]))
+        print('%-4s mock %-9s %-20s -> %-7s (want %s) robust %s %s' % ('OK' if good else 'BAD', mode, part, r['grade'], want,
+                                                                    r.get('param_robust'), why[:100]))
     shutil.rmtree(tmp, ignore_errors=True)
     print('SELFTEST', 'PASSED' if ok else 'FAILED')
     sys.exit(0 if ok else 1)

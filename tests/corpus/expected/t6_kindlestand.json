@@ -141,6 +141,7 @@
   ],
   "expect_flagged": true,
   "multi_solid": true,
+  "allow_multi_body": false,
   "n_solids_in_file": 3,
   "volume": 254122.80484035643,
   "area": 44134.71421642245,

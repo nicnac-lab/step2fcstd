@@ -652,22 +652,33 @@ def describe(fused, raw):
 
 def gen_part(p):
     name = p['name']
-    out = p['build']()
+    out = p['shapes']() if 'shapes' in p else p['build']()
+    if p.get('finalize'):
+        p['finalize'](p)
     shapes = out if isinstance(out, list) else [out]
     for s in shapes:
         if not s.isValid():
             raise RuntimeError('%s: built shape invalid' % name)
     built = shapes[0] if len(shapes) == 1 else shapes[0].fuse(shapes[1:]).removeSplitter()
-    built_vol = built.Volume
-    if len(built.Solids) != 1:
+    scale = float(p.get('length_scale', 1.0))
+    built_vol = built.Volume * scale ** 3
+    if len(built.Solids) != 1 and not p.get('allow_multi_body'):
         raise RuntimeError('%s: built shape has %d solids' % (name, len(built.Solids)))
     path = os.path.join(STEP_DIR, name + '.stp')
     export_step(shapes, path, name)
+    if p.get('post_export'):
+        p['post_export'](path)
     raw, fused = load_fused(path)
     rel = abs(fused.Volume - built_vol) / built_vol
     if rel > 1e-6:
         raise RuntimeError('%s: STEP round-trip volume error %.3g' % (name, rel))
-    return write_expected(p, raw, fused, roundtrip_rel=rel, built_volume=built_vol)
+    extra = {'roundtrip_rel': rel, 'built_volume': built_vol}
+    for k in ('seed', 'n_random_features', 'length_scale'):
+        if k in p:
+            extra[k] = p[k]
+    if p.get('post_export'):
+        extra['post_export'] = p['post_export'].__name__
+    return write_expected(p, raw, fused, **extra)
 
 
 def write_expected(p, raw, fused, **extra):
@@ -678,6 +689,7 @@ def write_expected(p, raw, fused, **extra):
         'optional_dims': p.get('optional_dims', []),
         'expect_flagged': bool(p.get('expect_flagged', False)),
         'multi_solid': bool(p.get('multi_solid', False)),
+        'allow_multi_body': bool(p.get('allow_multi_body', False)),
     }
     exp.update(describe(fused, raw))
     exp.update(extra)
@@ -726,14 +738,21 @@ def main():
     tiers = set(x for x in a.tier.split(',') if x)
     os.makedirs(STEP_DIR, exist_ok=True)
     os.makedirs(EXP_DIR, exist_ok=True)
-    todo = [p for p in PARTS if (not only or p['name'] in only) and (not tiers or p['tier'] in tiers)]
+    sys.path.insert(0, HERE)
+    import t7_fuzz
+    allparts = PARTS + t7_fuzz.t7_parts()
+    todo = [p for p in allparts if (not only or p['name'] in only) and (not tiers or p['tier'] in tiers)]
     index = []
     for p in todo:
+        if p['tier'] == 'T7' and not any(e['name'] == 't6_kindlestand' for e in index) \
+                and (not only or 't6_kindlestand' in only) and (not tiers or 'T6' in tiers):
+            index.append(gen_kindlestand())
         e = gen_part(p)
         index.append(e)
         print('%-26s %s vol=%11.3f faces=%3d %s' % (e['name'], e['tier'], e['volume'], e['n_faces'],
                                                   e['faces_by_type']))
-    if (not only or 't6_kindlestand' in only) and (not tiers or 'T6' in tiers):
+    if (not only or 't6_kindlestand' in only) and (not tiers or 'T6' in tiers) \
+            and not any(x['name'] == 't6_kindlestand' for x in index):
         e = gen_kindlestand()
         index.append(e)
         print('%-26s %s vol=%11.3f faces=%3d %s' % (e['name'], e['tier'], e['volume'], e['n_faces'],

@@ -1,0 +1,218 @@
+{
+  "name": "t7_rand_04",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7704): step, holes, holes, side",
+  "step": "step/t7_rand_04.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 72.841873438,
+        "W": 89.694197022,
+        "H": 21.678828438
+      },
+      "origin": [
+        141.439111683,
+        81.256562322,
+        20.847918991
+      ]
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "note": "stepped band on +X end",
+      "dims": {
+        "L": 25.17281849,
+        "depth": 8.192848597
+      }
+    },
+    {
+      "pattern": "linear 4",
+      "pitch": 12.847547834,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 2.0,
+        "D2": 2.0,
+        "depth": 8.437367734
+      },
+      "extent": "blind",
+      "n": 4
+    },
+    {
+      "pattern": "rect 2x2",
+      "pitch": [
+        11.731490956,
+        17.231003441
+      ],
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 5.771775746,
+        "D2": 5.771775746,
+        "depth": 8.860717068
+      },
+      "extent": "blind",
+      "n": 4
+    },
+    {
+      "type": "skipped",
+      "kind": "pocket",
+      "why": "no room for pocket"
+    },
+    {
+      "type": "Pocket",
+      "face": "-Y",
+      "profile": "rect",
+      "dims": {
+        "W": 15.444220108,
+        "H": 7.007384783999999,
+        "depth": 2.695330696
+      },
+      "open_top": false
+    },
+    {
+      "type": "skipped",
+      "kind": "holes",
+      "why": "no room for hole pattern"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 72.841873438,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 89.694197022,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 21.678828438,
+      "alt": []
+    },
+    {
+      "name": "StepL",
+      "value": 25.17281849,
+      "alt": [
+        47.669054947999996
+      ]
+    },
+    {
+      "name": "StepDepth",
+      "value": 8.192848597,
+      "alt": [
+        13.485979841
+      ]
+    },
+    {
+      "name": "HoleD2",
+      "value": 2.0,
+      "alt": [
+        1.0
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 8.437367734,
+      "alt": [
+        13.241460704
+      ]
+    },
+    {
+      "name": "HolePitch",
+      "value": 12.847547834,
+      "alt": []
+    },
+    {
+      "name": "HoleD5.77",
+      "value": 5.771775746,
+      "alt": [
+        2.885887873
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 8.860717068,
+      "alt": [
+        12.81811137
+      ]
+    },
+    {
+      "name": "HolePitchX",
+      "value": 11.731490956,
+      "alt": []
+    },
+    {
+      "name": "HolePitchY",
+      "value": 17.231003441,
+      "alt": []
+    },
+    {
+      "name": "SideW",
+      "value": 15.444220108,
+      "alt": []
+    },
+    {
+      "name": "SideDepth",
+      "value": 2.695330696,
+      "alt": []
+    },
+    {
+      "name": "SideH",
+      "value": 7.007384783999999,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": 141.439111683,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": 81.256562322,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": 20.847918991,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 121815.14856923974,
+  "area": 20677.449095515334,
+  "bbox": [
+    141.439111683,
+    81.256562322,
+    20.847918991,
+    214.280985121,
+    170.950759344,
+    42.526747429
+  ],
+  "bbox_size": [
+    72.841873438,
+    89.69419702200001,
+    21.678828437999996
+  ],
+  "n_faces": 29,
+  "n_edges": 54,
+  "faces_by_type": {
+    "Cylinder": 8,
+    "Plane": 21
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.1945899503702154e-16,
+  "built_volume": 121815.14856923973,
+  "seed": 7704,
+  "n_random_features": 4
+}

@@ -138,7 +138,19 @@ def residual_features(P, T, E, base_feats, tol, overcut=1.0, log=None):
     # group circle-only cut prisms with identical axis/range/overcut into one hole feature
     cut_feats = []
     holes = {}
+    te = None
     for pr in sorted(cuts, key=lambda p: -p.volume):
+        if te is None:
+            try:
+                te = T.fuse(E)
+            except Exception:
+                te = False
+        if te is not False and len(pr.face.Edges) > 1:
+            try:
+                from .decompose import open_side_overcut
+                open_side_overcut(pr, te, overcut, tol)
+            except Exception:
+                pass
         f = PlannedFeature("Pocket", pr.axis, pr.lo, pr.hi, [(pr.face, pr.fc)], "pocket")
         f.over_lo, f.over_hi = pr.over_lo, pr.over_hi
         try:

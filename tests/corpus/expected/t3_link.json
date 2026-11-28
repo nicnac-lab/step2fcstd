@@ -44,6 +44,7 @@
   "optional_dims": [],
   "expect_flagged": false,
   "multi_solid": false,
+  "allow_multi_body": false,
   "n_solids_in_file": 1,
   "volume": 9309.491421483242,
   "area": 3801.9188603220746,

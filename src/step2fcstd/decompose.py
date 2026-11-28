@@ -611,3 +611,60 @@ def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None, te=None):
             continue
         res.leftover.append(s)
     return res
+
+
+def open_side_overcut(pr, te, overcut, tol):
+    """Push straight profile sides that lie on the outside boundary out by `overcut` (review H3b):
+    after a Dims edit the pocket then still breaks through instead of leaving a sealed skin."""
+    from .analyze import union2d
+    from .geom import face_at
+    face = pr.face
+    if len(face.Wires) != 1:
+        return False
+    chk = Checker(te, tol)
+    chk.shrink = PROXY
+    n_ax = AXVEC[pr.axis]
+    strips, ext = [], {}
+    edges = [e for e in face.OuterWire.Edges]
+    for k, e in enumerate(edges):
+        if e.Curve.__class__.__name__ not in ("Line", "LineSegment"):
+            continue
+        a, b = e.valueAt(e.FirstParameter), e.valueAt(e.LastParameter)
+        t = b - a
+        if t.Length < 1e-6:
+            continue
+        nv = t.cross(n_ax)
+        nv.normalize()
+        m = (a + b) * 0.5
+        if face.isInside(m + nv * 1e-4, 1e-7, True):
+            nv = nv * -1
+        q = [a, b, b + nv * overcut, a + nv * overcut]
+        try:
+            st = Part.Face(Part.makePolygon(q + [a]))
+        except Exception:
+            continue
+        if chk.ok(st, pr.axis, pr.fc, pr.lo, pr.hi, "cut"):
+            strips.append(st)
+            ext[k] = (a, b, nv)
+    if not strips:
+        return False
+    # fill the corners between two pushed-out sides
+    for k, (a, b, nv) in ext.items():
+        k2 = (k + 1) % len(edges)
+        if k2 in ext:
+            a2, b2, nv2 = ext[k2]
+            for v in (a, b):
+                if (v - a2).Length < 1e-6 or (v - b2).Length < 1e-6:
+                    try:
+                        strips.append(Part.Face(Part.makePolygon([v, v + nv * overcut, v + nv * overcut + nv2 * overcut,
+                                                                  v + nv2 * overcut, v])))
+                    except Exception:
+                        pass
+    z = [face_at(f, pr.axis, pr.fc, 0.0) for f in [face] + strips]
+    u = union2d(z, pr.axis)
+    if len(u) != 1:
+        return False
+    pr.face = face_at(u[0], pr.axis, 0.0, pr.fc)
+    pr._shape = None
+    pr._px = {}
+    return True

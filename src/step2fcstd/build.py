@@ -60,6 +60,13 @@ class Levels:
         if self.find(axis, c) is None:
             self.lv[axis].append((c, expr))
 
+    def nearest(self, axis, c):
+        best = (0.0, "0")
+        for v, e in self.lv[axis]:
+            if abs(v - c) < abs(best[0] - c) - 1e-12:
+                best = (v, e)
+        return best
+
 
 def _strip(expr):
     return expr.replace("Dims.", "")
@@ -91,6 +98,18 @@ class Builder:
         self.counters = {}
 
     # ---------------------------------------------------------- helpers
+    def _hook(self, sb, f):
+        sb.nearest = self.levels.nearest
+        if f.ftype == "Pocket":
+            if self.overcut_alias is None:
+                self.overcut_alias = self.dims.add("Overcut", 1.0, "cutter overrun past outer faces")
+            sb.overcut_alias = self.overcut_alias
+            sb.overcut = self.dims.value(self.overcut_alias)
+
+    def _register_coords(self, sb, sres):
+        for ax, val, expr in sb.coordinate_levels(sres):
+            self.levels.add(ax, val, expr)
+
     def flush_dims(self):
         start = self.written
         self.written = self.dims.write_sheet(self.ss, self.written)
@@ -173,6 +192,8 @@ class Builder:
             off.y = sp.cP
         sk.AttachmentOffset = App.Placement(off, App.Rotation())
         sb = SketchBuilder(sk, self.dims, name, F, revolve_axis=sp.sketch_axis)
+        self._hook(sb, f)
+        sb.local_shift = (sp.cP, 0.0) if sp.P == ua else (0.0, sp.cP)
         try:
             sres = sb.build(f.profiles)
         except Exception as ex:
@@ -180,6 +201,7 @@ class Builder:
             return self._fail(f, name, f"sketch construction failed: {ex}")
         self.flush_dims()
         sb.bind_expressions(sres)
+        self._register_coords(sb, sres)
         if e_expr != "0":
             sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr))
         if p_expr != "0":
@@ -319,6 +341,7 @@ class Builder:
         sk.AttachmentOffset = App.Placement(V(0, 0, s * e), App.Rotation())
         # geometry + constraints
         sb = SketchBuilder(sk, self.dims, name, axis)
+        self._hook(sb, f)
         try:
             sres = sb.build(f.profiles)
         except Exception as ex:
@@ -355,6 +378,7 @@ class Builder:
         self.flush_dims()
         sb.bind_expressions(sres)
         sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr)) if e_expr != "0" else None
+        self._register_coords(sb, sres)
         self.doc.recompute()
         sk_info = sketch_health(sk, sres.problems)
         # feature

@@ -11,7 +11,9 @@ Checks (none rely on the converter's report):
   deviation   bidirectional point-sampled surface deviation vs the input STEP
   sketches    every Sketcher object solves, FullyConstrained, no conflicting/redundant/malformed
   dims        Dims spreadsheet exists and exposes the expected key dimensions (within snap)
-  param       scaling one Dims value by 1.1 recomputes to a valid single solid that changed
+  param       scaling one key Dims value by 1.1 recomputes to a valid single solid that changed
+  param_sweep every constant Dims alias x1.1 and x0.9, one at a time: one valid solid (one shell),
+              no invalid objects, all sketches solve; robust ratio = robust edits / edits
 Run in its own process: FreeCAD documents are not isolated and a crash must not take the harness down.
 """
 import argparse
@@ -31,7 +33,7 @@ def vol_tolerance(volume, area, tol):
     return max(1e-5, 0.5 * tol * area / max(volume, 1e-9))
 
 
-def verify(step, fcstd, expected=None, tol=0.01, snap=0.01, do_param=True):
+def verify(step, fcstd, expected=None, tol=0.01, snap=0.01, do_param=True, sweep_budget=300.0):
     R = {'step': step, 'fcstd': fcstd, 'checks': {}, 'timings': {}}
     C = R['checks']
     t0 = time.time()
@@ -143,6 +145,14 @@ def verify(step, fcstd, expected=None, tol=0.01, snap=0.01, do_param=True):
     elif do_param:
         C['param'] = {'ok': False, 'why': 'no Dims aliases'}
     App.closeDocument(doc.Name)
+    # ---- parametric robustness: every constant alias +-10 %, one at a time
+    if do_param and ss is not None and dims:
+        t3 = time.time()
+        try:
+            C['param_sweep'] = G.param_sweep(fcstd, (1.1, 0.9), time_budget=sweep_budget)
+        except Exception as e:
+            C['param_sweep'] = {'ok': False, 'why': 'exception: %s' % e, 'ratio': 0.0, 'n_edits': 0, 'n_robust': 0}
+        R['timings']['param_sweep'] = round(time.time() - t3, 2)
     R['timings']['total'] = round(time.time() - t0, 2)
     return R
 
@@ -155,11 +165,12 @@ def main():
     ap.add_argument('--tol', type=float, default=0.01)
     ap.add_argument('--snap', type=float, default=0.01)
     ap.add_argument('--no-param', action='store_true')
+    ap.add_argument('--sweep-budget', type=float, default=300.0)
     ap.add_argument('--json')
     a = ap.parse_args()
     exp = json.load(open(a.expected)) if a.expected else None
     try:
-        R = verify(a.step, a.fcstd, exp, a.tol, a.snap, not a.no_param)
+        R = verify(a.step, a.fcstd, exp, a.tol, a.snap, not a.no_param, a.sweep_budget)
     except Exception:
         R = {'step': a.step, 'fcstd': a.fcstd, 'checks': {}, 'verifier_exception': traceback.format_exc()}
     txt = json.dumps(R, indent=2, default=str)

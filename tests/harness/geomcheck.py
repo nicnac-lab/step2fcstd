@@ -468,3 +468,107 @@ def parametric_edit(doc, body, alias, cell, value, unit, factor=1.1):
     return {'alias': alias, 'old': value, 'new': newv, 'unit': unit, 'valid_single_solid': bool(ok),
             'geometry_changed': changed, 'errors': errs, 'after': after,
             'ok': bool(ok and changed)}
+
+
+# ------------------------------------------------------------------ parametric robustness sweep
+def _is_constant(contents):
+    """True when a cell holds a literal ('=140 mm', '12.5', '=30 deg'), not a formula."""
+    c = contents.strip()
+    if c.startswith('='):
+        c = c[1:]
+    try:
+        App.Units.Quantity(c)
+        return True
+    except Exception:
+        return False
+
+
+def _model_state(doc, body, base_shells=1):
+    errs = doc_errors(doc)
+    why = []
+    shp = body.Shape
+    if shp.isNull() or not shp.Solids:
+        why.append('empty body')
+    else:
+        if not shp.isValid():
+            why.append('invalid shape')
+        if len(shp.Solids) != 1:
+            why.append('%d solids' % len(shp.Solids))
+        elif len(shp.Solids[0].Shells) > base_shells:
+            why.append('%d shells (sealed void)' % len(shp.Solids[0].Shells))
+    if errs:
+        why.append('errors: ' + ','.join(e.split(':')[0] for e in errs[:4]))
+    for sk in doc.Objects:
+        if sk.TypeId == 'Sketcher::SketchObject':
+            rc = sk.solve()
+            if rc != 0 or sk.ConflictingConstraints or sk.RedundantConstraints:
+                why.append('%s rc=%d' % (sk.Name, rc))
+    return (not why), why, (None if shp.isNull() else shp)
+
+
+def param_sweep(path, factors=(1.1, 0.9), time_budget=300.0):
+    """Edit every constant Dims alias by each factor, one at a time, recompute and
+    require one valid solid (one shell), no invalid objects and solvable sketches.
+    The original value is restored after each edit (the restore and the next edit
+    share one recompute); after a failed edit the model must come back to its
+    baseline, otherwise the file is reopened as a fresh copy."""
+    t0 = time.time()
+
+    def opendoc():
+        d = App.openDocument(path)
+        full_recompute(d)
+        b, _ = find_body(d)
+        return d, b, find_dims(d)
+
+    doc, body, ss = opendoc()
+    if body is None or ss is None:
+        App.closeDocument(doc.Name)
+        return {'ok': False, 'why': 'no Body or Dims', 'n_edits': 0, 'n_robust': 0, 'ratio': 0.0}
+    _, dims = dims_report(doc)
+    base = shape_summary(body.Shape)
+    base_shells = len(body.Shape.Solids[0].Shells) if body.Shape.Solids else 1
+    ok0, why0, _ = _model_state(doc, body, base_shells)
+    edits, failing, no_effect, derived, skipped = [], [], [], [], []
+    reloads, truncated = 0, False
+    for alias, d in dims.items():
+        if not _is_constant(d['contents']):
+            derived.append(alias)
+            continue
+        if abs(d['value']) < 1e-12 or d['unit'] == '?':
+            skipped.append(alias)
+            continue
+        for f in factors:
+            if time.time() - t0 > time_budget:
+                truncated = True
+                break
+            unit = (' ' + d['unit']) if d['unit'] in ('mm', 'deg') else ''
+            ss.set(d['cell'], '=%.12g%s' % (d['value'] * f, unit))
+            doc.recompute()
+            ok, why, shp = _model_state(doc, body, base_shells)
+            changed = False
+            if shp is not None and shp.Solids:
+                bb = shp.BoundBox
+                changed = (abs(shp.Volume - base['volume']) > 1e-7 * max(1.0, base['volume']) or
+                           any(abs(a - b) > 1e-7 for a, b in zip((bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax), base['bbox'])))
+            edits.append({'alias': alias, 'factor': f, 'ok': ok, 'changed': changed})
+            ss.set(d['cell'], d['contents'])
+            if not ok:
+                failing.append({'alias': alias, 'factor': f, 'why': '; '.join(why)[:160]})
+                doc.recompute()
+                okb, _, shb = _model_state(doc, body, base_shells)
+                if not okb or shb is None or abs(shb.Volume - base['volume']) > 1e-6 * max(1.0, base['volume']):
+                    App.closeDocument(doc.Name)
+                    doc, body, ss = opendoc()
+                    reloads += 1
+            elif not changed:
+                no_effect.append('%s%+d%%' % (alias, round((f - 1) * 100)))
+        if truncated:
+            break
+    App.closeDocument(doc.Name)
+    n = len(edits)
+    nr = sum(1 for e in edits if e['ok'])
+    return {'ok': bool(ok0 and n > 0 and nr == n and not truncated), 'baseline_ok': ok0, 'baseline_why': why0,
+            'n_aliases': len(dims), 'n_constant': len(dims) - len(derived) - len(skipped),
+            'n_derived': len(derived), 'n_edits': n, 'n_robust': nr,
+            'ratio': (nr / n) if n else 0.0, 'failing': failing[:40], 'no_effect': no_effect[:40],
+            'reloads': reloads, 'truncated': truncated, 'seconds': round(time.time() - t0, 2)}

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 CORPUS = os.path.join(REPO, 'tests', 'corpus')
 PY = '/opt/fc/bin/python'
-TIERS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']
+TIERS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 STRICT_TIERS = {'T1', 'T2', 'T3', 'T4'}   # must pass; partial counts against the gate
 REPORT_KEYS = ['status', 'volume_ref', 'volume_out', 'max_deviation_mm',
                'all_sketches_fully_constrained', 'sketches', 'features', 'dims', 'flagged']
@@ -169,6 +169,16 @@ def grade(e, conv, rep, ver, tol):
     pm = C.get('param', {})
     if not pm.get('ok'):
         partials.append('param edit (%s x1.1): %s' % (pm.get('alias'), pm.get('why', 'failed')))
+    sw = C.get('param_sweep')
+    if sw is not None and not sw.get('ok'):
+        fl = ', '.join('%s%+d%%' % (f['alias'], round((f['factor'] - 1) * 100)) for f in sw.get('failing', [])[:6])
+        msg = 'param robustness %d/%d edits%s%s' % (sw.get('n_robust', 0), sw.get('n_edits', 0),
+                                                   (' (' + fl + ')') if fl else '',
+                                                   (' ' + sw['why']) if sw.get('why') else (' truncated' if sw.get('truncated') else ''))
+        if e['tier'] in STRICT_TIERS:
+            partials.append(msg)
+        else:
+            notes.append(msg)
     if not C.get('dims_drive_sketches', {}).get('ok', True):
         x = C['dims_drive_sketches']
         notes.append('only %d/%d sketch dimensions driven by expressions' % (x['n_expr'], x['n_dimensions']))
@@ -239,6 +249,11 @@ def process(e, a, outdir):
          'sketches_ok': C.get('sketches', {}).get('ok'), 'n_sketches': C.get('sketches', {}).get('n'),
          'dims_missing': C.get('dims', {}).get('missing'),
          'param_ok': C.get('param', {}).get('ok'),
+         'param_robust_ratio': C.get('param_sweep', {}).get('ratio') if C.get('param_sweep') else None,
+         'param_robust': ('%d/%d' % (C['param_sweep'].get('n_robust', 0), C['param_sweep'].get('n_edits', 0))
+                          if C.get('param_sweep') else None),
+         'param_failing': [('%s%+d%%' % (f['alias'], round((f['factor'] - 1) * 100)), f['why'])
+                           for f in C.get('param_sweep', {}).get('failing', [])] if C.get('param_sweep') else [],
          'convert_s': conv.get('seconds'), 'verify_s': vt,
          'tool_total_s': (rep or {}).get('timings_s', {}).get('total') if rep else None,
          'wall_s': round(time.time() - t0, 2), 'convert': conv, 'verify': ver, 'expect_flagged': e.get('expect_flagged')}
@@ -258,28 +273,33 @@ def write_summary(results, outdir, meta):
         lines += ['Mode: verify-only (existing outputs in `%s`)' % meta['verify_only'], '']
     if meta.get('merged_from'):
         lines += ['Merged from %d batch runs (wall time is the sum)' % len(meta['merged_from']), '']
-    lines += ['## Per tier', '', '| Tier | Parts | Pass | Partial | Fail | Gate |', '|---|---|---|---|---|---|']
+    lines += ['## Per tier', '', '| Tier | Parts | Pass | Partial | Fail | Param 100%% robust | Mean robust | Gate |',
+              '|---|---|---|---|---|---|---|---|']
     gate_all = True
     for t in TIERS:
         rs = [r for r in results if r['tier'] == t]
         if not rs:
             continue
         n = {g: sum(1 for r in rs if r['grade'] == g) for g in ('pass', 'partial', 'fail')}
-        gate = (n['pass'] == len(rs)) if t in STRICT_TIERS else (n['fail'] == 0)
+        rr = [r['param_robust_ratio'] for r in rs if r.get('param_robust_ratio') is not None]
+        full = sum(1 for x in rr if x >= 1.0)
+        gate = (n['pass'] == len(rs) and full == len(rs)) if t in STRICT_TIERS else (n['fail'] == 0)
         gate_all &= gate
-        lines.append('| %s | %d | %d | %d | %d | %s |' % (t, len(rs), n['pass'], n['partial'], n['fail'],
-                                                       'OK' if gate else 'NOT MET'))
-    lines += ['', 'Gate: T1-T4 must all pass; T5-T6 must have no fail (honest partial allowed). Overall: **%s**' %
+        lines.append('| %s | %d | %d | %d | %d | %d/%d | %s | %s |' % (
+            t, len(rs), n['pass'], n['partial'], n['fail'], full, len(rs),
+            ('%.1f%%' % (100 * sum(rr) / len(rr))) if rr else '-', 'OK' if gate else 'NOT MET'))
+    lines += ['', 'Gate: T1-T4 must all pass, including 100%% parametric robustness (every constant Dims alias +-10%%, one at a time, gives one valid solid); T5-T7 must have no fail (honest partial allowed; robustness reported). Overall: **%s**' %
               ('MET' if gate_all else 'NOT MET'), '']
     lines += ['## Per part', '',
-              '| Part | Tier | Grade | Exit/status | Dev meas (rep) mm | Vol err | Sketches | Param | Conv s | Reason |',
-              '|---|---|---|---|---|---|---|---|---|---|']
+              '| Part | Tier | Grade | Exit/status | Dev meas (rep) mm | Vol err | Sketches | Param | Robust | Conv s | Reason |',
+              '|---|---|---|---|---|---|---|---|---|---|---|']
     for r in results:
-        lines.append('| %s | %s | %s | %s/%s | %s (%s) | %s | %s | %s | %s | %s |' % (
+        lines.append('| %s | %s | %s | %s/%s | %s (%s) | %s | %s | %s | %s | %s | %s |' % (
             r['name'], r['tier'], r['grade'], fmt(r['exit']), fmt(r['status']),
             fmt(r['measured_deviation']), fmt(r['reported_deviation']), fmt(r['volume_rel_error'], 2),
             '-' if r['sketches_ok'] is None else ('ok' if r['sketches_ok'] else 'BAD') + '/%s' % fmt(r['n_sketches']),
             '-' if r['param_ok'] is None else ('ok' if r['param_ok'] else 'BAD'),
+            r.get('param_robust') or '-',
             fmt(r['convert_s'], 3), ('; '.join(r['reasons']) or 'ok').replace('|', '/')[:220]))
     # failure causes
     cause = {}
@@ -291,10 +311,18 @@ def write_summary(results, outdir, meta):
         lines += ['', '## Top failure / partial causes', '']
         for k, v in sorted(cause.items(), key=lambda kv: -len(kv[1])):
             lines.append('- **%s** (%d): %s' % (k, len(v), ', '.join(v)))
+    weak = sorted([r for r in results if r.get('param_robust_ratio') is not None and r['param_robust_ratio'] < 1.0],
+                  key=lambda r: r['param_robust_ratio'])
+    if weak:
+        lines += ['', '## Parametric robustness: worst parts', '',
+                  '| Part | Tier | Robust edits | Failing edits (alias, sign: reason) |', '|---|---|---|---|']
+        for r in weak[:15]:
+            lines.append('| %s | %s | %s | %s |' % (r['name'], r['tier'], r['param_robust'],
+                         '; '.join('%s: %s' % (a, w) for a, w in r['param_failing'][:5]).replace('|', '/')[:300]))
     notes = [(r['name'], n) for r in results for n in r['notes']]
     if notes:
         lines += ['', '## Notes (not graded)', '']
-        lines += ['- %s: %s' % x for x in notes[:60]]
+        lines += ['- %s: %s' % x for x in notes[:80]]
     lines += ['', '## Slowest parts', '', '| Part | Convert s | Verify s | Tool total s |', '|---|---|---|---|']
     for r in sorted(results, key=lambda r: -(r['convert_s'] or 0))[:8]:
         lines.append('| %s | %s | %s | %s |' % (r['name'], fmt(r['convert_s'], 3), fmt(r['verify_s'], 3), fmt(r['tool_total_s'], 3)))

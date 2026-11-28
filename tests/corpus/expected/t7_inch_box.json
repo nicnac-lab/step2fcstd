@@ -1,0 +1,81 @@
+{
+  "name": "t7_inch_box",
+  "tier": "T7",
+  "description": "Review probe: STEP in INCH units, 2x1.5x0.5 in with a 0.25 in hole (50.8x38.1x12.7 mm, D6.35)",
+  "step": "step/t7_inch_box.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 50.8,
+        "W": 38.1,
+        "H": 12.7
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 6.35
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 50.8,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 38.1,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 12.7,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 6.35,
+      "alt": [
+        3.175
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 24178.396938466354,
+  "area": 6319.03530466156,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.8,
+    38.099999999999994,
+    12.7
+  ],
+  "bbox_size": [
+    50.8,
+    38.099999999999994,
+    12.7
+  ],
+  "n_faces": 7,
+  "n_edges": 15,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 24178.396938466354,
+  "length_scale": 25.4,
+  "post_export": "to_inch"
+}
