@@ -1,0 +1,11 @@
+envelope Y: 6 bands -> 2 pads
+  9 candidates
+plan Y: ok=True features=7 leftover=1 score=(0, 85.656, 7, 32) (38.7s)
+  Base: Pad(stock Y [-15.0000,15.0000] regions=1 over=False,False entry=lo) dofs=0 cons=10 delta=243600.0000
+  Pad2: Pad(stock Y [15.0000,66.3888] regions=1 over=False,False entry=lo) dofs=0 cons=20 delta=45359.3655
+  Pocket1: Pocket(pocket Y [-7.0000,7.0000] regions=1 over=False,False entry=hi) dofs=0 cons=14 delta=-32929.6434
+  Pocket2: Pocket(pocket Z [19.8000,38.0000] regions=1 over=False,False entry=hi) dofs=0 cons=10 delta=-1381.3800
+  Pocket3: Pocket(pocket Z [-0.0000,2.6702] regions=1 over=True,False entry=lo) dofs=0 cons=23 delta=-198.1232
+  Hole1: Pocket(hole Z [12.7000,19.8000] regions=1 over=False,False entry=hi) dofs=0 cons=3 delta=-150.7839
+  Hole2: Pocket(hole Z [-0.0000,12.7000] regions=1 over=True,False entry=lo) dofs=0 cons=3 delta=-108.9166
+status=partial features=7 sketches_fc=True max_dev=1.85 flagged=1 time=54.393s

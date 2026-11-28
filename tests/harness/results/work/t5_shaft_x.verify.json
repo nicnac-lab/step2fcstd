@@ -1,0 +1,515 @@
+{
+  "step": "/home/claude/step2fcstd/tests/corpus/step/t5_shaft_x.stp",
+  "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t5_shaft_x.FCStd",
+  "checks": {
+    "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+    },
+    "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 1.6849020507832927e-16,
+      "stored_valid": true,
+      "stored_n_solids": 1
+    },
+    "volume": {
+      "ok": false,
+      "ref": 21459.172219120213,
+      "out": 21591.633800911197,
+      "rel_error": 0.006172725603691257,
+      "tol": 0.0012075981715085498
+    },
+    "deviation": {
+      "ok": false,
+      "max": 6.418954734782994,
+      "tol": 0.01,
+      "ref_to_out": {
+        "n": 9202,
+        "max": 1.000000000000001,
+        "mean": 0.08021392111367359,
+        "p99": 0.9999999999999999,
+        "n_above_tol": 1879,
+        "exact_queries": 2097,
+        "refined_faces": 4,
+        "refined": true,
+        "worst_point": [
+          52.0,
+          -4.9497,
+          -4.9497
+        ],
+        "worst_face": -1,
+        "worst_face_type": "edge",
+        "faces_above_tol": [
+          {
+            "face": 6,
+            "type": "Cylinder",
+            "area": 87.965,
+            "max": 1.0,
+            "bbox": [
+              52.0,
+              -7.0,
+              -7.0,
+              54.0,
+              7.0,
+              7.0
+            ]
+          },
+          {
+            "face": 5,
+            "type": "Plane",
+            "area": 47.124,
+            "max": 1.0,
+            "bbox": [
+              52.0,
+              -8.0,
+              -8.0,
+              52.0,
+              8.0,
+              8.0
+            ]
+          },
+          {
+            "face": 8,
+            "type": "Cylinder",
+            "area": 753.982,
+            "max": 1.0,
+            "bbox": [
+              54.0,
+              -8.0,
+              -8.0,
+              69.0,
+              8.0,
+              8.0
+            ]
+          },
+          {
+            "face": 9,
+            "type": "Cone",
+            "area": 66.643,
+            "max": 0.5745,
+            "bbox": [
+              69.0,
+              -8.0,
+              -8.0,
+              70.0,
+              8.0,
+              8.0
+            ]
+          },
+          {
+            "face": 1,
+            "type": "Cone",
+            "area": 102.186,
+            "max": 0.4545,
+            "bbox": [
+              0.0,
+              -12.0,
+              -12.0,
+              1.0,
+              12.0,
+              12.0
+            ]
+          }
+        ],
+        "area_above_tol": 1057.9
+      },
+      "out_to_ref": {
+        "n": 10589,
+        "max": 6.418954734782994,
+        "mean": 1.1462845842898213,
+        "p99": 6.084629925785341,
+        "n_above_tol": 4820,
+        "exact_queries": 5368,
+        "refined_faces": 5,
+        "refined": true,
+        "worst_point": [
+          69.0,
+          -7.9941,
+          -12.0
+        ],
+        "worst_face": 15,
+        "worst_face_type": "Plane",
+        "faces_above_tol": [
+          {
+            "face": 15,
+            "type": "Plane",
+            "area": 91.331,
+            "max": 6.419,
+            "bbox": [
+              69.0,
+              -7.99,
+              -12.0,
+              69.0,
+              7.99,
+              -0.31
+            ]
+          },
+          {
+            "face": 30,
+            "type": "Plane",
+            "area": 15.006,
+            "max": 6.419,
+            "bbox": [
+              69.0,
+              -7.99,
+              -12.0,
+              70.0,
+              7.99,
+              -12.0
+            ]
+          },
+          {
+            "face": 14,
+            "type": "Plane",
+            "area": 20.489,
+            "max": 6.4052,
+            "bbox": [
+              68.99,
+              7.01,
+              -12.0,
+              70.0,
+              8.0,
+              3.85
+            ]
+          },
+          {
+            "face": 16,
+            "type": "Plane",
+            "area": 20.489,
+            "max": 6.4052,
+            "bbox": [
+              68.99,
+              -8.0,
+              -12.0,
+              70.0,
+              -7.01,
+              3.85
+            ]
+          },
+          {
+            "face": 17,
+            "type": "Plane",
+            "area": 263.68,
+            "max": 5.9827,
+            "bbox": [
+              70.0,
+              -7.01,
+              -12.0,
+              70.0,
+              7.01,
+              8.0
+            ]
+          },
+          {
+            "face": 31,
+            "type": "Cylinder",
+            "area": 43.982,
+            "max": 1.0,
+            "bbox": [
+              54.0,
+              -7.0,
+              -7.0,
+              56.0,
+              7.0,
+              0.0
+            ]
+          },
+          {
+            "face": 10,
+            "type": "Cylinder",
+            "area": 1879.587,
+            "max": 1.0,
+            "bbox": [
+              30.0,
+              -8.0,
+              -8.0,
+              70.0,
+              8.0,
+              8.0
+            ]
+          },
+          {
+            "face": 25,
+            "type": "Plane",
+            "area": 18.33,
+            "max": 1.0,
+            "bbox": [
+              56.0,
+              -7.0,
+              -8.0,
+              56.0,
+              7.0,
+              0.0
+            ]
+          },
+          {
+            "face": 26,
+            "type": "Plane",
+            "area": 7.746,
+            "max": 1.0,
+            "bbox": [
+              54.0,
+              7.0,
+              -3.87,
+              56.0,
+              7.0,
+              -0.0
+            ]
+          },
+          {
+            "face": 28,
+            "type": "Plane",
+            "area": 7.746,
+            "max": 1.0,
+            "bbox": [
+              54.0,
+              -7.0,
+              -3.87,
+              56.0,
+              -7.0,
+              0.0
+            ]
+          },
+          {
+            "face": 12,
+            "type": "Plane",
+            "area": 7.769,
+            "max": 0.994,
+            "bbox": [
+              51.99,
+              7.0,
+              -3.87,
+              53.99,
+              7.0,
+              3.87
+            ]
+          },
+          {
+            "face": 22,
+            "type": "Plane",
+            "area": 7.769,
+            "max": 0.994,
+            "bbox": [
+              51.99,
+              -7.0,
+              -3.87,
+              53.99,
+              -7.0,
+              3.87
+            ]
+          },
+          {
+            "face": 2,
+            "type": "Cylinder",
+            "area": 2248.665,
+            "max": 0.7071,
+            "bbox": [
+              -0.0,
+              -12.0,
+              -12.0,
+              30.0,
+              12.0,
+              12.0
+            ]
+          },
+          {
+            "face": 3,
+            "type": "Plane",
+            "area": 9.094,
+            "max": 0.7071,
+            "bbox": [
+              0.0,
+              11.0,
+              -4.8,
+              0.99,
+              12.0,
+              4.8
+            ]
+          },
+          {
+            "face": 1,
+            "type": "Plane",
+            "area": 9.094,
+            "max": 0.7071,
+            "bbox": [
+              -0.0,
+              -12.0,
+              -4.8,
+              0.99,
+              -11.0,
+              4.8
+            ]
+          }
+        ],
+        "area_above_tol": 5090.267
+      },
+      "spacing": 0.9294094385485985
+    },
+    "sketches": {
+      "ok": true,
+      "n": 9,
+      "bad": [],
+      "n_dimensions": 32,
+      "n_dimensions_expr_driven": 32
+    },
+    "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 32,
+      "n_expr": 32
+    },
+    "dims": {
+      "ok": true,
+      "n_aliases": 45,
+      "found": {
+        "D1": "BaseZ",
+        "D2": "Pocket1R",
+        "L1": "Pocket3Depth",
+        "L2": "BaseWidth",
+        "Chamfer": "BaseEdge7"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+        "BaseZ": -12.0,
+        "BaseWidth": 70.0,
+        "BaseLength": 24.0,
+        "BaseEdge1": 1.41,
+        "BaseEdge2": 22.0,
+        "BaseEdge4": 29.0,
+        "BaseEdge5": 4.0,
+        "BaseEdge6": 22.0,
+        "BaseEdge7": 1.0,
+        "BaseEdge8": 2.0,
+        "BaseEdge9": 1.0,
+        "BaseEdge10": 15.0,
+        "BaseEdge11": 1.41,
+        "BaseHeight": 24.0,
+        "Pocket1X": 70.0,
+        "Pocket1R": 8.0,
+        "Pocket1Height": 12.0,
+        "Pocket1Depth": 40.0,
+        "Overcut": 1.0,
+        "Pocket2R": 8.0,
+        "Pocket2Height": 12.0,
+        "Pocket2Depth": -40.0,
+        "Pocket3R": 12.0,
+        "Pocket3Length": 12.0,
+        "Pocket3Height": 12.0,
+        "Pocket3Depth": 30.0,
+        "Pocket4R": 12.0,
+        "Pocket4Length": 12.0,
+        "Pocket4Height": 12.0,
+        "Pocket4Depth": 30.0,
+        "Pocket5R": 12.0,
+        "Pocket5Length": 12.0,
+        "Pocket5Height": 12.0,
+        "Pocket5Depth": 30.0,
+        "Pocket6R": 12.0,
+        "Pocket6Length": 12.0,
+        "Pocket6Height": 12.0,
+        "Pocket6Depth": 30.0,
+        "Pocket7X": 54.0,
+        "Pocket7R": 7.0,
+        "Pocket7Height": 12.0,
+        "Pocket7Depth": 2.0,
+        "Pocket8R": 7.0,
+        "Pocket8Height": 12.0,
+        "Pocket8Depth": -2.0
+      }
+    },
+    "param": {
+      "alias": "BaseZ",
+      "old": -12.0,
+      "new": -13.200000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+        "valid": true,
+        "n_solids": 1,
+        "volume": 22962.695087469892,
+        "area": 8339.45488889817,
+        "bbox": [
+          -7.105427357601002e-15,
+          -12.0,
+          -13.2,
+          70.0,
+          12.0,
+          10.8
+        ],
+        "com": [
+          28.44647879235411,
+          -7.121117156698356e-14,
+          -1.04847514626878
+        ]
+      },
+      "ok": true
+    }
+  },
+  "timings": {
+    "open": 0.13,
+    "recompute": 0.35,
+    "deviation": 36.09,
+    "checks": 36.12,
+    "total": 38.06
+  },
+  "ref": {
+    "volume": 21459.172219120213,
+    "area": 5182.811426779327,
+    "n_solids_file": 1
+  },
+  "reference_objects_outside_body": [
+    "OriginalSTEP",
+    "Unrecognised1",
+    "Unrecognised1Faces",
+    "Unrecognised2",
+    "Unrecognised2Faces",
+    "Unrecognised3",
+    "Unrecognised3Faces",
+    "Unrecognised4",
+    "Unrecognised4Faces"
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad"
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket2",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket3",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket4",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket5",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket6",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket7",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket8",
+      "type": "Pocket"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "step": "/home/claude/step2fcstd/tests/corpus/step/t3_polygon_notch.stp",
+  "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.FCStd",
+  "checks": {
+    "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+    },
+    "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+    },
+    "volume": {
+      "ok": true,
+      "ref": 20691.097462324564,
+      "out": 20690.313326747004,
+      "rel_error": 3.789724440608972e-05,
+      "tol": 0.0015374484970937289
+    },
+    "deviation": {
+      "ok": true,
+      "max": 0.0037816118075289975,
+      "tol": 0.01,
+      "ref_to_out": {
+        "n": 4808,
+        "max": 0.0037816118075289975,
+        "mean": 0.0006924257146231384,
+        "p99": 0.003753017190933292,
+        "n_above_tol": 0,
+        "exact_queries": 1523,
+        "worst_point": [
+          -11.85,
+          26.091,
+          9.0
+        ],
+        "worst_face": 8,
+        "worst_face_type": "Plane",
+        "faces_above_tol": [],
+        "area_above_tol": 0,
+        "refined_faces": 0
+      },
+      "out_to_ref": {
+        "n": 4808,
+        "max": 0.0033354212622085473,
+        "mean": 0.0006102608612025544,
+        "p99": 0.0032015007781265262,
+        "n_above_tol": 0,
+        "exact_queries": 1305,
+        "worst_point": [
+          12.2268,
+          27.4682,
+          9.0
+        ],
+        "worst_face": 5,
+        "worst_face_type": "Plane",
+        "faces_above_tol": [],
+        "area_above_tol": 0,
+        "refined_faces": 0
+      },
+      "spacing": 1.0297491069296243
+    },
+    "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 17,
+      "n_dimensions_expr_driven": 17
+    },
+    "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 17,
+      "n_expr": 17
+    },
+    "dims": {
+      "ok": true,
+      "n_aliases": 18,
+      "found": {
+        "Height": "BaseHeight",
+        "NotchW": "BaseEdge1"
+      },
+      "missing": [],
+      "optional_missing": [
+        "NotchAngle"
+      ],
+      "values": {
+        "BaseWidth": 59.713,
+        "BaseLength": 54.925,
+        "BaseEdge1": 6.0,
+        "BaseEdge2": 7.41,
+        "BaseEdge3": 7.53,
+        "BaseEdge4": 11.81,
+        "BaseEdge5": 12.49,
+        "BaseEdge6": 24.115174725,
+        "BaseEdge7": 25.893347891,
+        "BaseEdge8": 32.32,
+        "BaseEdge9": 32.79,
+        "BaseEdge10": 35.67,
+        "BaseAngle1": 60.988333912,
+        "BaseAngle2": 123.895651551,
+        "BaseAngle3": -145.0,
+        "BaseX": 16.465466106,
+        "BaseY": 7.866919721,
+        "BaseHeight": 9.0
+      }
+    },
+    "param": {
+      "alias": "BaseHeight",
+      "old": 9.0,
+      "new": 9.9,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+        "valid": true,
+        "n_solids": 1,
+        "volume": 22759.34465942171,
+        "area": 6538.52977984218,
+        "bbox": [
+          -30.591391481881075,
+          -27.456755335771028,
+          0.0,
+          29.121608518118933,
+          27.46824466422897,
+          9.9
+        ],
+        "com": [
+          -1.2768708120664087,
+          -1.247238187492003,
+          4.949999999999999
+        ]
+      },
+      "ok": true
+    }
+  },
+  "timings": {
+    "open": 0.08,
+    "recompute": 0.01,
+    "deviation": 2.64,
+    "checks": 2.64,
+    "total": 2.76
+  },
+  "ref": {
+    "volume": 20691.097462324564,
+    "area": 6362.299339334154,
+    "n_solids_file": 1
+  },
+  "reference_objects_outside_body": [
+    "OriginalSTEP"
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad"
+    }
+  ]
+}

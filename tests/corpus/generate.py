@@ -55,6 +55,12 @@ def part(name, tier, desc, features, key_dims, optional_dims=None, **extra):
     return deco
 
 
+# Complementary dimensions (e.g. web height 32 instead of flange thickness 8 when the
+# overall height 40 is also exposed) are listed as `alt`: both fully define the part.
+# Design-intent dimensions (overall height of a channelled block, centre distance of a
+# link, KindleStand slot width) deliberately have no derived alternative.
+
+
 def dia(name, d):
     """Hole diameter key dim; the radius is accepted as an alternative."""
     return (name, d, [d / 2.0])
@@ -235,21 +241,21 @@ def _():
 # ================================================================ T3
 @part('t3_l_bracket', 'T3', 'L-section 50x35, 6 thick legs, extruded 30 in Z',
       [{'type': 'Pad', 'profile': 'polygon', 'dims': {'A': 50, 'B': 35, 't': 6, 'H': 30}}],
-      [('LegA', 50), ('LegB', 35), ('Thick', 6), ('Extrude', 30)])
+      [('LegA', 50, [44]), ('LegB', 35, [29]), ('Thick', 6), ('Extrude', 30)])
 def _():
     return prism([(0, 0), (50, 0), (50, 6), (6, 6), (6, 35), (0, 35)], 30)
 
 
 @part('t3_t_section', 'T3', 'T-section: flange 60x8, web 10 wide x 40 tall, extruded 25',
       [{'type': 'Pad', 'profile': 'polygon', 'dims': {'flange': 60, 'tf': 8, 'web': 10, 'H': 40, 'L': 25}}],
-      [('FlangeW', 60), ('FlangeT', 8), ('WebT', 10), ('Height', 40), ('Extrude', 25)])
+      [('FlangeW', 60), ('FlangeT', 8, [32]), ('WebT', 10), ('Height', 40), ('Extrude', 25)])
 def _():
     return prism([(-5, 0), (5, 0), (5, 32), (30, 32), (30, 40), (-30, 40), (-30, 32), (-5, 32)], 25)
 
 
 @part('t3_u_channel', 'T3', 'U-channel 50 wide, 30 tall, 4 thick, extruded 80',
       [{'type': 'Pad', 'profile': 'polygon', 'dims': {'W': 50, 'H': 30, 't': 4, 'L': 80}}],
-      [('Width', 50), ('Height', 30), ('Thick', 4), ('Extrude', 80)])
+      [('Width', 50), ('Height', 30, [26]), ('Thick', 4), ('Extrude', 80)])
 def _():
     return prism([(0, 0), (50, 0), (50, 30), (46, 30), (46, 4), (4, 4), (4, 30), (0, 30)], 80)
 
@@ -398,7 +404,7 @@ def _():
 @part('t4_extrude_x', 'T4', 'L-profile in YZ extruded 70 along X, two D6 through holes in the foot',
       [{'type': 'Pad', 'profile': 'polygon', 'plane': 'YZ', 'dims': {'A': 40, 'B': 30, 't': 8, 'L': 70}},
        {'type': 'Pocket', 'profile': 'circle', 'dims': {'D': 6}, 'pattern': '2 along X', 'extent': 'through'}],
-      [('Extrude', 70), ('LegA', 40), ('LegB', 30), ('Thick', 8), dia('HoleDia', 6)],
+      [('Extrude', 70), ('LegA', 40, [32]), ('LegB', 30, [22]), ('Thick', 8), dia('HoleDia', 6)],
       [('HoleX1', 15), ('HoleX2', 55)])
 def _():
     s = prism([(0, 0), (40, 0), (40, 8), (8, 8), (8, 30), (0, 30)], 70, plane='YZ')

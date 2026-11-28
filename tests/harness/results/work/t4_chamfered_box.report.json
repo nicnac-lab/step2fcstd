@@ -1,0 +1,152 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t4_chamfered_box.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t4_chamfered_box.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 39650.666666666664,
+  "volume_out": 39651.12576494746,
+  "volume_rel_error": 1.1578576588702522e-05,
+  "max_deviation_mm": 0.0034292060655555343,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 18
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 9
+    },
+    {
+      "name": "SkPocket2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 9
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 39800.484963,
+      "expected_volume_delta": 39800.0
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -74.679599,
+      "expected_volume_delta": -74.666667
+    },
+    {
+      "name": "Pocket2",
+      "type": "Pocket",
+      "sketch": "SkPocket2",
+      "volume_delta": -74.679599,
+      "expected_volume_delta": -74.666667
+    }
+  ],
+  "dims": {
+    "BaseLength": 40.0,
+    "BaseHeight": 20.0,
+    "BaseEdge1": 2.825,
+    "BaseEdge2": 18.0,
+    "BaseEdge4": 18.0,
+    "BaseEdge5": 2.825,
+    "BaseWidth": 50.0,
+    "Pocket1Y": 40.0,
+    "Pocket1Width": 2.0,
+    "Pocket1Height": 2.0,
+    "Pocket1Z": 18.0,
+    "Pocket1Depth": 40.0,
+    "Overcut": 1.0,
+    "Pocket2Width": 2.0,
+    "Pocket2Height": 2.0,
+    "Pocket2X": 50.0,
+    "Pocket2Z": 18.0,
+    "Pocket2Depth": 40.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.006,
+    "recognise": 0.199,
+    "build": 0.193,
+    "verify": 0.789,
+    "total": 1.193
+  },
+  "warnings": [],
+  "primary_axis": "X",
+  "snapped": {
+    "BaseEdge1": {
+      "from": 2.828427124746191,
+      "to": 2.825
+    },
+    "BaseEdge5": {
+      "from": 2.8284271247461903,
+      "to": 2.825
+    }
+  },
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 0.0034292060655555343,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.00343,
+        "surface": "Plane",
+        "at": [
+          48.0,
+          1.995,
+          20.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00343,
+        "surface": "Plane",
+        "at": [
+          48.0,
+          1.995,
+          20.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00343,
+        "surface": "Plane",
+        "at": [
+          48.0,
+          1.995,
+          20.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00343,
+        "surface": "Plane",
+        "at": [
+          2.0,
+          1.995,
+          20.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00343,
+        "surface": "Plane",
+        "at": [
+          2.0,
+          38.005,
+          20.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

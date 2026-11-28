@@ -1,0 +1,179 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t5_mirror_pattern.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t5_mirror_pattern.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 67575.42032210402,
+  "volume_out": 69975.42032210402,
+  "volume_rel_error": 0.035515872318073564,
+  "max_deviation_mm": 4.0,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 9
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 5
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 13
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 72000.0,
+      "expected_volume_delta": 72000.0
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 1357.168026,
+      "expected_volume_delta": 1357.168026
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -2400.0,
+      "expected_volume_delta": -2400.0
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -981.747704,
+      "expected_volume_delta": -981.747704
+    }
+  ],
+  "dims": {
+    "BaseWidth": 120.0,
+    "BaseLength": 60.0,
+    "BaseHeight": 10.0,
+    "Pad2Dia": 12.0,
+    "Pad2X": -50.0,
+    "Pad2Y": 20.0,
+    "Pad2Height": 6.0,
+    "Pocket1Width": 20.0,
+    "Pocket1Length": 30.0,
+    "Pocket1X": -25.0,
+    "Pocket1Y": 5.0,
+    "Pocket1Depth": 4.0,
+    "Overcut": 1.0,
+    "Pocket2Width": 20.0,
+    "Pocket2Length": 30.0,
+    "Pocket2X": 25.0,
+    "Pocket2Y": 5.0,
+    "Pocket2Depth": 4.0,
+    "Hole1Dia": 5.0,
+    "Hole1Y": 15.0,
+    "Hole1X": -15.0,
+    "Hole1Y_2": 15.0,
+    "Hole1X_2": 30.0,
+    "Hole1Y_3": 15.0,
+    "Hole1Depth": 10.0
+  },
+  "flagged": [
+    {
+      "kind": "boolean_failure",
+      "faces": 6,
+      "area": 1600.0,
+      "bbox": [
+        25.0,
+        -25.0,
+        6.0,
+        45.0,
+        5.0,
+        10.0
+      ],
+      "note": "Pocket2 (Pocket along Z) could not be built: feature volume check failed (expected delta -2400.0, got 0.0)"
+    }
+  ],
+  "timings_s": {
+    "load": 0.014,
+    "recognise": 0.628,
+    "build": 0.317,
+    "verify": 1.667,
+    "total": 2.637
+  },
+  "warnings": [
+    "Pocket2: feature volume check failed (expected delta -2400.0, got 0.0)"
+  ],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 8.881784197001252e-15,
+    "ref_faces_over_tol": 5,
+    "ref_faces_over_tol_area": 999.9999999999999,
+    "worst": [
+      {
+        "dev": 4.0,
+        "surface": "Plane",
+        "at": [
+          45.0,
+          -25.0,
+          6.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 4.0,
+        "surface": "Plane",
+        "at": [
+          25.0,
+          -25.0,
+          6.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 4.0,
+        "surface": "Plane",
+        "at": [
+          45.0,
+          -25.0,
+          6.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 4.0,
+        "surface": "Plane",
+        "at": [
+          25.0,
+          5.0,
+          6.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 4.0,
+        "surface": "Plane",
+        "at": [
+          45.0,
+          5.0,
+          6.0
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  }
+}

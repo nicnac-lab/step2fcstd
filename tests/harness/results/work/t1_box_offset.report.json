@@ -1,0 +1,84 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t1_box_offset.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 9000.0,
+  "volume_out": 9000.0,
+  "volume_rel_error": 0.0,
+  "max_deviation_mm": 0.0,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 9000.0,
+      "expected_volume_delta": 9000.0
+    }
+  ],
+  "dims": {
+    "BaseZ": 3.0,
+    "BaseWidth": 30.0,
+    "BaseLength": 20.0,
+    "BaseX": 12.5,
+    "BaseY": -7.25,
+    "BaseHeight": 15.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.006,
+    "recognise": 0.035,
+    "build": 0.161,
+    "verify": 1.032,
+    "total": 1.241
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 0.0,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": null,
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": null,
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": null,
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": null,
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": null,
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

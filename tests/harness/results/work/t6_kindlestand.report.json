@@ -1,0 +1,301 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t6_kindlestand.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t6_kindlestand.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 254122.80484035643,
+  "volume_out": 254190.51842718103,
+  "volume_rel_error": 0.0002664600954138512,
+  "max_deviation_mm": 1.8500000112819046,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 10
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 20
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 14
+    },
+    {
+      "name": "SkPocket2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 10
+    },
+    {
+      "name": "SkPocket3",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 23
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkHole2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 243600.0,
+      "expected_volume_delta": 243600.0
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 45359.365491,
+      "expected_volume_delta": 45377.130236
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -32929.64338,
+      "expected_volume_delta": -32929.770299
+    },
+    {
+      "name": "Pocket2",
+      "type": "Pocket",
+      "sketch": "SkPocket2",
+      "volume_delta": -1381.38,
+      "expected_volume_delta": -1381.380002
+    },
+    {
+      "name": "Pocket3",
+      "type": "Pocket",
+      "sketch": "SkPocket3",
+      "volume_delta": -198.123224,
+      "expected_volume_delta": -199.060386
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -150.783881,
+      "expected_volume_delta": -150.783881
+    },
+    {
+      "name": "Hole2",
+      "type": "Pocket",
+      "sketch": "SkHole2",
+      "volume_delta": -108.916579,
+      "expected_volume_delta": -107.899358
+    }
+  ],
+  "dims": {
+    "BaseY": -15.0,
+    "BaseWidth": 140.0,
+    "BaseHeight": 58.0,
+    "BaseLength": 30.0,
+    "Pad2R": 1.85,
+    "Pad2Width": 81.04,
+    "Pad2Height": 11.08,
+    "Pad2Edge1": 2.675,
+    "Pad2Z": 2.675,
+    "Pad2Length": 51.39,
+    "Pocket1Y": 7.0,
+    "Pocket1R": 8.06,
+    "Pocket1CentreDist1": 102.88,
+    "Pocket1Height": 20.0,
+    "Pocket1Z": 46.06,
+    "Pocket1Depth": 14.0,
+    "Pocket2Z": 38.0,
+    "Pocket2Width": 11.5,
+    "Pocket2Length": 6.6,
+    "Pocket2Y": -0.4,
+    "Pocket2Depth": 18.2,
+    "Pocket3R1": 1.85,
+    "Pocket3R2": 1.86,
+    "Pocket3Width": 3.71,
+    "Pocket3Length": 18.7,
+    "Pocket3Edge1": 3.7,
+    "Pocket3Edge2": 18.54,
+    "Pocket3Edge3": 0.01,
+    "Pocket3Y": -3.7,
+    "Pocket3Depth": 2.675,
+    "Overcut": 1.0,
+    "Hole1Dia": 5.2,
+    "Hole1Y": -3.7,
+    "Hole1Depth": 7.1,
+    "Hole2Dia": 3.7,
+    "Hole2Y": -3.7,
+    "Hole2Depth": 12.7
+  },
+  "flagged": [
+    {
+      "kind": "freeform",
+      "faces": 9,
+      "area": 135.9928,
+      "bbox": [
+        -1.856749,
+        -4.586895,
+        1.301404,
+        1.856749,
+        15.0001,
+        12.699901
+      ],
+      "volume": 85.6558,
+      "note": "material not removed; surfaces: bspline, cylinder, plane; extra material left in model"
+    }
+  ],
+  "timings_s": {
+    "load": 0.45,
+    "recognise": 38.86,
+    "build": 6.309,
+    "verify": 8.655,
+    "total": 54.393
+  },
+  "warnings": [
+    "fused 3 input solids"
+  ],
+  "primary_axis": "Y",
+  "snapped": {
+    "Pad2R": {
+      "from": 1.850000014,
+      "to": 1.85
+    },
+    "Pad2Width": {
+      "from": 81.037936534,
+      "to": 81.04
+    },
+    "Pad2Height": {
+      "from": 11.084575206,
+      "to": 11.08
+    },
+    "Pad2Edge1": {
+      "from": 2.67018563,
+      "to": 2.675
+    },
+    "Pad2Z": {
+      "from": 2.67018563,
+      "to": 2.675
+    },
+    "Pad2Length": {
+      "from": 51.38883428,
+      "to": 51.39
+    },
+    "Pocket1R": {
+      "from": 8.058689739,
+      "to": 8.06
+    },
+    "Pocket1CentreDist1": {
+      "from": 102.882620522,
+      "to": 102.88
+    },
+    "Pocket1Z": {
+      "from": 46.058689739,
+      "to": 46.06
+    },
+    "Pocket3R1": {
+      "from": 1.846865585,
+      "to": 1.85
+    },
+    "Pocket3R2": {
+      "from": 1.85674903,
+      "to": 1.86
+    },
+    "Pocket3Width": {
+      "from": 3.713498054,
+      "to": 3.71
+    },
+    "Pocket3Edge1": {
+      "from": 3.700000058,
+      "to": 3.7
+    },
+    "Pocket3Edge2": {
+      "from": 18.541832529,
+      "to": 18.54
+    },
+    "Pocket3Edge3": {
+      "from": 0.009883442,
+      "to": 0.01
+    },
+    "Pocket3Depth": {
+      "from": 2.67018553,
+      "to": 2.675
+    },
+    "Hole2Dia": {
+      "from": 3.700138978,
+      "to": 3.7
+    }
+  },
+  "unsupported_input_faces": 9,
+  "verification": {
+    "max_deviation_unflagged_mm": 0.6166666727636987,
+    "ref_faces_over_tol": 8,
+    "ref_faces_over_tol_area": 148.5797309096946,
+    "worst": [
+      {
+        "dev": 1.85,
+        "surface": "Plane",
+        "at": [
+          -0.0,
+          14.978,
+          2.229
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 1.81664,
+        "surface": "BSplineSurface",
+        "at": [
+          0.229,
+          12.276,
+          4.492
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 1.79498,
+        "surface": "Plane",
+        "at": [
+          -0.011,
+          -1.85,
+          2.675
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 1.70445,
+        "surface": "Cylinder",
+        "at": [
+          -0.102,
+          -1.853,
+          2.675
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 1.38058,
+        "surface": "BSplineSurface",
+        "at": [
+          0.0,
+          2.671,
+          4.056
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  }
+}

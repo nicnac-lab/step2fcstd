@@ -24,7 +24,9 @@
     {
       "name": "Height",
       "value": 30.0,
-      "alt": []
+      "alt": [
+        26.0
+      ]
     },
     {
       "name": "Thick",

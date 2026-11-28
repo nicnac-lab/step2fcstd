@@ -53,6 +53,19 @@ class Seg:
         t = (-ry / L, rx / L)
         return t if self.ccw else (-t[0], -t[1])
 
+    def extreme_points(self):
+        """Axis-aligned extreme points of an arc lying inside its sweep."""
+        out = []
+        a0 = math.atan2(self.p0[1] - self.c[1], self.p0[0] - self.c[0])
+        sw = self.sweep()
+        for k in range(4):
+            t = k * math.pi / 2
+            d = (t - a0) if self.ccw else (a0 - t)
+            d %= 2 * math.pi
+            if d <= sw + 1e-12:
+                out.append((self.c[0] + self.r * math.cos(t), self.c[1] + self.r * math.sin(t)))
+        return out
+
     def mid(self):
         if self.kind == "line":
             return ((self.p0[0] + self.p1[0]) / 2, (self.p0[1] + self.p1[1]) / 2)
@@ -91,7 +104,8 @@ class Profile:
             else:
                 xs += [s.p0[0], s.p1[0]]; ys += [s.p0[1], s.p1[1]]
                 if s.kind == "arc":
-                    m = s.mid(); xs.append(m[0]); ys.append(m[1])
+                    for x, y in s.extreme_points():
+                        xs.append(x); ys.append(y)
         return min(xs), min(ys), max(xs), max(ys)
 
     def __repr__(self):

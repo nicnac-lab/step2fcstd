@@ -1,0 +1,160 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t5_flange.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t5_flange.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 54600.8803193906,
+  "volume_out": 54600.88031939059,
+  "volume_rel_error": 1.332571484492987e-16,
+  "max_deviation_mm": 0.0045299895681610355,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkHole2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 19
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 50265.482457,
+      "expected_volume_delta": 50265.482457
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 15268.140296,
+      "expected_volume_delta": 15268.140296
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -7853.981634,
+      "expected_volume_delta": -7853.981634
+    },
+    {
+      "name": "Hole2",
+      "type": "Pocket",
+      "sketch": "SkHole2",
+      "volume_delta": -3078.760801,
+      "expected_volume_delta": -3078.760801
+    }
+  ],
+  "dims": {
+    "BaseDia": 80.0,
+    "BaseHeight": 10.0,
+    "Pad2Dia": 36.0,
+    "Pad2Height": 15.0,
+    "Hole1Dia": 20.0,
+    "Hole1Depth": 25.0,
+    "Overcut": 1.0,
+    "Hole2Dia": 7.0,
+    "Hole2X": 30.0,
+    "Hole2Y": 30.0,
+    "Hole2X_2": -21.21,
+    "Hole2Y_2": -21.21,
+    "Hole2Depth": 10.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.018,
+    "recognise": 0.636,
+    "build": 0.201,
+    "verify": 1.621,
+    "total": 2.484
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "snapped": {
+    "Hole2X_2": {
+      "from": -21.21320343559,
+      "to": -21.21
+    },
+    "Hole2Y_2": {
+      "from": -21.21320343559,
+      "to": -21.21
+    }
+  },
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 0.0045299895681610355,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.00453,
+        "surface": "Cylinder",
+        "at": [
+          18.769,
+          18.708,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00453,
+        "surface": "Cylinder",
+        "at": [
+          23.654,
+          23.716,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00453,
+        "surface": "Cylinder",
+        "at": [
+          -23.654,
+          -23.716,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00453,
+        "surface": "Cylinder",
+        "at": [
+          -18.769,
+          -18.708,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00453,
+        "surface": "Plane",
+        "at": [
+          18.771,
+          18.706,
+          10.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

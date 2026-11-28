@@ -1,0 +1,14 @@
+envelope Z: 2 bands -> 2 pads
+  1 candidates
+  1 candidates
+  1 candidates
+  1 candidates
+  1 candidates
+  1 candidates
+  1 candidates
+plan Z: ok=True features=4 leftover=0 score=(0, 0, 4, 9) (0.8s)
+  Base: Pad(stock Z [0.0000,10.0000] regions=1 over=False,False entry=lo) dofs=0 cons=3 delta=78539.8163
+  Pad2: Pad(stock Z [10.0000,18.0000] regions=1 over=False,False entry=lo) dofs=0 cons=3 delta=10053.0965
+  Hole1: Pocket(hole Z [0.0000,18.0000] regions=1 over=True,True entry=hi) dofs=0 cons=3 delta=-3619.1147
+  Hole2: Pocket(hole Z [0.0000,10.0000] regions=6 over=True,True entry=hi) dofs=0 cons=14 delta=-3015.9289
+status=ok features=4 sketches_fc=True max_dev=0.00089 flagged=0 time=2.405s

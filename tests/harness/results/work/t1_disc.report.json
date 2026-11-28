@@ -1,0 +1,100 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t1_disc.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t1_disc.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 7539.8223686155025,
+  "volume_out": 7539.8223686155025,
+  "volume_rel_error": 0.0,
+  "max_deviation_mm": 7.105427357601002e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 7539.822369,
+      "expected_volume_delta": 7539.822369
+    }
+  ],
+  "dims": {
+    "BaseDia": 40.0,
+    "BaseHeight": 6.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.006,
+    "recognise": 0.017,
+    "build": 0.083,
+    "verify": 0.191,
+    "total": 0.3
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 7.105427357601002e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -20.0,
+          -0.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -20.0,
+          -0.0,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -20.0,
+          -0.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -20.0,
+          -0.0,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -20.0,
+          -0.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

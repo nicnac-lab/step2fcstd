@@ -1,0 +1,150 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t3_polygon_notch.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 20691.097462324564,
+  "volume_out": 20690.313326747004,
+  "volume_rel_error": 3.789724440608972e-05,
+  "max_deviation_mm": 0.0037816118072216015,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 30
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 20690.313327,
+      "expected_volume_delta": 20691.097462
+    }
+  ],
+  "dims": {
+    "BaseWidth": 59.713,
+    "BaseLength": 54.925,
+    "BaseEdge1": 6.0,
+    "BaseEdge2": 7.41,
+    "BaseEdge3": 7.53,
+    "BaseEdge4": 11.81,
+    "BaseEdge5": 12.49,
+    "BaseEdge6": 24.115174725,
+    "BaseEdge7": 25.893347891,
+    "BaseEdge8": 32.32,
+    "BaseEdge9": 32.79,
+    "BaseEdge10": 35.67,
+    "BaseAngle1": 60.988333912,
+    "BaseAngle2": 123.895651551,
+    "BaseAngle3": -145.0,
+    "BaseX": 16.465466106,
+    "BaseY": 7.866919721,
+    "BaseHeight": 9.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.008,
+    "recognise": 0.043,
+    "build": 0.125,
+    "verify": 0.668,
+    "total": 0.849
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "snapped": {
+    "BaseLength": {
+      "from": 54.923,
+      "to": 54.925
+    },
+    "BaseEdge2": {
+      "from": 7.411887181,
+      "to": 7.41
+    },
+    "BaseEdge3": {
+      "from": 7.527548603,
+      "to": 7.53
+    },
+    "BaseEdge4": {
+      "from": 11.811516264,
+      "to": 11.81
+    },
+    "BaseEdge5": {
+      "from": 12.487784963,
+      "to": 12.49
+    },
+    "BaseEdge8": {
+      "from": 32.3215876,
+      "to": 32.32
+    },
+    "BaseEdge9": {
+      "from": 32.790522792,
+      "to": 32.79
+    },
+    "BaseEdge10": {
+      "from": 35.671483429,
+      "to": 35.67
+    }
+  },
+  "verification": {
+    "max_deviation_unflagged_mm": 0.0037816118072216015,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.00378,
+        "surface": "Plane",
+        "at": [
+          -11.85,
+          26.091,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00378,
+        "surface": "Plane",
+        "at": [
+          -11.85,
+          26.091,
+          9.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00378,
+        "surface": "Plane",
+        "at": [
+          -11.85,
+          26.091,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00378,
+        "surface": "Plane",
+        "at": [
+          -11.85,
+          26.091,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.00334,
+        "surface": "Plane",
+        "at": [
+          12.227,
+          27.468,
+          0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

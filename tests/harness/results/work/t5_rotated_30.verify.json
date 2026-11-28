@@ -1,0 +1,172 @@
+{
+  "step": "/home/claude/step2fcstd/tests/corpus/step/t5_rotated_30.stp",
+  "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t5_rotated_30.FCStd",
+  "checks": {
+    "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+    },
+    "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+    },
+    "volume": {
+      "ok": true,
+      "ref": 13485.84073464102,
+      "out": 13485.840734641019,
+      "rel_error": 1.348814241053156e-16,
+      "tol": 0.0019994258059473475
+    },
+    "deviation": {
+      "ok": true,
+      "max": 2.808666774861361e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+        "n": 6599,
+        "max": 2.808666774861361e-15,
+        "mean": 2.1666201482324962e-17,
+        "p99": 8.881784197001252e-16,
+        "n_above_tol": 0,
+        "exact_queries": 0,
+        "worst_point": [
+          6.75,
+          12.8349,
+          7.3333
+        ],
+        "worst_face": 6,
+        "worst_face_type": "Cylinder",
+        "faces_above_tol": [],
+        "area_above_tol": 0,
+        "refined_faces": 0
+      },
+      "out_to_ref": {
+        "n": 6599,
+        "max": 2.6645352591003757e-15,
+        "mean": 1.1978766381771653e-17,
+        "p99": 0.0,
+        "n_above_tol": 0,
+        "exact_queries": 0,
+        "worst_point": [
+          6.75,
+          12.8349,
+          7.3333
+        ],
+        "worst_face": 6,
+        "worst_face_type": "Cylinder",
+        "faces_above_tol": [],
+        "area_above_tol": 0,
+        "refined_faces": 0
+      },
+      "spacing": 0.9480495412466092
+    },
+    "sketches": {
+      "ok": true,
+      "n": 3,
+      "bad": [],
+      "n_dimensions": 11,
+      "n_dimensions_expr_driven": 11
+    },
+    "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 11,
+      "n_expr": 11
+    },
+    "dims": {
+      "ok": true,
+      "n_aliases": 15,
+      "found": {
+        "Length": "BaseWidth",
+        "Width": "BaseLength",
+        "Height": "BaseHeight",
+        "Angle": "BaseWidth",
+        "PocketL": "Pocket1Width",
+        "PocketW": "Pocket1Length",
+        "PocketDepth": "Pocket1Depth",
+        "HoleDia": "Hole1Dia"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+        "BaseWidth": 60.0,
+        "BaseLength": 30.0,
+        "BaseHeight": 8.0,
+        "Pocket1Width": 20.0,
+        "Pocket1Length": 10.0,
+        "Pocket1X": 20.0,
+        "Pocket1Y": 10.0,
+        "Pocket1Depth": 3.0,
+        "Overcut": 1.0,
+        "Hole1Dia": 5.0,
+        "Hole1X": 8.0,
+        "Hole1Y": 15.0,
+        "Hole1X_2": 52.0,
+        "Hole1Y_2": 15.0,
+        "Hole1Depth": 8.0
+      }
+    },
+    "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+        "valid": true,
+        "n_solids": 1,
+        "volume": 14925.840734641019,
+        "area": 5848.787595947438,
+        "bbox": [
+          0.0,
+          0.0,
+          0.0,
+          66.0,
+          30.0,
+          8.0
+        ],
+        "com": [
+          33.18374025589807,
+          15.0,
+          3.899503148488066
+        ]
+      },
+      "ok": true
+    }
+  },
+  "timings": {
+    "open": 0.08,
+    "recompute": 0.03,
+    "deviation": 3.4,
+    "checks": 3.4,
+    "total": 3.56
+  },
+  "ref": {
+    "volume": 13485.84073464102,
+    "area": 5392.787595947438,
+    "n_solids_file": 1
+  },
+  "reference_objects_outside_body": [
+    "OriginalSTEP"
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad"
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket"
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket"
+    }
+  ]
+}

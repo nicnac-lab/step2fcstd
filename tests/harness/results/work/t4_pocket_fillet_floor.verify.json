@@ -1,0 +1,362 @@
+{
+  "step": "/home/claude/step2fcstd/tests/corpus/step/t4_pocket_fillet_floor.stp",
+  "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t4_pocket_fillet_floor.FCStd",
+  "checks": {
+    "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+    },
+    "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 1.7000867626730175e-15,
+      "stored_valid": true,
+      "stored_n_solids": 1
+    },
+    "volume": {
+      "ok": false,
+      "ref": 59844.59298554438,
+      "out": 59916.592985178024,
+      "rel_error": 0.001203116205519733,
+      "tol": 0.001081546165084673
+    },
+    "deviation": {
+      "ok": false,
+      "max": 2.9999999999999982,
+      "tol": 0.01,
+      "ref_to_out": {
+        "n": 7084,
+        "max": 1.9381467222562474,
+        "mean": 0.002416127534879909,
+        "p99": 2.0946408903331478e-13,
+        "n_above_tol": 12,
+        "exact_queries": 12,
+        "worst_point": [
+          16.0619,
+          13.0619,
+          10.7101
+        ],
+        "worst_face": -1,
+        "worst_face_type": "edge",
+        "faces_above_tol": [],
+        "area_above_tol": 0,
+        "refined_faces": 0
+      },
+      "out_to_ref": {
+        "n": 13416,
+        "max": 2.9999999999999982,
+        "mean": 0.4721627278549233,
+        "p99": 2.6250000000000036,
+        "n_above_tol": 6003,
+        "exact_queries": 6015,
+        "refined_faces": 6,
+        "refined": true,
+        "worst_point": [
+          18.0,
+          15.0,
+          13.0
+        ],
+        "worst_face": 11,
+        "worst_face_type": "Plane",
+        "faces_above_tol": [
+          {
+            "face": 11,
+            "type": "Plane",
+            "area": 9.0,
+            "max": 3.0,
+            "bbox": [
+              15.0,
+              12.0,
+              13.0,
+              18.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 10,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              15.0,
+              15.0,
+              10.0,
+              18.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 12,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              18.0,
+              12.0,
+              10.0,
+              18.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 8,
+            "type": "Plane",
+            "area": 9.0,
+            "max": 3.0,
+            "bbox": [
+              15.0,
+              35.0,
+              13.0,
+              18.0,
+              38.0,
+              13.0
+            ]
+          },
+          {
+            "face": 6,
+            "type": "Plane",
+            "area": 9.0,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              35.0,
+              13.0,
+              55.0,
+              38.0,
+              13.0
+            ]
+          },
+          {
+            "face": 9,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              15.0,
+              35.0,
+              10.0,
+              18.0,
+              35.0,
+              13.0
+            ]
+          },
+          {
+            "face": 7,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              18.0,
+              35.0,
+              10.0,
+              18.0,
+              38.0,
+              13.0
+            ]
+          },
+          {
+            "face": 14,
+            "type": "Plane",
+            "area": 9.0,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              12.0,
+              13.0,
+              55.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 16,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              35.0,
+              10.0,
+              55.0,
+              35.0,
+              13.0
+            ]
+          },
+          {
+            "face": 15,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              15.0,
+              10.0,
+              55.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 13,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              12.0,
+              10.0,
+              52.0,
+              15.0,
+              13.0
+            ]
+          },
+          {
+            "face": 5,
+            "type": "Plane",
+            "area": 7.069,
+            "max": 3.0,
+            "bbox": [
+              52.0,
+              35.0,
+              10.0,
+              52.0,
+              38.0,
+              13.0
+            ]
+          }
+        ],
+        "area_above_tol": 92.552
+      },
+      "spacing": 1.4688395651507649
+    },
+    "sketches": {
+      "ok": true,
+      "n": 4,
+      "bad": [],
+      "n_dimensions": 16,
+      "n_dimensions_expr_driven": 16
+    },
+    "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 16,
+      "n_expr": 16
+    },
+    "dims": {
+      "ok": true,
+      "n_aliases": 24,
+      "found": {
+        "Length": "BaseWidth",
+        "Width": "BaseLength",
+        "Height": "BaseHeight",
+        "PocketL": "Pocket2Width",
+        "PocketW": "Pocket1Length",
+        "PocketDepth": "Pocket1Height",
+        "FloorR": "Pocket1R"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+        "BaseLength": 50.0,
+        "BaseHeight": 20.0,
+        "BaseWidth": 70.0,
+        "Pocket1X": 52.0,
+        "Pocket1R": 3.0,
+        "Pocket1Length": 26.0,
+        "Pocket1Height": 10.0,
+        "Pocket1Y": 15.0,
+        "Pocket1Z": 13.0,
+        "Pocket1Depth": 34.0,
+        "Pocket2Y": 35.0,
+        "Pocket2R": 3.0,
+        "Pocket2Width": 40.0,
+        "Pocket2Height": 10.0,
+        "Pocket2X": 18.0,
+        "Pocket2Z": 13.0,
+        "Pocket2Depth": 20.0,
+        "Pocket3Z": 20.0,
+        "Pocket3Width": 40.0,
+        "Pocket3Length": 26.0,
+        "Pocket3X": 15.0,
+        "Pocket3Y": 12.0,
+        "Pocket3Depth": 7.0,
+        "Overcut": 1.0
+      }
+    },
+    "param": {
+      "alias": "BaseWidth",
+      "old": 70.0,
+      "new": 77.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+        "valid": true,
+        "n_solids": 1,
+        "volume": 66916.59298517808,
+        "area": 13945.486677646206,
+        "bbox": [
+          -8.881784197001264e-14,
+          -1.2412293415309245e-13,
+          -2.8421709430404007e-13,
+          77.00000000000027,
+          50.00000000000013,
+          20.00000000000007
+        ],
+        "com": [
+          39.02740169481878,
+          24.999999999999975,
+          9.227422994235173
+        ]
+      },
+      "ok": true
+    }
+  },
+  "timings": {
+    "open": 0.09,
+    "recompute": 0.1,
+    "deviation": 6.36,
+    "checks": 6.36,
+    "total": 6.68
+  },
+  "ref": {
+    "volume": 59844.59298554438,
+    "area": 12944.938008913728,
+    "n_solids_file": 1
+  },
+  "reference_objects_outside_body": [
+    "OriginalSTEP",
+    "Unrecognised1",
+    "Unrecognised1Faces",
+    "Unrecognised2",
+    "Unrecognised2Faces",
+    "Unrecognised3",
+    "Unrecognised3Faces",
+    "Unrecognised4",
+    "Unrecognised4Faces"
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad"
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket2",
+      "type": "Pocket"
+    },
+    {
+      "name": "Pocket3",
+      "type": "Pocket"
+    }
+  ]
+}

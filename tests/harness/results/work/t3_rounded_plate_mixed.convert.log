@@ -1,0 +1,4 @@
+envelope Z: 1 bands -> 1 pads
+plan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.1s)
+  Base: Pad(stock Z [0.0000,8.0000] regions=1 over=False,False entry=lo) dofs=0 cons=17 delta=42341.5927
+status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.924s

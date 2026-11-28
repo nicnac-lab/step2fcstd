@@ -1,0 +1,6 @@
+envelope Y: 1 bands -> 1 pads
+  1 candidates
+plan Y: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)
+  Base: Pad(stock Y [0.0000,25.0000] regions=1 over=False,False entry=lo) dofs=0 cons=10 delta=27585.7293
+  Hole1: Pocket(hole Y [0.0000,25.0000] regions=1 over=True,True entry=hi) dofs=0 cons=3 delta=-2827.4334
+status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.058s

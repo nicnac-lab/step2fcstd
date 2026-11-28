@@ -1,0 +1,7 @@
+envelope Z: 2 bands -> 2 pads
+plan Z: ok=False features=0 leftover=0 score=(1, 0, 0, 0) (0.0s)
+envelope Y: 1 bands -> 1 pads
+plan Y: ok=False features=0 leftover=0 score=(1, 0, 0, 0) (0.0s)
+envelope X: 1 bands -> 1 pads
+plan X: ok=False features=0 leftover=0 score=(1, 0, 0, 0) (0.0s)
+status=failed features=0 sketches_fc=False max_dev=None flagged=0 time=1.289s

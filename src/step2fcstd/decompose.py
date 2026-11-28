@@ -15,13 +15,14 @@ from .analyze import make_bands, face_roles, merge_values, axis_events
 
 class Prism:
     __slots__ = ("axis", "lo", "hi", "face", "fc", "kind", "source", "over_lo", "over_hi",
-                 "_shape", "events")
+                 "_shape", "events", "_px")
 
     def __init__(self, axis, lo, hi, face, fc, kind, source):
         self.axis, self.lo, self.hi, self.face, self.fc = axis, lo, hi, face, fc
         self.kind, self.source = kind, source       # kind 'cut'|'add'
         self.over_lo = self.over_hi = False
         self._shape = None
+        self._px = {}
         self.events = []
 
     def shape(self):
@@ -35,15 +36,22 @@ class Prism:
     def set_range(self, lo, hi):
         self.lo, self.hi = lo, hi
         self._shape = None
+        self._px = {}
+
+    def proxy(self, d):
+        """Prism grown (d>0) or shrunk (d<0) by |d| everywhere: avoids coincident-face booleans."""
+        if d not in self._px:
+            self._px[d] = offset_prism(self.face, self.axis, self.fc, self.lo, self.hi, d)
+        return self._px[d]
 
     @property
     def volume(self):
         return self.face.Area * (self.hi - self.lo)
 
     def key(self):
-        c = self.face.CenterOfMass
+        c = to_local(self.face.CenterOfMass, self.axis)
         return (self.axis, round(self.lo, 4), round(self.hi, 4), round(self.face.Area, 3),
-                round(c.x, 3), round(c.y, 3), round(c.z, 3))
+                round(c[0], 3), round(c[1], 3))
 
     def __repr__(self):
         return (f"Prism({self.kind} {self.axis} [{self.lo:.4f},{self.hi:.4f}] area={self.face.Area:.3f}"
@@ -57,12 +65,34 @@ class CoverResult:
         self.notes = []
 
 
+PROXY = 1e-4
+
+
+def offset_face(face, d):
+    try:
+        f = face.makeOffset2D(d, 0, False, False, False)
+        fs = f.Faces
+        if fs:
+            return fs[0] if len(fs) == 1 else f
+    except Exception:
+        pass
+    return face
+
+
+def offset_prism(face, axis, fc, lo, hi, d):
+    f = offset_face(face, d)
+    if hi - lo + 2 * d <= 0:
+        return prism(face, axis, fc, lo, hi)
+    return prism(f, axis, fc, lo - d, hi + d)
+
+
 def _vol_tol(shape_area, tol):
     return max(1e-6, 0.25 * tol * shape_area)
 
 
 def _inside(p_shape, allowed, tol):
-    """Is p_shape inside `allowed` (up to a thin sliver of thickness ~tol)?"""
+    """Is p_shape inside `allowed` (up to a thin sliver of thickness ~tol)?
+    p_shape should be a slightly shrunk proxy so that no faces coincide."""
     try:
         out = p_shape.cut(allowed)
         return out.Volume <= _vol_tol(p_shape.Area, tol)
@@ -134,14 +164,14 @@ def generate_candidates(C, kind, allowed, tol, log=None):
             if i is not None:
                 while i > 0:
                     a = edges[i - 1]
-                    if not _inside(prism(face, axis, fc, a, edges[i]), allowed, tol):
+                    if not _inside(offset_prism(face, axis, fc, a, edges[i], -PROXY), allowed, tol):
                         break
                     i -= 1
                 lo = edges[i]
             if j is not None:
                 while j < len(edges) - 1:
                     b = edges[j + 1]
-                    if not _inside(prism(face, axis, fc, edges[j], b), allowed, tol):
+                    if not _inside(offset_prism(face, axis, fc, edges[j], b, -PROXY), allowed, tol):
                         break
                     j += 1
                 hi = edges[j]
@@ -156,12 +186,39 @@ def generate_candidates(C, kind, allowed, tol, log=None):
             seen.add(k)
             cands.append(p)
 
+        others = []
+        for f, r in roles:
+            if r == "other":
+                try:
+                    obb = f.optimalBoundingBox(False, False)
+                except Exception:
+                    obb = f.BoundBox
+                others.append(obb)
+        ua, va = FRAME_UV_AXES[axis]
+
+        def region_dirty(reg, b):
+            rb = reg.BoundBox
+            for obb in others:
+                a0, a1 = bbox_range(obb, axis)
+                if not (a0 < b.hi - 1e-7 and a1 > b.lo + 1e-7):
+                    continue
+                hit = True
+                for ax2 in (ua, va):
+                    r0, r1 = bbox_range(rb, ax2)
+                    o0, o1 = bbox_range(obb, ax2)
+                    if o1 < r0 - 1e-6 or o0 > r1 + 1e-6:
+                        hit = False
+                        break
+                if hit:
+                    return True
+            return False
+
         for b in bands:
-            if not b.clean:
-                continue
             regions = section_faces(C, axis, b.mid)
             for reg in regions:
                 if reg.Area < 1e-8:
+                    continue
+                if not b.clean and region_dirty(reg, b):
                     continue
                 lo, hi = extend(reg, b.mid, b.lo, b.hi, True, True)
                 add(reg, b.mid, lo, hi, "section")
@@ -177,7 +234,7 @@ def generate_candidates(C, kind, allowed, tol, log=None):
                 continue
             fc = 0.5 * (lo + hi)
             face = _circle_face(axis, c_loc, r, fc)
-            if not _inside(prism(face, axis, fc, lo, hi), allowed, tol):
+            if not _inside(offset_prism(face, axis, fc, lo, hi, -PROXY), allowed, tol):
                 continue
             lo, hi = extend(face, fc, lo, hi, False, False)
             add(face, fc, lo, hi, "cylinder")
@@ -186,62 +243,100 @@ def generate_candidates(C, kind, allowed, tol, log=None):
     return cands
 
 
-def greedy_cover(C, cands, vol_eps, log=None):
-    """Lazy greedy set cover of solid C by candidate prisms. Returns (selected, remaining)."""
-    remaining = C
-    rem_vol = C.Volume
-    selected = []
-    # upper bounds
-    ub = {id(p): min(p.volume, rem_vol) for p in cands}
-    pool = list(cands)
-    while pool and rem_vol > vol_eps:
-        pool.sort(key=lambda p: -ub[id(p)])
-        best, best_gain, best_rem = None, 0.0, None
-        for p in pool:
-            if ub[id(p)] <= best_gain + 1e-12:
-                break
+def _useful(p, mask):
+    """Part of the prism that actually lies in the residual (prism minus the mask region)."""
+    if p._px.get("useful") is None:
+        try:
+            q = p.shape().cut(mask) if mask is not None else p.shape()
+        except Exception:
+            q = p.shape()
+        p._px["useful"] = q
+    return p._px["useful"]
+
+
+def _union(shapes):
+    shapes = [s for s in shapes if s is not None]
+    if not shapes:
+        return None
+    if len(shapes) == 1:
+        return shapes[0]
+    try:
+        return shapes[0].fuse(shapes[1:])
+    except Exception:
+        u = shapes[0]
+        for s in shapes[1:]:
             try:
-                r = remaining.cut(p.shape())
-                g = rem_vol - r.Volume
+                u = u.fuse(s)
             except Exception:
-                g, r = 0.0, None
+                pass
+        return u
+
+
+def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
+    """Lazy greedy set cover of the residual (volume total_vol) by candidate prisms.
+
+    Gains are computed only from prism-vs-prism and prism-vs-mask booleans (the mask is the
+    simple stock envelope or its complement), never against the freeform target itself,
+    which keeps them robust when the target's own booleans are flaky.
+    """
+    selected = []
+    covered = None          # union of grown proxies of selected prisms
+    rem = total_vol
+    ub = {}
+    for p in cands:
+        q = _useful(p, mask)
+        ub[id(p)] = q.Volume
+    pool = [p for p in cands if ub[id(p)] > vol_eps]
+    while pool and rem > vol_eps:
+        pool.sort(key=lambda p: -ub[id(p)])
+        evals = []
+        best_gain = 0.0
+        for p in pool:
+            if ub[id(p)] < 0.98 * best_gain:
+                break
+            q = _useful(p, mask)
+            if covered is None:
+                g = q.Volume
+            else:
+                try:
+                    g = q.cut(covered).Volume
+                except Exception:
+                    g = 0.0
             ub[id(p)] = g
-            if g > best_gain:
-                best, best_gain, best_rem = p, g, r
-        if best is None or best_gain <= vol_eps:
+            evals.append((g, p))
+            best_gain = max(best_gain, g)
+        if best_gain <= vol_eps:
             break
+        # among near-best gains prefer the prism with the least redundant volume
+        near = [(p.volume, -g, p) for g, p in evals if g >= 0.98 * best_gain]
+        near.sort(key=lambda t: (t[0], t[1]))
+        best = near[0][2]
+        g = ub[id(best)]
         selected.append(best)
         pool.remove(best)
-        remaining = best_rem
-        rem_vol = remaining.Volume
-    return selected, remaining
+        covered = best.proxy(PROXY) if covered is None else _union([covered, best.proxy(PROXY)])
+        rem -= g
+    return selected, covered
 
 
-def shrink(selected, C, bigbox, vol_eps):
+def shrink(selected, mask, vol_eps):
     """Retract prism ends band by band while the removed slab is not needed."""
     if len(selected) < 2:
         return
-    try:
-        notC = bigbox.cut(C)
-    except Exception:
-        return
     for p in selected:
-        others = [q.shape() for q in selected if q is not p]
-        try:
-            ou = others[0].fuse(others[1:]) if len(others) > 1 else others[0]
-        except Exception:
-            continue
+        others = _union([q.proxy(PROXY) for q in selected if q is not p])
         ev = [e for e in p.events if p.lo - 1e-9 <= e <= p.hi + 1e-9]
         if len(ev) < 3:
             continue
 
         def needed(a, b):
             try:
-                s = p.slab(a, b).cut(notC).cut(ou)
-                return s.Volume > vol_eps
+                s = offset_prism(p.face, p.axis, p.fc, a, b, -PROXY)
+                if mask is not None:
+                    s = s.cut(mask)
+                return s.cut(others).Volume > vol_eps
             except Exception:
                 return True
-        # top
         hi = p.hi
         k = len(ev) - 1
         while k > 1 and not needed(ev[k - 1], hi):
@@ -261,25 +356,87 @@ def set_overcuts(selected, air, overcut, tol):
         if p.kind != "cut":
             continue
         try:
-            p.over_hi = _inside(p.slab(p.hi, p.hi + overcut), air, tol * 0.1)
-            p.over_lo = _inside(p.slab(p.lo - overcut, p.lo), air, tol * 0.1)
+            p.over_hi = _inside(offset_prism(p.face, p.axis, p.fc, p.hi, p.hi + overcut, -PROXY), air, tol * 0.1)
+            p.over_lo = _inside(offset_prism(p.face, p.axis, p.fc, p.lo - overcut, p.lo, -PROXY), air, tol * 0.1)
         except Exception:
             pass
 
 
-def cover(C, kind, allowed, bigbox, air, tol, overcut=1.0, log=None):
+def _interior_point(solid):
+    c = solid.CenterOfMass
+    if solid.isInside(c, 1e-7, False):
+        return c
+    bb = solid.BoundBox
+    import random
+    rnd = random.Random(1)
+    for _ in range(200):
+        p = V(rnd.uniform(bb.XMin, bb.XMax), rnd.uniform(bb.YMin, bb.YMax), rnd.uniform(bb.ZMin, bb.ZMax))
+        if solid.isInside(p, 1e-7, False):
+            return p
+    return None
+
+
+def leftover_solids(comps, covered, expected_left, tol):
+    """Residual not covered by the selected prisms (robust against failing booleans)."""
+    if covered is None:
+        return list(comps)
+    out = []
+    try:
+        res = [c.cut(covered) for c in comps]
+        vol = sum(r.Volume for r in res)
+        if abs(vol - expected_left) <= max(0.02 * expected_left, 1e-3 + 1e-6 * sum(c.Volume for c in comps)):
+            for r in res:
+                out += list(r.Solids)
+            return out
+    except Exception:
+        pass
+    # fallback: split with generalFuse and classify pieces by an interior point
+    out = []
+    for c in comps:
+        try:
+            pieces = c.generalFuse([covered])[0].Solids
+        except Exception:
+            out.append(c)
+            continue
+        for pc in pieces:
+            pt = _interior_point(pc)
+            if pt is None:
+                continue
+            if c.isInside(pt, 1e-7, False) and not covered.isInside(pt, 1e-7, False):
+                out.append(pc)
+    return out
+
+
+def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None):
+    """Cover residual components with prisms.
+
+    kind 'cut': comps are parts of (stock - target); allowed = void of the target;
+                mask = air outside stock and target.
+    kind 'add': comps are parts of (target - stock); allowed = target; mask = stock.
+    """
     res = CoverResult()
-    vol_eps = max(1e-5, 1e-7 * C.Volume)
-    cands = generate_candidates(C, kind, allowed, tol, log)
-    sel, rem = greedy_cover(C, cands, vol_eps, log)
-    shrink(sel, C, bigbox, vol_eps)
-    if air is not None:
+    total = sum(c.Volume for c in comps)
+    vol_eps = max(1e-5, 1e-7 * total)
+    cands = []
+    for C in comps:
+        cands += generate_candidates(C, kind, allowed, tol, log)
+    sel, covered = greedy_cover(total, cands, mask, vol_eps, log)
+    shrink(sel, mask, vol_eps)
+    if kind == "cut" and air is not None:
         set_overcuts(sel, air, overcut, tol)
     res.prisms = sel
-    for s in (rem.Solids if rem is not None else []):
+    sel_px = _union([p.proxy(PROXY) for p in sel])
+    got = 0.0
+    if sel_px is not None:
+        try:
+            got = (sel_px.cut(mask) if mask is not None else sel_px).Volume
+        except Exception:
+            got = 0.0
+    expected_left = max(0.0, total - got)
+    left = leftover_solids(comps, sel_px, expected_left, tol) if expected_left > vol_eps or sel_px is None else []
+    for s in left:
         if s.Volume <= vol_eps:
             continue
-        # ignore slivers thinner than tol
         if s.Volume <= 0.5 * tol * s.Area:
             res.notes.append(f"ignored sliver {s.Volume:.4g} mm3")
             continue

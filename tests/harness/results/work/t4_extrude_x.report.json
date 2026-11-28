@@ -1,0 +1,137 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t4_extrude_x.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t4_extrude_x.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 34267.61065788305,
+  "volume_out": 34267.61065788306,
+  "volume_rel_error": 2.1232754412976959e-16,
+  "max_deviation_mm": 7.105427357601002e-15,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 6
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 22400.0,
+      "expected_volume_delta": 22400.0
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 12320.0,
+      "expected_volume_delta": 12320.0
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -452.389342,
+      "expected_volume_delta": -452.389342
+    }
+  ],
+  "dims": {
+    "BaseWidth": 70.0,
+    "BaseLength": 40.0,
+    "BaseHeight": 8.0,
+    "Pad2Width": 70.0,
+    "Pad2Length": 8.0,
+    "Pad2Height": 22.0,
+    "Hole1Dia": 6.0,
+    "Hole1X": 15.0,
+    "Hole1Y": 24.0,
+    "Hole1X_2": 55.0,
+    "Hole1Y_2": 24.0,
+    "Hole1Depth": 8.0,
+    "Overcut": 1.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.007,
+    "recognise": 0.166,
+    "build": 0.146,
+    "verify": 0.915,
+    "total": 1.241
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 7.105427357601002e-15,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          12.0,
+          24.0,
+          8.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          52.0,
+          24.0,
+          8.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.898,
+          21.21,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          57.479,
+          25.69,
+          8.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          17.895,
+          23.213,
+          0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

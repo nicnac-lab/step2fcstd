@@ -34,12 +34,16 @@
     {
       "name": "LegA",
       "value": 40.0,
-      "alt": []
+      "alt": [
+        32.0
+      ]
     },
     {
       "name": "LegB",
       "value": 30.0,
-      "alt": []
+      "alt": [
+        22.0
+      ]
     },
     {
       "name": "Thick",

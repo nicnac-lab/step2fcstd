@@ -158,6 +158,34 @@ class SketchBuilder:
                 elif abs(dx) <= lim * L:
                     self.try_add(C("Vertical", g))
 
+    def _perp_parallel(self):
+        lines = []
+        for ids in self.geo:
+            n = len(ids)
+            for i, (s, g, sp, ep) in enumerate(ids):
+                if s.kind == "line":
+                    d = (s.p1[0] - s.p0[0], s.p1[1] - s.p0[1])
+                    L = math.hypot(*d)
+                    lines.append((g, (d[0] / L, d[1] / L), s.fitted))
+            # adjacent perpendicular lines
+            for i in range(n):
+                s, g, _, _ = ids[i]
+                t, h, _, _ = ids[(i + 1) % n]
+                if s.kind == "line" and t.kind == "line" and g != h:
+                    d1 = (s.p1[0] - s.p0[0], s.p1[1] - s.p0[1])
+                    d2 = (t.p1[0] - t.p0[0], t.p1[1] - t.p0[1])
+                    c = abs(d1[0] * d2[0] + d1[1] * d2[1]) / (math.hypot(*d1) * math.hypot(*d2))
+                    if c < (1e-4 if (s.fitted or t.fitted) else 1e-7):
+                        self.try_add(C("Perpendicular", g, h))
+        # parallel lines (any loop)
+        for i in range(len(lines)):
+            for j in range(i + 1, len(lines)):
+                g, d, f1 = lines[i]
+                h, e, f2 = lines[j]
+                cr = abs(d[0] * e[1] - d[1] * e[0])
+                if cr < (1e-4 if (f1 or f2) else 1e-7):
+                    self.try_add(C("Parallel", g, h))
+
     def _equal(self):
         rs = []
         for ids in self.geo:
@@ -198,6 +226,7 @@ class SketchBuilder:
                 self.add_dim(C("Radius" if k == "arc" else "Diameter", g, r if k == "arc" else 2 * r),
                              f"{p}R", r if k == "arc" else 2 * r, "radius")
         verts = [q for q in self.points if q[3] == "vertex"]
+        bb = self.bbox
         # overall extents
         if len(verts) >= 2:
             for dim_i, (cname, ax) in enumerate((("DistanceX", self.ua), ("DistanceY", self.va))):
@@ -206,31 +235,59 @@ class SketchBuilder:
                 a = min(verts, key=lambda q: q[2][dim_i])
                 b = max(verts, key=lambda q: q[2][dim_i])
                 val = b[2][dim_i] - a[2][dim_i]
-                if val > 1e-6:
+                lo_b, hi_b = (bb[0], bb[2]) if dim_i == 0 else (bb[1], bb[3])
+                extreme = abs(a[2][dim_i] - lo_b) < 1e-6 and abs(b[2][dim_i] - hi_b) < 1e-6
+                if val > 1e-6 and extreme:
                     self.add_dim(C(cname, a[0], a[1], b[0], b[1], val), f"{p}{AXIS_EXTENT[ax]}", val,
                                  f"overall {AXIS_EXTENT[ax].lower()} ({ax})")
-        # line lengths
-        for ids in self.geo:
-            for s, g, sp, ep in ids:
+        # distances between arc / circle centres (e.g. link centres)
+        cents = []
+        seen = set()
+        for g, pos, xy, kind in self.points:
+            if kind == "center" and (g, pos) not in seen:
+                seen.add((g, pos))
+                cents.append((g, pos, xy))
+        nc = 0
+        for i in range(len(cents)):
+            for j in range(i + 1, len(cents)):
                 if self.dof == 0:
                     return
-                if s.kind != "line":
+                g1, p1, a = cents[i]
+                g2, p2, b = cents[j]
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                if math.hypot(dx, dy) < 1e-6:
                     continue
-                dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
-                L = math.hypot(dx, dy)
-                if abs(dy) <= 1e-4 * L:
-                    a, b = (1, 2) if s.p1[0] >= s.p0[0] else (2, 1)
-                    self.n_line += 1
-                    self.add_dim(C("DistanceX", g, a, g, b, abs(dx)), f"{p}Edge{self.n_line}", abs(dx),
-                                 f"edge length ({self.ua})")
-                elif abs(dx) <= 1e-4 * L:
-                    a, b = (1, 2) if s.p1[1] >= s.p0[1] else (2, 1)
-                    self.n_line += 1
-                    self.add_dim(C("DistanceY", g, a, g, b, abs(dy)), f"{p}Edge{self.n_line}", abs(dy),
-                                 f"edge length ({self.va})")
-                else:
-                    self.n_line += 1
-                    self.add_dim(C("Distance", g, L), f"{p}Edge{self.n_line}", L, "edge length")
+                if abs(dy) < 1e-7:
+                    self.try_add(C("Horizontal", g1, p1, g2, p2))
+                    nc += 1
+                    if dx < 0:
+                        g1, p1, g2, p2, dx = g2, p2, g1, p1, -dx
+                    self.add_dim(C("DistanceX", g1, p1, g2, p2, dx), f"{p}CentreDist{nc}", dx, "centre distance")
+                elif abs(dx) < 1e-7:
+                    self.try_add(C("Vertical", g1, p1, g2, p2))
+                    nc += 1
+                    if dy < 0:
+                        g1, p1, g2, p2, dy = g2, p2, g1, p1, -dy
+                    self.add_dim(C("DistanceY", g1, p1, g2, p2, dy), f"{p}CentreDist{nc}", dy, "centre distance")
+        # line lengths (shortest first: thicknesses are what designers dimension)
+        lines = sorted([(s.length(), s, g) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"],
+                       key=lambda t: t[0])
+        for _, s, g in lines:
+            if self.dof == 0:
+                return
+            dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
+            L = math.hypot(dx, dy)
+            name = f"{p}Edge{self.n_line + 1}"
+            if abs(dy) <= 1e-4 * L:
+                a, b = (1, 2) if s.p1[0] >= s.p0[0] else (2, 1)
+                ok = self.add_dim(C("DistanceX", g, a, g, b, abs(dx)), name, abs(dx), f"edge length ({self.ua})")
+            elif abs(dx) <= 1e-4 * L:
+                a, b = (1, 2) if s.p1[1] >= s.p0[1] else (2, 1)
+                ok = self.add_dim(C("DistanceY", g, a, g, b, abs(dy)), name, abs(dy), f"edge length ({self.va})")
+            else:
+                ok = self.add_dim(C("Distance", g, L), name, L, "edge length")
+            if ok is not None:
+                self.n_line += 1
         # angles of slanted lines
         for ids in self.geo:
             for s, g, sp, ep in ids:
@@ -290,10 +347,13 @@ class SketchBuilder:
     # ---------------------------------------------------------- main
     def build(self, profiles):
         res = SketchResult()
+        bbs = [p.bbox() for p in profiles]
+        self.bbox = (min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs))
         self.add_profiles(profiles)
         self._junctions()
         self._symmetry()
         self._orientation()
+        self._perp_parallel()
         groups = self._equal()
         self._dims(groups)
         sk = self.sk

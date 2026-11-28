@@ -1,0 +1,93 @@
+"""Verification: volumes and bidirectional point-sampled surface deviation."""
+import math
+
+from .fc import Part, V
+
+
+def sample_face(face, n_target):
+    """Points on a face: tessellation vertices (incl. boundary) + interior UV grid, ~n_target."""
+    pts = []
+    try:
+        diag = face.BoundBox.DiagonalLength
+        tp, _ = face.tessellate(max(0.01, diag / 30.0))
+        pts += list(tp)
+    except Exception:
+        pass
+    try:
+        u0, u1, v0, v1 = face.ParameterRange
+        k = max(3, int(math.sqrt(n_target)))
+        for a in range(k):
+            for b in range(k):
+                u = u0 + (u1 - u0) * (a + 0.5) / k
+                v = v0 + (v1 - v0) * (b + 0.5) / k
+                if face.isPartOfDomain(u, v):
+                    pts.append(face.valueAt(u, v))
+    except Exception:
+        pass
+    if len(pts) > n_target:
+        step = len(pts) / float(n_target)
+        pts = [pts[int(i * step)] for i in range(n_target)]
+    return pts
+
+
+def one_way(A, B, budget, tol=0.01):
+    """Per face of A: max distance of sampled points to the boundary of B."""
+    Bs = Part.makeCompound(B.Faces)
+    total = sum(f.Area for f in A.Faces) or 1.0
+    out = []
+    for i, f in enumerate(A.Faces):
+        n = int(max(12, min(200, budget * f.Area / total)))
+        m, mp = 0.0, None
+        for p in sample_face(f, n):
+            try:
+                d = Bs.distToShape(Part.Vertex(p))[0]
+            except Exception:
+                continue
+            if d > m:
+                m, mp = d, p
+        if m > 0.5 * tol and n < 400:
+            # densify faces that look bad so the maximum converges on small features
+            for p in sample_face(f, 400):
+                try:
+                    d = Bs.distToShape(Part.Vertex(p))[0]
+                except Exception:
+                    continue
+                if d > m:
+                    m, mp = d, p
+        out.append({"face": i, "dev": m, "at": mp, "area": f.Area, "surface": f.Surface.__class__.__name__,
+                    "bbox": f.BoundBox})
+    return out
+
+
+def _in_boxes(p, boxes, pad):
+    if p is None:
+        return False
+    for b in boxes:
+        if (b[0] - pad <= p.x <= b[3] + pad and b[1] - pad <= p.y <= b[4] + pad and b[2] - pad <= p.z <= b[5] + pad):
+            return True
+    return False
+
+
+def verify(ref, out, flagged_boxes, tol, budget=2500):
+    res = {}
+    vr, vo = ref.Volume, (out.Volume if out is not None else 0.0)
+    res["volume_ref"] = vr
+    res["volume_out"] = vo
+    res["volume_rel_error"] = abs(vo - vr) / vr if vr else 0.0
+    if out is None or out.isNull():
+        res["max_deviation_mm"] = None
+        return res
+    a = one_way(ref, out, budget, tol)
+    b = one_way(out, ref, budget, tol)
+    res["max_deviation_mm"] = max([x["dev"] for x in a + b] or [0.0])
+    pad = max(0.5, 10 * tol)
+    unflag = [x["dev"] for x in a + b if not _in_boxes(x["at"], flagged_boxes, pad)]
+    res["max_deviation_unflagged_mm"] = max(unflag or [0.0])
+    bad = [x for x in a if x["dev"] > tol]
+    res["ref_faces_over_tol"] = len(bad)
+    res["ref_faces_over_tol_area"] = sum(x["area"] for x in bad)
+    worst = sorted(a + b, key=lambda x: -x["dev"])[:5]
+    res["worst"] = [{"dev": round(x["dev"], 5), "surface": x["surface"],
+                     "at": None if x["at"] is None else [round(x["at"].x, 3), round(x["at"].y, 3), round(x["at"].z, 3)],
+                     "in_flagged_region": _in_boxes(x["at"], flagged_boxes, pad)} for x in worst]
+    return res

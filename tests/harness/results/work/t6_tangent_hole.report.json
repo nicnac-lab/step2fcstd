@@ -1,0 +1,106 @@
+{
+  "input": "/home/claude/step2fcstd/tests/corpus/step/t6_tangent_hole.stp",
+  "output": "/home/claude/step2fcstd/tests/harness/results/work/t6_tangent_hole.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 11214.601836602551,
+  "volume_out": 11214.601836602553,
+  "volume_rel_error": 1.6219830450056505e-16,
+  "max_deviation_mm": 6.039613253960852e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 19
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 11214.601837,
+      "expected_volume_delta": 11214.601837
+    }
+  ],
+  "dims": {
+    "BaseR": 5.0,
+    "BaseWidth": 40.0,
+    "BaseLength": 30.0,
+    "BaseEdge1": 15.0,
+    "BaseEdge5": 15.0,
+    "BaseX": 5.0,
+    "BaseY": 15.0,
+    "BaseHeight": 10.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.012,
+    "recognise": 0.058,
+    "build": 0.219,
+    "verify": 0.821,
+    "total": 1.123
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 6.039613253960852e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          10.0,
+          15.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          10.0,
+          15.0,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          3.408,
+          19.74,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          3.408,
+          19.74,
+          10.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  }
+}

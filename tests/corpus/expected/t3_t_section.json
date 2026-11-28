@@ -25,7 +25,9 @@
     {
       "name": "FlangeT",
       "value": 8.0,
-      "alt": []
+      "alt": [
+        32.0
+      ]
     },
     {
       "name": "WebT",

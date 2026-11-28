@@ -1,0 +1,3573 @@
+{
+ "meta": {
+  "started": "2026-11-28 06:17:14",
+  "tol": 0.01,
+  "snap": 0.01,
+  "jobs": 2,
+  "timeout": 180,
+  "wall_s": 39.63415265083313,
+  "src": "/home/claude/step2fcstd/src",
+  "verify_only": "",
+  "tiers": [
+   "T1",
+   "T2",
+   "T3"
+  ],
+  "only": []
+ },
+ "results": [
+  {
+   "name": "t1_box",
+   "tier": "T1",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0,
+   "reported_flagged": 0,
+   "measured_deviation": 2.6645352591003757e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.77,
+   "verify_s": 1.93,
+   "tool_total_s": 0.586,
+   "wall_s": 2.7,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t1_box.stp -o /home/claude/step2fcstd/tests/harness/results/work/t1_box.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t1_box.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_box.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t1_box.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t1_box.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.77,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 4) (0.0s)\n  Base: Pad(stock Z [0.0000,10.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=10000.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.586s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t1_box.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_box.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 9999.999999999998,
+      "out": 9999.999999999998,
+      "rel_error": 0.0,
+      "tol": 0.00165
+     },
+     "deviation": {
+      "ok": true,
+      "max": 2.6645352591003757e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6408,
+       "max": 2.6645352591003757e-15,
+       "mean": 6.008510376716671e-17,
+       "p99": 1.7763568394002505e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        7.4074,
+        25.0,
+        0.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6408,
+       "max": 0.0,
+       "mean": 0.0,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        40.0,
+        25.0,
+        10.0
+       ],
+       "worst_face": 0,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.7416198487095662
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 2,
+      "n_dimensions_expr_driven": 2
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 2,
+      "n_expr": 2
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 3,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 40.0,
+       "BaseLength": 25.0,
+       "BaseHeight": 10.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 40.0,
+      "new": 44.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 11000.000000000002,
+       "area": 3580.0,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        44.0,
+        25.0,
+        10.0
+       ],
+       "com": [
+        21.999999999999996,
+        12.499999999999995,
+        4.999999999999998
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.56,
+     "checks": 1.57,
+     "total": 1.66
+    },
+    "ref": {
+     "volume": 9999.999999999998,
+     "area": 3299.999999999999,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t1_box_offset",
+   "tier": "T1",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0,
+   "reported_flagged": 0,
+   "measured_deviation": 1.7763568394002505e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.77,
+   "verify_s": 1.86,
+   "tool_total_s": 0.593,
+   "wall_s": 2.63,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t1_box_offset.stp -o /home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.77,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 4) (0.0s)\n  Base: Pad(stock Z [3.0000,18.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=9000.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.593s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t1_box_offset.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_box_offset.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 9000.0,
+      "out": 9000.0,
+      "rel_error": 0.0,
+      "tol": 0.0015
+     },
+     "deviation": {
+      "ok": true,
+      "max": 1.7763568394002505e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6928,
+       "max": 1.7763568394002505e-15,
+       "mean": 2.0255801142121795e-17,
+       "p99": 8.881784197001252e-16,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        12.5,
+        -4.0068,
+        3.0
+       ],
+       "worst_face": 4,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6928,
+       "max": 1.7763568394002505e-15,
+       "mean": 1.5896957858374067e-17,
+       "p99": 8.881784197001252e-16,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        12.5,
+        11.2115,
+        18.0
+       ],
+       "worst_face": 1,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.6708203932499369
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 4,
+      "n_dimensions_expr_driven": 4
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 4,
+      "n_expr": 4
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 6,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseZ": 3.0,
+       "BaseWidth": 30.0,
+       "BaseLength": 20.0,
+       "BaseX": 12.5,
+       "BaseY": -7.25,
+       "BaseHeight": 15.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 30.0,
+      "new": 33.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 9900.0,
+       "area": 2910.0,
+       "bbox": [
+        12.5,
+        -7.25,
+        3.0,
+        45.5,
+        12.75,
+        18.0
+       ],
+       "com": [
+        29.0,
+        2.7499999999999996,
+        10.5
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.6,
+     "checks": 1.6,
+     "total": 1.69
+    },
+    "ref": {
+     "volume": 9000.0,
+     "area": 2700.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t1_disc",
+   "tier": "T1",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 7.105427357601002e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 1.9214237003936263e-14,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.42,
+   "verify_s": 1.11,
+   "tool_total_s": 0.275,
+   "wall_s": 1.53,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t1_disc.stp -o /home/claude/step2fcstd/tests/harness/results/work/t1_disc.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t1_disc.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_disc.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t1_disc.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t1_disc.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.42,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 1) (0.0s)\n  Base: Pad(stock Z [0.0000,6.0000] regions=1 over=False,False entry=lo) dofs=0 cons=3 delta=7539.8224\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.275s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t1_disc.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_disc.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 7539.8223686155025,
+      "out": 7539.8223686155025,
+      "rel_error": 0.0,
+      "tol": 0.002166666666666667
+     },
+     "deviation": {
+      "ok": true,
+      "max": 1.9214237003936263e-14,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 4389,
+       "max": 1.9214237003936263e-14,
+       "mean": 6.207100865111061e-16,
+       "p99": 1.5888218580782548e-14,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        -10.0,
+        -17.3205,
+        6.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 4389,
+       "max": 1.9214237003936263e-14,
+       "mean": 5.776044042199044e-16,
+       "p99": 1.5888218580782548e-14,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        -10.0,
+        -17.3205,
+        0.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.7379313834105653
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 1,
+      "n_dimensions_expr_driven": 1
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 1,
+      "n_expr": 1
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 2,
+      "found": {
+       "Diameter": "BaseDia",
+       "Height": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseDia": 40.0,
+       "BaseHeight": 6.0
+      }
+     },
+     "param": {
+      "alias": "BaseDia",
+      "old": 40.0,
+      "new": 44.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 9123.185066024758,
+       "area": 3870.4421492226247,
+       "bbox": [
+        -22.0,
+        -22.0,
+        0.0,
+        22.0,
+        22.0,
+        6.0
+       ],
+       "com": [
+        3.9876192149600755e-16,
+        -2.8321391757655516e-16,
+        3.0
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.06,
+     "recompute": 0.0,
+     "deviation": 0.87,
+     "checks": 0.87,
+     "total": 0.94
+    },
+    "ref": {
+     "volume": 7539.8223686155025,
+     "area": 3267.2563597333847,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t1_plate_unrounded",
+   "tier": "T1",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.003277762506888738,
+   "reported_flagged": 0,
+   "measured_deviation": 0.00327776250690202,
+   "volume_rel_error": 4.8147846048680135e-05,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.67,
+   "verify_s": 1.75,
+   "tool_total_s": 0.53,
+   "wall_s": 2.42,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t1_plate_unrounded.stp -o /home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.67,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 4) (0.0s)\n  Base: Pad(stock Z [0.0000,11.0846] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=46163.3274\nstatus=ok features=1 sketches_fc=True max_dev=0.00328 flagged=0 time=0.53s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t1_plate_unrounded.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t1_plate_unrounded.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 46161.104801769565,
+      "out": 46163.327359537,
+      "rel_error": 4.8147846048680135e-05,
+      "tol": 0.0012201483511933796
+     },
+     "deviation": {
+      "ok": true,
+      "max": 0.00327776250690202,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 5582,
+       "max": 0.0030634660000004033,
+       "mean": 0.0003661854736664929,
+       "p99": 0.0030634660000004033,
+       "n_above_tol": 0,
+       "exact_queries": 1367,
+       "worst_point": [
+        51.5569,
+        52.2366,
+        0.6158
+       ],
+       "worst_face": 1,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 5582,
+       "max": 0.00327776250690202,
+       "mean": 0.0005322596279847679,
+       "p99": 0.003277762506888738,
+       "n_above_tol": 0,
+       "exact_queries": 1617,
+       "worst_point": [
+        51.56,
+        55.0927,
+        0.0
+       ],
+       "worst_face": 4,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.3701994491453173
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 4,
+      "n_dimensions_expr_driven": 4
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 4,
+      "n_expr": 4
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 5,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 81.04,
+       "BaseLength": 51.39,
+       "BaseX": -29.48,
+       "BaseY": 3.70266,
+       "BaseHeight": 11.084575206
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 81.04,
+      "new": 89.14400000000002,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 50779.66009549069,
+       "area": 12277.739704000009,
+       "bbox": [
+        -29.480000000000004,
+        3.7026600000000016,
+        0.0,
+        59.664,
+        55.09266,
+        11.084575206
+       ],
+       "com": [
+        15.092000000000002,
+        29.397660000000005,
+        5.542287602999999
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.5,
+     "checks": 1.5,
+     "total": 1.58
+    },
+    "ref": {
+     "volume": 46161.104801769565,
+     "area": 11264.679182628786,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_blind_hole",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 1.7763568394002505e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 3.972054645195637e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 2,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.42,
+   "verify_s": 2.23,
+   "tool_total_s": 1.261,
+   "wall_s": 3.65,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_blind_hole.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.42,
+    "log_tail": "envelope Z: 2 bands -> 1 pads\n  1 candidates\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)\nenvelope Y: 1 bands -> 1 pads\n  2 candidates\n  2 candidates\n  1 candidates\n  1 candidates\nplan Y: ok=True features=5 leftover=0 score=(0, 0, 5, 20) (0.3s)\nenvelope X: 1 bands -> 1 pads\n  1 candidates\nplan X: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)\n  Base: Pad(stock Z [0.0000,12.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=18000.0000\n  Hole1: Pocket(hole Z [5.0000,12.0000] regions=1 over=False,True entry=hi) dofs=0 cons=3 delta=-549.7787\nstatus=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.261s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_blind_hole.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_blind_hole.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 17450.221285621785,
+      "out": 17450.221285621785,
+      "rel_error": 0.0,
+      "tol": 0.001472735331438561
+     },
+     "deviation": {
+      "ok": true,
+      "max": 3.972054645195637e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6719,
+       "max": 3.972054645195637e-15,
+       "mean": 1.2011895778102226e-16,
+       "p99": 3.552713678800501e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        27.7713,
+        7.5242,
+        12.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6719,
+       "max": 3.972054645195637e-15,
+       "mean": 2.7177445567039458e-17,
+       "p99": 1.7763568394002505e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        27.7713,
+        7.5242,
+        5.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.9255549223530071
+     },
+     "sketches": {
+      "ok": true,
+      "n": 2,
+      "bad": [],
+      "n_dimensions": 5,
+      "n_dimensions_expr_driven": 5
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 5,
+      "n_expr": 5
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 8,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "HoleDia": "Hole1Dia",
+       "HoleDepth": "Hole1Depth"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 50.0,
+       "BaseLength": 30.0,
+       "BaseHeight": 12.0,
+       "Hole1Dia": 10.0,
+       "Hole1X": 30.0,
+       "Hole1Y": 12.0,
+       "Hole1Depth": 7.0,
+       "Overcut": 1.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 50.0,
+      "new": 55.00000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 19250.221285621785,
+       "area": 5559.911485751286,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        55.0,
+        30.0,
+        12.0
+       ],
+       "com": [
+        27.428600987721005,
+        15.085678814734798,
+        5.928600987721003
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.97,
+     "checks": 1.97,
+     "total": 2.07
+    },
+    "ref": {
+     "volume": 17450.221285621785,
+     "area": 5139.911485751286,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     },
+     {
+      "name": "Hole1",
+      "type": "Pocket"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_counterbore",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 1.7763568394002505e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 5.0242958677880805e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 3,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 3.03,
+   "verify_s": 2.79,
+   "tool_total_s": 2.88,
+   "wall_s": 5.81,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_counterbore.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 3.03,
+    "log_tail": "envelope Z: 2 bands -> 1 pads\n  2 candidates\nplan Z: ok=True features=3 leftover=0 score=(0, 0, 3, 6) (0.2s)\nenvelope X: 1 bands -> 1 pads\n  3 candidates\n  3 candidates\nplan X: ok=True features=5 leftover=0 score=(0, 0, 5, 28) (0.8s)\nenvelope Y: 1 bands -> 1 pads\n  3 candidates\n  3 candidates\nplan Y: ok=True features=5 leftover=0 score=(0, 0, 5, 28) (0.8s)\n  Base: Pad(stock Z [0.0000,15.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=24000.0000\n  Hole1: Pocket(hole Z [8.6000,15.0000] regions=1 over=False,True entry=hi) dofs=0 cons=3 delta=-608.2123\n  Hole2: Pocket(hole Z [0.0000,8.6000] regions=1 over=True,False entry=lo) dofs=0 cons=3 delta=-294.2227\nstatus=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.88s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_counterbore.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_counterbore.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 23097.564943885718,
+      "out": 23097.564943885718,
+      "rel_error": 0.0,
+      "tol": 0.0012839147867414775
+     },
+     "deviation": {
+      "ok": true,
+      "max": 5.0242958677880805e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6979,
+       "max": 5.0242958677880805e-15,
+       "mean": 1.0673685731958961e-16,
+       "p99": 3.552713678800501e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        17.25,
+        15.2369,
+        8.6
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Cylinder",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6979,
+       "max": 5.0242958677880805e-15,
+       "mean": 4.8934401673082975e-17,
+       "p99": 3.552713678800501e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        17.25,
+        15.2369,
+        14.5733
+       ],
+       "worst_face": 7,
+       "worst_face_type": "Cylinder",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.9942384886464022
+     },
+     "sketches": {
+      "ok": true,
+      "n": 3,
+      "bad": [],
+      "n_dimensions": 8,
+      "n_dimensions_expr_driven": 8
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 8,
+      "n_expr": 8
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 12,
+      "found": {
+       "Length": "BaseWidth",
+       "Height": "BaseHeight",
+       "HoleDia": "Hole2Dia",
+       "CboreDia": "Hole1Dia",
+       "CboreDepth": "Hole1Depth"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 40.0,
+       "BaseLength": 40.0,
+       "BaseHeight": 15.0,
+       "Hole1Dia": 11.0,
+       "Hole1X": 20.0,
+       "Hole1Y": 20.0,
+       "Hole1Depth": 6.4,
+       "Overcut": 1.0,
+       "Hole2Dia": 6.6,
+       "Hole2X": 20.0,
+       "Hole2Y": 20.0,
+       "Hole2Depth": 8.6
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 40.0,
+      "new": 44.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 25497.564943885718,
+       "area": 6371.061033835292,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        44.0,
+        40.0,
+        15.0
+       ],
+       "com": [
+        22.070785979610235,
+        20.0,
+        7.434354501807121
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.02,
+     "deviation": 2.49,
+     "checks": 2.49,
+     "total": 2.63
+    },
+    "ref": {
+     "volume": 23097.564943885718,
+     "area": 5931.061033835292,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     },
+     {
+      "name": "Hole1",
+      "type": "Pocket"
+     },
+     {
+      "name": "Hole2",
+      "type": "Pocket"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_open_slot",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 1.8115356374411762e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 7.549516567451064e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.22,
+   "verify_s": 2.09,
+   "tool_total_s": 1.083,
+   "wall_s": 3.31,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_open_slot.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.22,
+    "log_tail": "envelope Z: 2 bands -> 2 pads\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 12) (0.1s)\nenvelope Y: 1 bands -> 1 pads\nplan Y: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.0s)\n  Base: Pad(stock Y [0.0000,30.0000] regions=1 over=False,False entry=lo) dofs=0 cons=24 delta=20640.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.083s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_open_slot.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_open_slot.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 1.7625866313428844e-16,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 20640.0,
+      "out": 20640.0,
+      "rel_error": 0.0,
+      "tol": 0.001437984496124031
+     },
+     "deviation": {
+      "ok": true,
+      "max": 7.549516567451064e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 7078,
+       "max": 7.549516567451064e-15,
+       "mean": 2.4879863924836614e-15,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        8.8889,
+        30.0,
+        0.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 7078,
+       "max": 7.105427357601002e-15,
+       "mean": 1.7828506559048397e-15,
+       "p99": 6.494804694057166e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        0.8966,
+        28.9655,
+        12.0
+       ],
+       "worst_face": 2,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.9946523680831073
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 6,
+      "n_dimensions_expr_driven": 6
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 6,
+      "n_expr": 6
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 7,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "ChannelW": "BaseEdge3",
+       "ChannelDepth": "BaseEdge1"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseHeight": 12.0,
+       "BaseEdge1": 4.0,
+       "BaseEdge2": 4.0,
+       "BaseEdge3": 8.0,
+       "BaseEdge4": 26.0,
+       "BaseLength": 30.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 22800.0,
+       "area": 6440.0,
+       "bbox": [
+        0.0,
+        0.0,
+        -7.105427357601002e-15,
+        66.0,
+        30.000000000000004,
+        12.0
+       ],
+       "com": [
+        33.12631578947368,
+        15.0,
+        5.831578947368417
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.83,
+     "checks": 1.83,
+     "total": 1.92
+    },
+    "ref": {
+     "volume": 20640.0,
+     "area": 5936.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_rect_pocket",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 7.944109290391274e-15,
+   "reported_flagged": 0,
+   "measured_deviation": 7.32410687763558e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 2,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.67,
+   "verify_s": 2.46,
+   "tool_total_s": 1.528,
+   "wall_s": 4.14,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_rect_pocket.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.67,
+    "log_tail": "envelope Z: 2 bands -> 1 pads\n  3 candidates\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.1s)\nenvelope Y: 3 bands -> 1 pads\n  3 candidates\nplan Y: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.1s)\nenvelope X: 3 bands -> 1 pads\n  3 candidates\nplan X: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.2s)\n  Base: Pad(stock Z [0.0000,15.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=36000.0000\n  Pocket1: Pocket(pocket Y [8.0000,28.0000] regions=1 over=False,False entry=hi) dofs=0 cons=12 delta=-3600.0000\nstatus=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.528s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_rect_pocket.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_rect_pocket.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 32400.0,
+      "out": 32400.0,
+      "rel_error": 0.0,
+      "tol": 0.0012962962962962963
+     },
+     "deviation": {
+      "ok": true,
+      "max": 7.32410687763558e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6828,
+       "max": 7.32410687763558e-15,
+       "mean": 7.525181541400859e-16,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        13.4286,
+        24.1905,
+        9.0
+       ],
+       "worst_face": 10,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6828,
+       "max": 7.105427357601002e-15,
+       "mean": 5.645422292762952e-16,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        12.0,
+        24.0,
+        9.0
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.1832159566199232
+     },
+     "sketches": {
+      "ok": true,
+      "n": 2,
+      "bad": [],
+      "n_dimensions": 6,
+      "n_dimensions_expr_driven": 6
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 6,
+      "n_expr": 6
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 9,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "PocketL": "Pocket1Width",
+       "PocketW": "Pocket1Depth",
+       "PocketDepth": "Pocket1Height"
+      },
+      "missing": [],
+      "optional_missing": [
+       "PocketY"
+      ],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseLength": 40.0,
+       "BaseHeight": 15.0,
+       "Pocket1Y": 28.0,
+       "Pocket1Width": 30.0,
+       "Pocket1Height": 6.0,
+       "Pocket1X": 12.0,
+       "Pocket1Z": 9.0,
+       "Pocket1Depth": 20.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 36000.0,
+       "area": 9060.0,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        66.0,
+        40.0,
+        15.0
+       ],
+       "com": [
+        33.6,
+        20.2,
+        7.049999999999999
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.02,
+     "deviation": 2.17,
+     "checks": 2.17,
+     "total": 2.3
+    },
+    "ref": {
+     "volume": 32400.0,
+     "area": 8400.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     },
+     {
+      "name": "Pocket1",
+      "type": "Pocket"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_through_hole",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 1.4210854715202004e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 4.070144838902081e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 2,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.32,
+   "verify_s": 2.54,
+   "tool_total_s": 1.17,
+   "wall_s": 3.86,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_through_hole.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.32,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\n  1 candidates\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)\nenvelope Y: 1 bands -> 1 pads\n  2 candidates\n  2 candidates\nplan Y: ok=True features=3 leftover=0 score=(0, 0, 3, 16) (0.2s)\nenvelope X: 1 bands -> 1 pads\n  1 candidates\nplan X: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)\n  Base: Pad(stock Z [0.0000,10.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=15000.0000\n  Hole1: Pocket(hole Z [0.0000,10.0000] regions=1 over=True,True entry=hi) dofs=0 cons=3 delta=-502.6548\nstatus=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.17s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_through_hole.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_hole.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 14497.345175425635,
+      "out": 14497.345175425635,
+      "rel_error": 0.0,
+      "tol": 0.0016385056677223073
+     },
+     "deviation": {
+      "ok": true,
+      "max": 4.070144838902081e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6446,
+       "max": 4.070144838902081e-15,
+       "mean": 1.066416340116205e-16,
+       "p99": 2.6645352591003757e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        13.0,
+        11.5359,
+        7.2222
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Cylinder",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6446,
+       "max": 3.972054645195637e-15,
+       "mean": 2.438433957045123e-17,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        13.0,
+        11.5359,
+        9.4444
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Cylinder",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.8898311120068711
+     },
+     "sketches": {
+      "ok": true,
+      "n": 2,
+      "bad": [],
+      "n_dimensions": 5,
+      "n_dimensions_expr_driven": 5
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 5,
+      "n_expr": 5
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 8,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "HoleDia": "Hole1Dia"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 50.0,
+       "BaseLength": 30.0,
+       "BaseHeight": 10.0,
+       "Hole1Dia": 8.0,
+       "Hole1X": 15.0,
+       "Hole1Y": 15.0,
+       "Hole1Depth": 10.0,
+       "Overcut": 1.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 50.0,
+      "new": 55.00000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 15997.345175425631,
+       "area": 5150.79644737231,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        55.0,
+        30.0,
+        10.0
+       ],
+       "com": [
+        27.892764251710435,
+        15.000000000000002,
+        5.000000000000001
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.02,
+     "deviation": 2.14,
+     "checks": 2.14,
+     "total": 2.25
+    },
+    "ref": {
+     "volume": 14497.345175425635,
+     "area": 4750.79644737231,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     },
+     {
+      "name": "Hole1",
+      "type": "Pocket"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t2_through_slot",
+   "tier": "T2",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 3.552713678800501e-15,
+   "reported_flagged": 0,
+   "measured_deviation": 3.552713678800501e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 2,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.92,
+   "verify_s": 3.55,
+   "tool_total_s": 1.767,
+   "wall_s": 5.47,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t2_through_slot.stp -o /home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.92,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\n  4 candidates\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.2s)\nenvelope Y: 3 bands -> 1 pads\n  4 candidates\nplan Y: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.2s)\nenvelope X: 1 bands -> 1 pads\n  2 candidates\n  2 candidates\nplan X: ok=True features=3 leftover=0 score=(0, 0, 3, 16) (0.2s)\n  Base: Pad(stock Z [0.0000,10.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=18000.0000\n  Pocket1: Pocket(pocket Z [0.0000,10.0000] regions=1 over=True,True entry=hi) dofs=0 cons=10 delta=-1422.7433\nstatus=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.767s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t2_through_slot.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t2_through_slot.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 16577.25666117692,
+      "out": 16577.25666117692,
+      "rel_error": 0.0,
+      "tol": 0.001714381036508375
+     },
+     "deviation": {
+      "ok": true,
+      "max": 3.552713678800501e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6672,
+       "max": 3.552713678800501e-15,
+       "mean": 1.0543125125936738e-16,
+       "p99": 3.552713678800501e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        6.9231,
+        30.0,
+        0.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6670,
+       "max": 1.7763568394002505e-15,
+       "mean": 5.326407314543479e-19,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        18.7366,
+        12.5729,
+        0.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.9733059549332171
+     },
+     "sketches": {
+      "ok": true,
+      "n": 2,
+      "bad": [],
+      "n_dimensions": 6,
+      "n_dimensions_expr_driven": 6
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 6,
+      "n_expr": 6
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 9,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "SlotWidth": "Pocket1R",
+       "SlotLength": "Pocket1CentreDist1"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseLength": 30.0,
+       "BaseHeight": 10.0,
+       "Pocket1R": 3.0,
+       "Pocket1CentreDist1": 19.0,
+       "Pocket1X": 20.5,
+       "Pocket1Y": 15.0,
+       "Pocket1Depth": 10.0,
+       "Overcut": 1.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 18377.25666117692,
+       "area": 6163.946891450771,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        66.0,
+        30.0,
+        10.0
+       ],
+       "com": [
+        33.23225610302792,
+        14.999999999999995,
+        5.0
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.08,
+     "recompute": 0.02,
+     "deviation": 3.22,
+     "checks": 3.22,
+     "total": 3.35
+    },
+    "ref": {
+     "volume": 16577.25666117692,
+     "area": 5683.946891450771,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     },
+     {
+      "name": "Pocket1",
+      "type": "Pocket"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_l_bracket",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0,
+   "reported_flagged": 0,
+   "measured_deviation": 3.552713678800501e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.82,
+   "verify_s": 1.96,
+   "tool_total_s": 0.686,
+   "wall_s": 2.78,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_l_bracket.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.82,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 6) (0.0s)\n  Base: Pad(stock Z [0.0000,30.0000] regions=1 over=False,False entry=lo) dofs=0 cons=18 delta=14220.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.686s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_l_bracket.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_l_bracket.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 14219.999999999998,
+      "out": 14219.999999999998,
+      "rel_error": 0.0,
+      "tol": 0.002126582278481013
+     },
+     "deviation": {
+      "ok": true,
+      "max": 3.552713678800501e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6447,
+       "max": 3.552713678800501e-15,
+       "mean": 1.432768041706422e-17,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        6.0,
+        26.3,
+        30.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6447,
+       "max": 1.7763568394002505e-15,
+       "mean": 2.7553231571277347e-18,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        0.4286,
+        35.0,
+        30.0
+       ],
+       "worst_face": 5,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.0039920318408906
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 4,
+      "n_dimensions_expr_driven": 4
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 4,
+      "n_expr": 4
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 5,
+      "found": {
+       "LegA": "BaseWidth",
+       "LegB": "BaseLength",
+       "Thick": "BaseEdge1",
+       "Extrude": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 50.0,
+       "BaseLength": 35.0,
+       "BaseEdge1": 6.0,
+       "BaseEdge2": 6.0,
+       "BaseHeight": 30.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 50.0,
+      "new": 55.00000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 15120.0,
+       "area": 6408.0,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        55.0,
+        35.0,
+        30.0
+       ],
+       "com": [
+        19.041666666666668,
+        9.041666666666668,
+        14.999999999999998
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.0,
+     "deviation": 1.58,
+     "checks": 1.58,
+     "total": 1.67
+    },
+    "ref": {
+     "volume": 14219.999999999998,
+     "area": 6048.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_link",
+   "tier": "T3",
+   "grade": "partial",
+   "reasons": [
+    "dims: missing key dims ['Centers']"
+   ],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 6.621175430154835e-08,
+   "reported_flagged": 0,
+   "measured_deviation": 6.621175430154849e-08,
+   "volume_rel_error": 9.92511248543314e-10,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [
+    "Centers"
+   ],
+   "param_ok": true,
+   "convert_s": 2.07,
+   "verify_s": 1.92,
+   "tool_total_s": 1.925,
+   "wall_s": 4.0,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_link.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_link.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_link.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_link.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_link.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_link.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 2.07,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 4) (0.0s)\n  Base: Pad(stock Z [0.0000,7.0000] regions=1 over=False,False entry=lo) dofs=0 cons=9 delta=9398.2521\nsnapped model deviates 0.636 mm; rebuilding without snapping\n  Base: Pad(stock Z [0.0000,7.0000] regions=1 over=False,False entry=lo) dofs=0 cons=9 delta=9309.4914\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.925s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_link.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_link.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 9309.491421483242,
+      "out": 9309.491412243467,
+      "rel_error": 9.92511248543314e-10,
+      "tol": 0.002041958410074098
+     },
+     "deviation": {
+      "ok": true,
+      "max": 6.621175430154849e-08,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 5040,
+       "max": 6.621175430154849e-08,
+       "mean": 4.046154497525581e-09,
+       "p99": 6.39338753348869e-08,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        58.0,
+        0.0,
+        0.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 5040,
+       "max": 6.621175430154842e-08,
+       "mean": 4.046152839865288e-09,
+       "p99": 6.39338753348869e-08,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        58.0,
+        0.0,
+        0.0
+       ],
+       "worst_face": 4,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 0.7960233309313317
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 3,
+      "n_dimensions_expr_driven": 3
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 3,
+      "n_expr": 3
+     },
+     "dims": {
+      "ok": false,
+      "n_aliases": 4,
+      "found": {
+       "R1": "BaseR2",
+       "R2": "BaseR1",
+       "Height": "BaseHeight"
+      },
+      "missing": [
+       "Centers"
+      ],
+      "optional_missing": [],
+      "values": {
+       "BaseR1": 8.0,
+       "BaseR2": 12.0,
+       "BaseLength": 23.923076725,
+       "BaseHeight": 7.0
+      }
+     },
+     "param": {
+      "alias": "BaseR2",
+      "old": 12.0,
+      "new": 13.200000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 4610.07186528376,
+       "area": 1971.1574612902564,
+       "bbox": [
+        -13.2,
+        -13.2,
+        0.0,
+        20.29610039873956,
+        13.2,
+        7.0
+       ],
+       "com": [
+        2.560050594616517,
+        4.93277223990652e-16,
+        3.499999999999999
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.01,
+     "deviation": 1.64,
+     "checks": 1.64,
+     "total": 1.74
+    },
+    "ref": {
+     "volume": 9309.491421483242,
+     "area": 3801.9188603220746,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_polygon_notch",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0037816118072216015,
+   "reported_flagged": 0,
+   "measured_deviation": 0.0037816118075289975,
+   "volume_rel_error": 3.789724440608972e-05,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.02,
+   "verify_s": 2.95,
+   "tool_total_s": 0.849,
+   "wall_s": 3.98,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_polygon_notch.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.02,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 10) (0.0s)\n  Base: Pad(stock Z [0.0000,9.0000] regions=1 over=False,False entry=lo) dofs=0 cons=30 delta=20690.3133\nstatus=ok features=1 sketches_fc=True max_dev=0.00378 flagged=0 time=0.849s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_polygon_notch.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_polygon_notch.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 20691.097462324564,
+      "out": 20690.313326747004,
+      "rel_error": 3.789724440608972e-05,
+      "tol": 0.0015374484970937289
+     },
+     "deviation": {
+      "ok": true,
+      "max": 0.0037816118075289975,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 4808,
+       "max": 0.0037816118075289975,
+       "mean": 0.0006924257146231384,
+       "p99": 0.003753017190933292,
+       "n_above_tol": 0,
+       "exact_queries": 1523,
+       "worst_point": [
+        -11.85,
+        26.091,
+        9.0
+       ],
+       "worst_face": 8,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 4808,
+       "max": 0.0033354212622085473,
+       "mean": 0.0006102608612025544,
+       "p99": 0.0032015007781265262,
+       "n_above_tol": 0,
+       "exact_queries": 1305,
+       "worst_point": [
+        12.2268,
+        27.4682,
+        9.0
+       ],
+       "worst_face": 5,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.0297491069296243
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 17,
+      "n_dimensions_expr_driven": 17
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 17,
+      "n_expr": 17
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 18,
+      "found": {
+       "Height": "BaseHeight",
+       "NotchW": "BaseEdge1"
+      },
+      "missing": [],
+      "optional_missing": [
+       "NotchAngle"
+      ],
+      "values": {
+       "BaseWidth": 59.713,
+       "BaseLength": 54.925,
+       "BaseEdge1": 6.0,
+       "BaseEdge2": 7.41,
+       "BaseEdge3": 7.53,
+       "BaseEdge4": 11.81,
+       "BaseEdge5": 12.49,
+       "BaseEdge6": 24.115174725,
+       "BaseEdge7": 25.893347891,
+       "BaseEdge8": 32.32,
+       "BaseEdge9": 32.79,
+       "BaseEdge10": 35.67,
+       "BaseAngle1": 60.988333912,
+       "BaseAngle2": 123.895651551,
+       "BaseAngle3": -145.0,
+       "BaseX": 16.465466106,
+       "BaseY": 7.866919721,
+       "BaseHeight": 9.0
+      }
+     },
+     "param": {
+      "alias": "BaseHeight",
+      "old": 9.0,
+      "new": 9.9,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 22759.34465942171,
+       "area": 6538.52977984218,
+       "bbox": [
+        -30.591391481881075,
+        -27.456755335771028,
+        0.0,
+        29.121608518118933,
+        27.46824466422897,
+        9.9
+       ],
+       "com": [
+        -1.2768708120664087,
+        -1.247238187492003,
+        4.949999999999999
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.08,
+     "recompute": 0.01,
+     "deviation": 2.64,
+     "checks": 2.64,
+     "total": 2.76
+    },
+    "ref": {
+     "volume": 20691.097462324564,
+     "area": 6362.299339334154,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_rounded_plate",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 7.32410687763558e-15,
+   "reported_flagged": 0,
+   "measured_deviation": 7.160723346098895e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.02,
+   "verify_s": 3.1,
+   "tool_total_s": 0.875,
+   "wall_s": 4.12,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_rounded_plate.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.02,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.1s)\n  Base: Pad(stock Z [0.0000,6.0000] regions=1 over=False,False entry=lo) dofs=0 cons=20 delta=23670.3716\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.875s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_rounded_plate.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 23670.371578978476,
+      "out": 23670.371578978476,
+      "rel_error": 0.0,
+      "tol": 0.001978785318842128
+     },
+     "deviation": {
+      "ok": true,
+      "max": 7.160723346098895e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 4910,
+       "max": 6.4047456679787536e-15,
+       "mean": 9.210296922625466e-17,
+       "p99": 3.552713678800501e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        3.6749,
+        1.27,
+        6.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 4910,
+       "max": 7.160723346098895e-15,
+       "mean": 3.962655191503571e-17,
+       "p99": 8.881784197001252e-16,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        2.7611,
+        48.046,
+        0.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.2495143559535515
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 5,
+      "n_dimensions_expr_driven": 5
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 5,
+      "n_expr": 5
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 6,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "CornerR": "BaseR"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseR": 8.0,
+       "BaseWidth": 80.0,
+       "BaseLength": 50.0,
+       "BaseX": 8.0,
+       "BaseY": 8.0,
+       "BaseHeight": 6.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 80.0,
+      "new": 88.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 26070.371578978484,
+       "area": 10263.716754404115,
+       "bbox": [
+        -7.704123585489261e-16,
+        -1.420664834958594e-17,
+        0.0,
+        88.0,
+        50.0,
+        6.0
+       ],
+       "com": [
+        44.0,
+        24.999999999999993,
+        2.9999999999999996
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.08,
+     "recompute": 0.01,
+     "deviation": 2.78,
+     "checks": 2.79,
+     "total": 2.9
+    },
+    "ref": {
+     "volume": 23670.371578978476,
+     "area": 9367.716754404113,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_rounded_plate_mixed",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 1.464821375527116e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 1.2809491335957507e-14,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.12,
+   "verify_s": 5.77,
+   "tool_total_s": 0.924,
+   "wall_s": 6.9,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_rounded_plate_mixed.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.12,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.1s)\n  Base: Pad(stock Z [0.0000,8.0000] regions=1 over=False,False entry=lo) dofs=0 cons=17 delta=42341.5927\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.924s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_rounded_plate_mixed.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_rounded_plate_mixed.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 3.436789765425396e-16,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 42341.5926535898,
+      "out": 42341.5926535898,
+      "rel_error": 0.0,
+      "tol": 0.0015171905663877445
+     },
+     "deviation": {
+      "ok": true,
+      "max": 1.2809491335957507e-14,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 5071,
+       "max": 1.2809491335957507e-14,
+       "mean": 2.7629809061748627e-16,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        43.9871,
+        -20.4186,
+        8.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 5071,
+       "max": 1.0658141036401503e-14,
+       "mean": 1.4895619642074284e-15,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        44.7446,
+        17.7562,
+        0.0
+       ],
+       "worst_face": -1,
+       "worst_face_type": "edge",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.4633325543641709
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 5,
+      "n_dimensions_expr_driven": 5
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 5,
+      "n_expr": 5
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 6,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "Height": "BaseHeight",
+       "R1": "BaseR1",
+       "R2": "BaseR2"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseR1": 5.0,
+       "BaseR2": 15.0,
+       "BaseWidth": 90.0,
+       "BaseLength": 60.0,
+       "BaseX": 30.0,
+       "BaseHeight": 8.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 90.0,
+      "new": 99.00000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 46661.59265358981,
+       "area": 14072.052987971816,
+       "bbox": [
+        -54.00000000000006,
+        -30.000000000000004,
+        0.0,
+        45.0,
+        30.000000000000004,
+        8.0
+       ],
+       "com": [
+        -5.175079873827568,
+        -3.538560881789658e-15,
+        4.0
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.16,
+     "recompute": 0.01,
+     "deviation": 5.09,
+     "checks": 5.1,
+     "total": 5.31
+    },
+    "ref": {
+     "volume": 42341.5926535898,
+     "area": 12848.052987971814,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_stepped_block_2",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 2.1316282072803006e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 1.4210854715202004e-14,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.13,
+   "verify_s": 3.71,
+   "tool_total_s": 0.973,
+   "wall_s": 4.84,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_stepped_block_2.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.13,
+    "log_tail": "envelope Z: 2 bands -> 2 pads\nplan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 8) (0.1s)\nenvelope Y: 1 bands -> 1 pads\nplan Y: ok=True features=1 leftover=0 score=(0, 0, 1, 6) (0.0s)\n  Base: Pad(stock Y [0.0000,40.0000] regions=1 over=False,False entry=lo) dofs=0 cons=18 delta=36000.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.973s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_stepped_block_2.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_2.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 2.0210993372731742e-16,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 36000.0,
+      "out": 36000.0,
+      "rel_error": 0.0,
+      "tol": 0.0011611111111111112
+     },
+     "deviation": {
+      "ok": true,
+      "max": 1.4210854715202004e-14,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6491,
+       "max": 9.565974336450906e-15,
+       "mean": 3.2121371396449892e-15,
+       "p99": 8.881784197001252e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        6.9231,
+        40.0,
+        0.0
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6491,
+       "max": 1.4210854715202004e-14,
+       "mean": 2.6651315128156107e-15,
+       "p99": 8.881784197001252e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        35.0,
+        37.8947,
+        10.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.1803954139750517
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 4,
+      "n_dimensions_expr_driven": 4
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 4,
+      "n_expr": 4
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 5,
+      "found": {
+       "Length": "BaseWidth",
+       "Width": "BaseLength",
+       "H1": "BaseEdge1",
+       "H2": "BaseHeight",
+       "StepL": "BaseEdge2"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseHeight": 22.0,
+       "BaseEdge1": 10.0,
+       "BaseEdge2": 25.0,
+       "BaseLength": 40.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 38399.99999999999,
+       "area": 8960.0,
+       "bbox": [
+        0.0,
+        0.0,
+        -1.4210854715202004e-14,
+        66.0,
+        40.00000000000001,
+        22.0
+       ],
+       "com": [
+        39.40624999999999,
+        20.000000000000004,
+        8.437499999999996
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.1,
+     "recompute": 0.01,
+     "deviation": 3.31,
+     "checks": 3.31,
+     "total": 3.45
+    },
+    "ref": {
+     "volume": 36000.0,
+     "area": 8360.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_stepped_block_3",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 2.0097183471152322e-14,
+   "reported_flagged": 0,
+   "measured_deviation": 7.944109290391274e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.82,
+   "verify_s": 4.34,
+   "tool_total_s": 1.538,
+   "wall_s": 6.17,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_stepped_block_3.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.82,
+    "log_tail": "envelope Z: 3 bands -> 3 pads\nplan Z: ok=True features=3 leftover=0 score=(0, 0, 3, 12) (0.2s)\nenvelope Y: 1 bands -> 1 pads\nplan Y: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.0s)\n  Base: Pad(stock Y [0.0000,30.0000] regions=1 over=False,False entry=lo) dofs=0 cons=24 delta=24000.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.538s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_stepped_block_3.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_stepped_block_3.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 3.0316490059097617e-16,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 24000.0,
+      "out": 24000.0,
+      "rel_error": 0.0,
+      "tol": 0.0013833333333333334
+     },
+     "deviation": {
+      "ok": true,
+      "max": 7.944109290391274e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6513,
+       "max": 7.944109290391274e-15,
+       "mean": 2.51971900587102e-15,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        50.0,
+        24.7059,
+        24.0
+       ],
+       "worst_face": 6,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6513,
+       "max": 7.105427357601002e-15,
+       "mean": 2.0261077049992038e-15,
+       "p99": 7.105427357601002e-15,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        30.0,
+        28.0,
+        8.0
+       ],
+       "worst_face": 3,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.0519822558706333
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 6,
+      "n_dimensions_expr_driven": 6
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 6,
+      "n_expr": 6
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 7,
+      "found": {
+       "Length": "BaseWidth",
+       "Depth": "BaseLength",
+       "H1": "BaseEdge1",
+       "H2": "BaseEdge1",
+       "H3": "BaseHeight",
+       "T1": "BaseWidth",
+       "T2": "BaseEdge4",
+       "T3": "BaseEdge3"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseHeight": 24.0,
+       "BaseEdge1": 8.0,
+       "BaseEdge2": 8.0,
+       "BaseEdge3": 10.0,
+       "BaseEdge4": 20.0,
+       "BaseLength": 30.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 25440.0,
+       "area": 7096.0,
+       "bbox": [
+        0.0,
+        0.0,
+        -7.105427357601002e-15,
+        66.0,
+        30.000000000000007,
+        24.0
+       ],
+       "com": [
+        40.735849056603776,
+        15.0,
+        7.773584905660374
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.19,
+     "recompute": 0.01,
+     "deviation": 3.73,
+     "checks": 3.73,
+     "total": 3.96
+    },
+    "ref": {
+     "volume": 24000.0,
+     "area": 6640.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_t_section",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0,
+   "reported_flagged": 0,
+   "measured_deviation": 3.552713678800501e-15,
+   "volume_rel_error": 0.0,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 1.81,
+   "verify_s": 3.69,
+   "tool_total_s": 1.532,
+   "wall_s": 5.5,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_t_section.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_t_section.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_t_section.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_t_section.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_t_section.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_t_section.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 1.81,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.0s)\n  Base: Pad(stock Z [0.0000,25.0000] regions=1 over=False,False entry=lo) dofs=0 cons=20 delta=20000.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.532s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_t_section.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_t_section.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 20000.0,
+      "out": 20000.0,
+      "rel_error": 0.0,
+      "tol": 0.00165
+     },
+     "deviation": {
+      "ok": true,
+      "max": 3.552713678800501e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 6117,
+       "max": 3.552713678800501e-15,
+       "mean": 5.227141263561306e-18,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        -23.3333,
+        40.0,
+        0.0
+       ],
+       "worst_face": 8,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 6117,
+       "max": 3.552713678800501e-15,
+       "mean": 5.227141263561306e-18,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        -23.3333,
+        40.0,
+        0.0
+       ],
+       "worst_face": 8,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.0488088481701516
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 4,
+      "n_dimensions_expr_driven": 4
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 4,
+      "n_expr": 4
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 5,
+      "found": {
+       "FlangeW": "BaseWidth",
+       "FlangeT": "BaseEdge1",
+       "WebT": "BaseEdge2",
+       "Height": "BaseLength",
+       "Extrude": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 60.0,
+       "BaseLength": 40.0,
+       "BaseEdge1": 8.0,
+       "BaseEdge2": 10.0,
+       "BaseHeight": 25.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 60.0,
+      "new": 66.0,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 21200.0,
+       "area": 6996.0,
+       "bbox": [
+        -33.0,
+        0.0,
+        0.0,
+        33.0,
+        40.0,
+        25.0
+       ],
+       "com": [
+        6.912709398609465e-17,
+        28.452830188679247,
+        12.500000000000004
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.15,
+     "recompute": 0.11,
+     "deviation": 3.04,
+     "checks": 3.04,
+     "total": 3.33
+    },
+    "ref": {
+     "volume": 20000.0,
+     "area": 6600.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  },
+  {
+   "name": "t3_u_channel",
+   "tier": "T3",
+   "grade": "pass",
+   "reasons": [],
+   "notes": [],
+   "exit": 0,
+   "timeout": false,
+   "status": "ok",
+   "reported_deviation": 0.0,
+   "reported_flagged": 0,
+   "measured_deviation": 1.7763568394002505e-15,
+   "volume_rel_error": 2.2291536808160006e-16,
+   "sketches_ok": true,
+   "n_sketches": 1,
+   "dims_missing": [],
+   "param_ok": true,
+   "convert_s": 0.98,
+   "verify_s": 1.82,
+   "tool_total_s": 0.793,
+   "wall_s": 2.8,
+   "convert": {
+    "cmd": "/opt/fc/bin/python -m step2fcstd /home/claude/step2fcstd/tests/corpus/step/t3_u_channel.stp -o /home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.FCStd --report /home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.report.json --tolerance 0.01 --snap 0.01",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.FCStd",
+    "report_path": "/home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.report.json",
+    "log": "/home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.convert.log",
+    "exit": 0,
+    "timeout": false,
+    "seconds": 0.98,
+    "log_tail": "envelope Z: 1 bands -> 1 pads\nplan Z: ok=True features=1 leftover=0 score=(0, 0, 1, 8) (0.0s)\n  Base: Pad(stock Z [0.0000,80.0000] regions=1 over=False,False entry=lo) dofs=0 cons=24 delta=32640.0000\nstatus=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=0.793s\n"
+   },
+   "verify": {
+    "step": "/home/claude/step2fcstd/tests/corpus/step/t3_u_channel.stp",
+    "fcstd": "/home/claude/step2fcstd/tests/harness/results/work/t3_u_channel.FCStd",
+    "checks": {
+     "open": {
+      "ok": true,
+      "n_bodies": 1,
+      "why": ""
+     },
+     "body": {
+      "ok": true,
+      "valid": true,
+      "n_solids": 1,
+      "recompute_errors": [],
+      "stored_vs_recomputed_rel": 0.0,
+      "stored_valid": true,
+      "stored_n_solids": 1
+     },
+     "volume": {
+      "ok": true,
+      "ref": 32640.0,
+      "out": 32639.999999999993,
+      "rel_error": 2.2291536808160006e-16,
+      "tol": 0.0027230392156862744
+     },
+     "deviation": {
+      "ok": true,
+      "max": 1.7763568394002505e-15,
+      "tol": 0.01,
+      "ref_to_out": {
+       "n": 7079,
+       "max": 0.0,
+       "mean": 0.0,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        0.0,
+        0.0,
+        80.0
+       ],
+       "worst_face": 0,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "out_to_ref": {
+       "n": 7079,
+       "max": 1.7763568394002505e-15,
+       "mean": 9.033598844244811e-18,
+       "p99": 0.0,
+       "n_above_tol": 0,
+       "exact_queries": 0,
+       "worst_point": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "worst_face": 8,
+       "worst_face_type": "Plane",
+       "faces_above_tol": [],
+       "area_above_tol": 0,
+       "refined_faces": 0
+      },
+      "spacing": 1.7212398631993935
+     },
+     "sketches": {
+      "ok": true,
+      "n": 1,
+      "bad": [],
+      "n_dimensions": 6,
+      "n_dimensions_expr_driven": 6
+     },
+     "dims_drive_sketches": {
+      "ok": true,
+      "n_dimensions": 6,
+      "n_expr": 6
+     },
+     "dims": {
+      "ok": true,
+      "n_aliases": 7,
+      "found": {
+       "Width": "BaseWidth",
+       "Height": "BaseLength",
+       "Thick": "BaseEdge1",
+       "Extrude": "BaseHeight"
+      },
+      "missing": [],
+      "optional_missing": [],
+      "values": {
+       "BaseWidth": 50.0,
+       "BaseLength": 30.0,
+       "BaseEdge1": 4.0,
+       "BaseEdge2": 4.0,
+       "BaseEdge3": 26.0,
+       "BaseEdge4": 26.0,
+       "BaseHeight": 80.0
+      }
+     },
+     "param": {
+      "alias": "BaseWidth",
+      "old": 50.0,
+      "new": 55.00000000000001,
+      "unit": "mm",
+      "valid_single_solid": true,
+      "geometry_changed": true,
+      "errors": [],
+      "after": {
+       "valid": true,
+       "n_solids": 1,
+       "volume": 34239.999999999985,
+       "area": 18616.0,
+       "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        55.0,
+        30.0,
+        80.0
+       ],
+       "com": [
+        27.50000000000001,
+        9.289719626168226,
+        39.99999999999999
+       ]
+      },
+      "ok": true
+     }
+    },
+    "timings": {
+     "open": 0.07,
+     "recompute": 0.0,
+     "deviation": 1.56,
+     "checks": 1.56,
+     "total": 1.65
+    },
+    "ref": {
+     "volume": 32640.0,
+     "area": 17776.0,
+     "n_solids_file": 1
+    },
+    "reference_objects_outside_body": [
+     "OriginalSTEP"
+    ],
+    "features": [
+     {
+      "name": "Base",
+      "type": "Pad"
+     }
+    ]
+   },
+   "expect_flagged": false
+  }
+ ]
+}

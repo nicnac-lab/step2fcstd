@@ -203,21 +203,16 @@ def envelope(shape, axis, log=None):
     (not covered by cap faces at the boundary) are merged with their union as profile.
     """
     roles = face_roles(shape, axis)
-    bands = make_bands(shape, axis, roles)
+    lo, hi = bbox_range(shape.BoundBox, axis)
+    levels = [lo, hi] + [cap_coord(f, axis) for f, r in roles if r == "cap"]
+    levels = merge_values([min(max(v, lo), hi) for v in levels], 1e-5)
+    bands = [Band(a, b, True) for a, b in zip(levels[:-1], levels[1:]) if b - a > 1e-5]
     if not bands:
         return []
     for b in bands:
-        hs = [b.mid]
-        if not b.clean:
-            t = b.hi - b.lo
-            hs = [b.lo + t * k for k in (0.02, 0.25, 0.5, 0.75, 0.98)]
-        fl = []
-        for h in hs:
-            fs = section_faces(shape, axis, h)
-            if h == b.mid or b.clean:
-                b.faces = fs
-            fl += at_zero(filled(fs), axis, h)
-        b.filled = union2d(fl, axis)
+        fs = section_faces(shape, axis, b.mid)
+        b.faces = fs
+        b.filled = union2d(at_zero(filled(fs), axis, b.mid), axis)
     bands = [b for b in bands if b.filled]
     n = len(bands)
     # column hull: fill regions that have material both below and above

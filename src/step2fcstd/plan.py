@@ -94,17 +94,15 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
     plus = T.cut(E)
     vol_eps = max(1e-5, 1e-7 * T.Volume)
     adds, cuts = [], []
-    for comp in plus.Solids:
-        if comp.Volume <= vol_eps:
-            continue
-        r = cover(comp, "add", T, bigbox, None, tol, overcut, log)
+    pcomps = [c for c in plus.Solids if c.Volume > vol_eps]
+    if pcomps:
+        r = cover(pcomps, "add", T, E, None, tol, overcut, log)
         adds += r.prisms
         P.notes += r.notes
         P.leftover += [(s, "add", "material not reproduced") for s in r.leftover]
-    for comp in minus.Solids:
-        if comp.Volume <= vol_eps:
-            continue
-        r = cover(comp, "cut", void, bigbox, air, tol, overcut, log)
+    mcomps = [c for c in minus.Solids if c.Volume > vol_eps]
+    if mcomps:
+        r = cover(mcomps, "cut", void, air if air is not None else bigbox.cut(E), air, tol, overcut, log)
         cuts += r.prisms
         P.notes += r.notes
         P.leftover += [(s, "cut", "material not removed") for s in r.leftover]

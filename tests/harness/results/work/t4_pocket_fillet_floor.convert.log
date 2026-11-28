@@ -1,0 +1,14 @@
+envelope X: 3 bands -> 1 pads
+  3 candidates
+plan X: ok=True features=4 leftover=4 score=(0, 71.991, 4, 20) (0.7s)
+envelope Y: 3 bands -> 1 pads
+  3 candidates
+plan Y: ok=True features=4 leftover=4 score=(0, 71.991, 4, 20) (0.7s)
+envelope Z: 2 bands -> 1 pads
+  3 candidates
+plan Z: ok=True features=4 leftover=4 score=(0, 71.991, 4, 20) (0.7s)
+  Base: Pad(stock X [0.0000,70.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=70000.0000
+  Pocket1: Pocket(pocket X [18.0000,52.0000] regions=1 over=False,False entry=hi) dofs=0 cons=16 delta=-8708.6637
+  Pocket2: Pocket(pocket Y [15.0000,35.0000] regions=1 over=False,False entry=hi) dofs=0 cons=16 delta=-1122.7433
+  Pocket3: Pocket(pocket Z [13.0000,20.0000] regions=1 over=False,True entry=hi) dofs=0 cons=12 delta=-252.0000
+status=partial features=4 sketches_fc=True max_dev=3.0 flagged=4 time=4.314s
