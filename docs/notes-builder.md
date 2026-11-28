@@ -85,3 +85,34 @@ Approximation is only tried on plans that have 'cut' leftovers: up to 2 plans wi
 - t6_freeform_bump: honest partial (freeform boss missing).
 - The KindleStand bend is approximated within 0.47 mm (flagged). Runtime is about 85–105 s, of which approximation is about 35 s.
 - Unequal-distance chamfers, variable fillets and fillets on non-axis-aligned edges are not recognised (they stay in the target). Not done: M4–M6, M10–M15 and the Lows.
+
+# Phase 3 (hardening)
+
+## Parametric robustness (H3 / M5)
+- **Coordinate derivation:** `coords.py` derives every point coordinate of a finished sketch as an expression of Dims aliases. It propagates through:
+  - coincident and tangent joins, H/V and symmetry;
+  - point-on-axis, DistanceX/Y;
+  - arc–line tangency with the radius.
+
+  The builder registers these coordinates as levels per global axis, alongside the extrusion-axis levels.
+- **Relative placement:** a later sketch places each coordinate relative to the nearest known level. It is either exactly on it (expression only, no alias), on it plus or minus `Overcut` (open sides), or offset by an alias `<F>Off<axis>`. A pocket therefore moves with the stock edge (or the previous pocket, which gives t6_thin_wall's Rib) and never fights an edit. For readability, formula readouts (`<F><axis>`, `<F>Min/Max<axis>`) give the absolute values, for example KindleStand's SlotFloorZ = 38.
+- **Dimensioning rules:**
+  - No length for a line that ends on an arc (tangency implies it).
+  - Slanted lines get end positions, except a width edge between two perpendiculars.
+  - No extent or edge length whose ends both lie on earlier levels: these are tied instead, so a stacked stock pad stays on its base.
+  - Turned profiles: the axis edge is kept PointOnObject on the axis; no extents; a 45° chamfer's radial leg is bound to its axial leg; groove detection tolerates chamfered neighbours.
+- **Open sides:** profile sides lying on the outside boundary are pushed out by `Overcut` (`decompose.open_side_overcut`).
+- **Polar patterns:** holes are put on a construction pitch circle (`<F>PCD`) when at least 3 equal holes are co-circular with equal pitch, using one start angle and one shared pitch alias.
+- `tests/unit/param_sweep.py` edits every constant alias by ±10 % (the same check the harness runs).
+
+## Other fixes
+- Greedy cover stopped early on an over-estimated remainder and dropped holes (t7_rand_05). It now stops only when the gain is zero.
+- Verification: the UV grid is always kept, and triangle centroids are projected onto the surface. Before, small skin faces were missed (an overclaim) and the chord error was reported as deviation (a false partial).
+- Approximation dims are never snapped. The snap fallback uses the unflagged deviation, and the approximation bbox includes the extended cuts. This saves about 20 s on KindleStand with `--snap`.
+- Blends next to freeform faces are not defeatured (saves 4 s on KindleStand). Cone patches join a chamfer group, and a vertical corner fillet ending on a chamfer stays a profile arc (t7_rand_09).
+- The review status for every item is in docs/review-1.md.
+
+## Remaining gaps
+- KindleStand sweep 70/78: the approximated arch pocket (Pocket3Y / Depth edits seal the bend cavity) and the rounded-end slot sketch Pocket4 (R edits fail to solve).
+- t6_tangent_hole: BaseHeight −10 % gives an invalid shape (the input profile has a tangent-touching loop).
+- t6_freeform_bump stays partial. Disjoint and edge-touching inputs are honest partials: only the largest solid is built.

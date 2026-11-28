@@ -31,6 +31,27 @@ REPORT_KEYS = ['status', 'volume_ref', 'volume_out', 'max_deviation_mm',
 EXIT_FOR_STATUS = {'ok': 0, 'partial': 2, 'failed': 1}
 
 
+def src_fingerprint(src):
+    """Commit, dirty flag and content hash of the converter source used for a run."""
+    import hashlib
+    h = hashlib.sha1()
+    for root, _, files in sorted(os.walk(src)):
+        for fn in sorted(files):
+            if fn.endswith('.py'):
+                fp = os.path.join(root, fn)
+                h.update(fp[len(src):].encode())
+                h.update(open(fp, 'rb').read())
+    fpr = {'src_sha1': h.hexdigest()[:12]}
+    try:
+        fpr['commit'] = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=REPO, capture_output=True,
+                                       text=True).stdout.strip()
+        fpr['dirty'] = bool(subprocess.run(['git', 'status', '--porcelain', '--', src], cwd=REPO,
+                                           capture_output=True, text=True).stdout.strip())
+    except Exception:
+        pass
+    return fpr
+
+
 def load_corpus(tiers, only):
     parts = []
     for fn in sorted(os.listdir(os.path.join(CORPUS, 'expected'))):
@@ -269,11 +290,20 @@ def write_summary(results, outdir, meta):
     lines = ['# step2fcstd corpus results', '',
              'Run: %s  |  parts: %d  |  tolerance %.3g mm  |  wall %.0f s  |  jobs %d' % (
                  meta['started'], len(results), meta['tol'], meta['wall_s'], meta['jobs']), '']
+    fps = meta.get('src_fps') or ([meta['src_fp']] if meta.get('src_fp') else [])
+    for fp in fps:
+        lines += ['Converter: commit `%s`%s, src sha1 `%s`' % (fp.get('commit', '?'), ' + uncommitted changes' if fp.get('dirty') else '',
+                                                              fp.get('src_sha1'))]
+    if len(fps) > 1 or meta.get('src_changed_during_run'):
+        lines += ['**WARNING: the converter source changed between or during batches; results mix versions.**']
+    if meta.get('batch_started'):
+        lines += ['Batches started: ' + ', '.join(meta['batch_started'])]
+    lines += ['']
     if meta.get('verify_only'):
         lines += ['Mode: verify-only (existing outputs in `%s`)' % meta['verify_only'], '']
     if meta.get('merged_from'):
         lines += ['Merged from %d batch runs (wall time is the sum)' % len(meta['merged_from']), '']
-    lines += ['## Per tier', '', '| Tier | Parts | Pass | Partial | Fail | Param 100%% robust | Mean robust | Gate |',
+    lines += ['## Per tier', '', '| Tier | Parts | Pass | Partial | Fail | Param 100% robust | Mean robust | Gate |',
               '|---|---|---|---|---|---|---|---|']
     gate_all = True
     for t in TIERS:
@@ -358,7 +388,13 @@ def main():
         for r in results:
             seen[r['name']] = r
         results = sorted(seen.values(), key=lambda r: (r['tier'], r['name']))
-        meta = dict(metas[0], wall_s=wall, merged_from=a.merge.split(','))
+        fps = sorted({json.dumps(m.get('src_fp'), sort_keys=True) for m in metas})
+        changed = any(m.get('src_changed_during_run') for m in metas)
+        if len(fps) > 1 or changed:
+            print('WARNING: batches ran against different converter sources: %s%s' % (fps, ' (changed mid-run)' if changed else ''))
+        meta = dict(metas[0], wall_s=wall, merged_from=a.merge.split(','),
+                    batch_started=[m['started'] for m in metas], src_fps=[json.loads(x) for x in fps],
+                    src_changed_during_run=changed)
         os.makedirs(a.out, exist_ok=True)
         with open(os.path.join(a.out, 'results.json'), 'w') as fh:
             json.dump({'meta': meta, 'results': results}, fh, indent=1, default=str)
@@ -377,10 +413,12 @@ def main():
     os.makedirs(work, exist_ok=True)
     t0 = time.time()
     started = time.strftime('%Y-%m-%d %H:%M:%S')
+    fpr0 = src_fingerprint(a.src)
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         results = list(ex.map(lambda e: process(e, a, work), parts))
     meta = {'started': started, 'tol': a.tol, 'snap': a.snap, 'jobs': a.jobs, 'timeout': a.timeout,
-            'wall_s': time.time() - t0, 'src': a.src, 'verify_only': a.verify_only, 'tiers': sorted(tiers), 'only': sorted(only)}
+            'wall_s': time.time() - t0, 'src': a.src, 'src_fp': fpr0,
+            'src_changed_during_run': src_fingerprint(a.src) != fpr0, 'verify_only': a.verify_only, 'tiers': sorted(tiers), 'only': sorted(only)}
     with open(os.path.join(outdir, 'results.json'), 'w') as fh:
         json.dump({'meta': meta, 'results': results}, fh, indent=1, default=str)
     write_summary(results, outdir, meta)

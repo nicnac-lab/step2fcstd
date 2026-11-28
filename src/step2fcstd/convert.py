@@ -16,7 +16,7 @@ from .report import new_report, write_report
 
 class Options:
     def __init__(self, tolerance=0.01, snap=None, quiet=False, axis=None, plan_budget=25.0,
-                 overcut=1.0, verify_budget=2500, blends=True, approximate=True, max_approx_dev=0.5,
+                 overcut=1.0, verify_budget=2000, blends=True, approximate=True, max_approx_dev=0.5,
                  time_limit=150.0):
         self.tolerance = tolerance
         self.snap = snap
@@ -86,6 +86,13 @@ def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
     t_start = time.time()
     rep = rep or new_report(input_label, out_path, version_string())
     tol = opts.tolerance
+    extras = []
+    if len(T.Solids) > 1:
+        # review M10: one Body = one solid. Build the largest, keep the others as flagged references
+        opts._full_ref = T
+        sols = sorted(T.Solids, key=lambda x: -x.Volume)
+        T, extras = sols[0], sols[1:]
+        rep["warnings"].append(f"{len(extras)} further disjoint solid(s) not built; kept as reference and flagged")
     t0 = time.time()
     from . import decompose as _dc
     _dc.DEADLINE = t_start + 0.6 * opts.time_limit if opts.time_limit else None
@@ -110,10 +117,26 @@ def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
     if opts.approximate and best.ok and any(k == "cut" for _, k, _ in best.leftover):
         from .approx import approximate
         tried = 0
-        for p in plans:
+
+        def adjacency(p):
+            # plans whose leftover touches single-region pockets can extend them: try those first
+            n = 0
+            for sol, k, _ in p.leftover:
+                lb = sol.BoundBox
+                for f in p.features:
+                    if f.ftype == "Pocket" and len(f.regions) == 1:
+                        try:
+                            fb = f.shape().BoundBox
+                            fb.enlarge(0.05)
+                            n += fb.intersect(lb)
+                        except Exception:
+                            pass
+            return n
+        cand_plans = sorted(plans, key=lambda p: (p.score()[:2], -adjacency(p), p.score()[2:]))
+        for p in cand_plans:
             if not p.ok or not any(k == "cut" for _, k, _ in p.leftover) or tried >= 2:
                 continue
-            if p is not best and p.score()[:2] != best.score()[:2]:
+            if p.score()[:2] != best.score()[:2]:
                 continue
             tried += 1
             try:
@@ -136,11 +159,11 @@ def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
         return rep, 1
     rep["primary_axis"] = best.axis
     t0 = time.time()
-    out = _build_verify(T, target, groups, best, opts, opts.snap, out_path, log, approx)
-    if opts.snap and out["dims"].snapped and out["dev"] > tol:
+    out = _build_verify(T, target, groups, best, opts, opts.snap, out_path, log, approx, extras)
+    if opts.snap and out["dims"].snapped and out.get("dev_unflagged", out["dev"]) > tol:
         log(f"snapped model deviates {out['dev']:.4g} mm; rebuilding without snapping")
         _close(out["res"])
-        out2 = _build_verify(T, target, groups, best, opts, None, out_path, log, approx)
+        out2 = _build_verify(T, target, groups, best, opts, None, out_path, log, approx, extras)
         out2["fields"]["warnings"] = [f"snapping moved geometry by {out['dev']:.4g} mm (> tolerance); "
                                       f"dims left unsnapped"] + out2["fields"]["warnings"]
         out = out2
@@ -182,7 +205,7 @@ def _close(res):
         pass
 
 
-def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=()):
+def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(), extras=()):
     tol = opts.tolerance
     t0 = time.time()
     dims = Dims(snap=snap, max_change=min(snap / 2, tol / 4) if snap else None)
@@ -216,11 +239,24 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=())
         for a in approx:
             if a.solid is sol and a.accepted:
                 rec["approximated"] = True
+                bx = a.bbox()
+                rec["bbox"] = [bx.XMin, bx.YMin, bx.ZMin, bx.XMax, bx.YMax, bx.ZMax]
                 rec["approximation"] = a.record()
                 rec["note"] = rec["note"].replace("extra material left in model",
                                                   f"approximated within {a.dev_after:.3f} mm")
         flagged.append(rec)
         lefts.append((sol, kind, note, faces))
+    for i, x in enumerate(extras, start=1):
+        bb = x.BoundBox
+        flagged.append({"kind": "unsupported", "faces": len(x.Faces), "area": round(x.Area, 4),
+                        "bbox": [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax], "volume": round(x.Volume, 4),
+                        "note": "separate solid (disjoint or touching only along an edge/vertex): not part of the Body, "
+                                f"kept as reference object ExtraSolid{i}"})
+        try:
+            o = b.doc.addObject("Part::Feature", f"ExtraSolid{i}")
+            o.Shape = x
+        except Exception:
+            pass
     warnings = []
     try:
         b.add_reference(T, lefts, None)
@@ -252,7 +288,7 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=())
         warnings.append("body has no shape")
         out["failed"] = True
     else:
-        v = verify(T, shp, [f["bbox"] for f in flagged], tol, opts.verify_budget)
+        v = verify(getattr(opts, "_full_ref", None) or T, shp, [f["bbox"] for f in flagged], tol, opts.verify_budget)
         fields.update({k: v[k] for k in ("volume_ref", "volume_out", "volume_rel_error", "max_deviation_mm")})
         fields["verification"] = {k: v[k] for k in v if k not in ("volume_ref", "volume_out", "volume_rel_error",
                                                                   "max_deviation_mm")}
@@ -264,6 +300,7 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=())
         if nsol != 1:
             warnings.append(f"body has {nsol} solids")
         out["dev"] = dev
+        out["dev_unflagged"] = v.get("max_deviation_unflagged_mm", dev)
         try:
             body_valid = shp.isValid() and all("Invalid" not in o.State and "Error" not in o.State
                                                for o in res.body.Group if hasattr(o, "State"))
@@ -279,6 +316,8 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=())
 
 def convert_file(inp, out_path, opts, report_path=None, log=None):
     log = log or (lambda *a: None)
+    if not out_path.lower().endswith(".fcstd"):
+        out_path = out_path + ".FCStd"      # review L6: FreeCAD saves with this suffix anyway
     t_start = time.time()
     rep = new_report(inp, out_path, version_string())
     code = 1

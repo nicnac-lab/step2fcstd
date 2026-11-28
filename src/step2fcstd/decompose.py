@@ -330,11 +330,8 @@ def generate_candidates(C, kind, checker, tol, log=None):
         others = []
         for f, r in roles:
             if r == "other":
-                try:
-                    obb = f.optimalBoundingBox(False, False)
-                except Exception:
-                    obb = f.BoundBox
-                others.append(obb)
+                from .analyze import opt_bbox
+                others.append(opt_bbox(f))
         ua, va = FRAME_UV_AXES[axis]
 
         def region_dirty(reg, b):
@@ -432,7 +429,7 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
         q = _useful(p, mask)
         ub[id(p)] = q.Volume
     pool = [p for p in cands if ub[id(p)] > vol_eps]
-    while pool and rem > vol_eps and not _expired():
+    while pool and not _expired():   # stop on zero gain only: the running remainder is an estimate
         pool.sort(key=lambda p: -ub[id(p)])
         evals = []
         best_gain = 0.0

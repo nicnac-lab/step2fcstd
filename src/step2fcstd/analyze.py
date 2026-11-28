@@ -56,15 +56,26 @@ def axis_events(shape, axis, roles=None):
         elif r == "other":
             a, b = bbox_range(f.BoundBox, axis)
             # optimal (tight) bbox for curved faces
-            try:
-                a, b = bbox_range(f.optimalBoundingBox(False, False), axis)
-            except Exception:
-                pass
+            a, b = bbox_range(opt_bbox(f), axis)
             if b - a > EV_TOL:
                 ev += [a, b]
                 dirty.append((a, b))
     ev = [min(max(e, lo), hi) for e in ev]
     return merge_values(ev), dirty
+
+
+_OBB = {}
+
+
+def opt_bbox(f):
+    """Tight bounding box of a face, cached (review M15)."""
+    k = f.hashCode()
+    if k not in _OBB:
+        try:
+            _OBB[k] = f.optimalBoundingBox(False, False)
+        except Exception:
+            _OBB[k] = f.BoundBox
+    return _OBB[k]
 
 
 def make_bands(shape, axis, roles=None, min_thick=1e-5):

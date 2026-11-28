@@ -5,7 +5,7 @@ Everything runs under the FreeCAD 1.1.3 interpreter, `/opt/fc/bin/python`, from 
 ## 1. Regenerate the corpus
 
 ```
-/opt/fc/bin/python tests/corpus/generate.py              # all 41 parts, about 2 s
+/opt/fc/bin/python tests/corpus/generate.py              # all 68 parts (T1-T7), a few seconds
 /opt/fc/bin/python tests/corpus/generate.py --tier T2     # or --only t2_blind_hole,t3_link
 ```
 
@@ -29,6 +29,7 @@ The ground truth for each part lives in `expected/<name>.json`:
 | T4 | 8 | boss + 4-hole rect pattern, boss + 6-hole PCD, pocket with 3D floor fillet, chamfered top, filleted top + rounded corners, extruded along X, extruded along Y, pockets from the sides |
 | T5 | 6 | stepped shaft (Z) with groove, shaft along X with chamfers, revolved flange + bolt circle, plate rotated 30° about Z, block tilted 15° about X, mirror-symmetric plate with hole row |
 | T6 | 8 | 3 touching solids, 2 coplanar touching solids, hole tangent to a wall, boss tangent to a wall, coplanar cutters, BSpline freeform bump, 0.2 mm rib/floor, KindleStand |
+| T7 | 27 | fuzz/realistic (`corpus/t7_fuzz.py`). 7 review probes: D2 hole, 0.5 mm part with a D0.1 hole, 1000 mm part, two disjoint solids, edge-touching boxes, inch-unit STEP, coaxial D20/D10 holes. Plus 20 seeded random compositions `t7_rand_NN` (seed 7700+NN) with 2-6 features: rounded corners, stepped band, perimeter fillet/chamfer, pockets (some with rounded corners), obround slots, rect/row/mixed/polar hole patterns including holes of 2 mm or less, counterbores, side pockets and windows. Values are unrounded and the stock sits at random, mostly negative, coordinates. |
 
 ## 2. Run the harness
 
@@ -68,7 +69,14 @@ For each part the harness:
    - **dims_drive_sketches** (note only): the share of driving dimensional constraints that carry an expression.
    - **dims**: a `Dims` spreadsheet exists, and every expected key dimension (or one of its `alt` values) matches some alias value within `snap`. Signs are ignored.
    - **param**: the alias of the first matched key dimension is scaled by 1.1 and recomputed. The Body must still be one valid solid, and its volume, bbox or centre of mass must have changed.
+   - **param_sweep**: every constant Dims alias (formula cells excluded) is edited by x1.1 and x0.9, one at a time. After each edit:
+     - The Body must be one valid solid with no extra shell, so a pocket that turns into a sealed void counts as a break.
+     - No object may be Invalid, and every sketch must solve.
+     - The original value is restored before the next edit. After a failed edit, the model must come back to its baseline, or the file is reopened.
+     - The result is `param_robust_ratio` = robust edits / edits.
 3. Grades the part and checks the report for consistency (below).
+
+SUMMARY.md records the converter commit, a dirty flag and a hash of `src/` for each run. `--merge d1,d2,...` combines batch runs and warns when the source differed between or during batches.
 
 ## 3. Grading
 
@@ -92,8 +100,8 @@ For each part the harness:
     - `all_sketches_fully_constrained: true` when the harness disagrees
 
 Tier gates, shown in SUMMARY.md:
-- **T1–T4: every part must pass** (deviation ≤ 0.01 mm, all sketches fully constrained, Dims and parametric).
-- **T5–T6: no fail.** `partial` is acceptable when it is flagged honestly. Examples are `t6_freeform_bump` and `t6_kindlestand`, whose freeform or bend regions are expected to be flagged.
+- **T1–T4: every part must pass** (deviation ≤ 0.01 mm, all sketches fully constrained, Dims, and **100 % param robustness**).
+- **T5–T7: no fail.** Param robustness is reported but does not gate. `partial` is acceptable when it is flagged honestly. Examples are `t6_freeform_bump` and `t6_kindlestand`, whose freeform or bend regions are expected to be flagged.
 - A crash or silent wrong geometry is a fail in every tier.
 
 ## 4. Harness self-test
@@ -103,6 +111,6 @@ Tier gates, shown in SUMMARY.md:
 ```
 
 1. Verifies the proof-of-concept `KindleStand.FCStd` against the corpus KindleStand STEP. Expected: max deviation ≈ 0.47 mm, with every face above tolerance inside the cable channel (|x| < 2), and sketches, Dims and the param edit all OK.
-2. Runs a **mock converter** (`selftest/mock_src/step2fcstd`, which models every part as its bounding box) in the modes `honest`, `liar`, `underdef`, `redundant`, `nodims` and `crash`, and asserts the grade each one gets.
+2. Runs a **mock converter** (honest box parts must also be 100 % robust in the sweep) (`selftest/mock_src/step2fcstd`, which models every part as its bounding box) in the modes `honest`, `liar`, `underdef`, `redundant`, `nodims` and `crash`, and asserts the grade each one gets.
 
 The mock is used only by the self-test. It is not the real converter.

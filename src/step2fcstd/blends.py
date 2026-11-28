@@ -104,7 +104,9 @@ def classify(T):
             ends = [g for e, g in nb if not any(e.isSame(t) for t, _ in sides)]
             # profile corner: ends stop on planes perpendicular to the axis (or on other blends)
             caps = [g for g in ends if _is_cap_for(g, s.Axis)]
-            if caps and all(_is_cap_for(g, s.Axis) or surface_kind(g) in ("toroid", "sphere") for g in ends):
+            blendlike = lambda g: (surface_kind(g) in ("toroid", "sphere", "cone") or
+                                   (surface_kind(g) == "plane" and not _axis_aligned(g.Surface.Axis)))
+            if caps and all(_is_cap_for(g, s.Axis) or blendlike(g) for g in ends):
                 continue
             out[i] = ("fillet", s.Radius)
         elif k == "toroid":
@@ -140,6 +142,17 @@ def classify(T):
             if s1 is None or s2 is None or abs(s1 - s2) > 1e-6 * max(1.0, s1):
                 continue        # unequal chamfers are not handled
             out[i] = ("chamfer", 0.5 * (s1 + s2))
+    # cone patches that continue a chamfer round a profile corner belong to that chamfer
+    for i, f in enumerate(T.Faces):
+        if surface_kind(f) != "cone" or _u_span(f) >= math.pi - 1e-6 or not _axis_aligned(f.Surface.Axis):
+            continue
+        sizes = set()
+        for e, g in _neighbours(T, f, emap):
+            for j, h in enumerate(T.Faces):
+                if j in out and out[j][0] == "chamfer" and h.isSame(g):
+                    sizes.add(round(out[j][1], 9))
+        if len(sizes) == 1:
+            out[i] = ("chamfer", sizes.pop())
     return out
 
 
@@ -154,8 +167,18 @@ def _chamfer_dist(edge, own, other):
     return d / sin
 
 
+def _freeform(g):
+    from .geom import face_role
+    return all(face_role(g, a) == "other" for a in AXES) and surface_kind(g) not in ("toroid", "sphere", "cone")
+
+
 def find_groups(T):
     cls = classify(T)
+    # blends that touch freeform surfaces cannot be defeatured reliably: leave them alone
+    emap = _edge_faces(T)
+    for i in list(cls):
+        if any(_freeform(g) for e, g in _neighbours(T, T.Faces[i], emap)):
+            del cls[i]
     groups = {}
     for i, (kind, size) in cls.items():
         key = (kind, round(size, 6))

@@ -25,6 +25,8 @@ def prepare_shape(s, warnings):
     if not solids:
         shells = list(s.Shells)
         for sh in shells:
+            if not sh.isClosed():
+                continue    # review M14: an open shell is not a solid
             try:
                 so = Part.Solid(sh)
                 if so.Volume < 0:

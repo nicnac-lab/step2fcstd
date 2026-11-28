@@ -5,29 +5,40 @@ from .fc import Part, V
 
 
 def sample_face(face, n_target):
-    """Points on a face: tessellation vertices (incl. boundary) + interior UV grid, ~n_target."""
-    pts = []
-    try:
-        diag = face.BoundBox.DiagonalLength
-        tp, _ = face.tessellate(max(0.01, diag / 30.0))
-        pts += list(tp)
-    except Exception:
-        pass
+    """Points on a face: an interior UV grid (always kept, so the middle of small faces is never
+    lost) plus tessellation vertices (incl. the boundary) thinned to about n_target."""
+    grid = []
     try:
         u0, u1, v0, v1 = face.ParameterRange
-        k = max(3, int(math.sqrt(n_target)))
+        k = max(4, int(math.sqrt(n_target)))
         for a in range(k):
             for b in range(k):
                 u = u0 + (u1 - u0) * (a + 0.5) / k
                 v = v0 + (v1 - v0) * (b + 0.5) / k
                 if face.isPartOfDomain(u, v):
-                    pts.append(face.valueAt(u, v))
+                    grid.append(face.valueAt(u, v))
     except Exception:
         pass
-    if len(pts) > n_target:
-        step = len(pts) / float(n_target)
-        pts = [pts[int(i * step)] for i in range(n_target)]
-    return pts
+    tess = []
+    try:
+        diag = face.BoundBox.DiagonalLength
+        tp, tri = face.tessellate(max(0.01, diag / 30.0))
+        tess = list(tp)
+        # triangle centroids reach the inside of faces whose UV grid misses (trimmed discs, slivers)
+        S = face.Surface
+        for t in tri[: max(0, n_target)]:
+            c = (tp[t[0]] + tp[t[1]] + tp[t[2]]) * (1.0 / 3.0)
+            try:
+                u, v = S.parameter(c)        # back onto the surface: chord error is not deviation
+                tess.append(S.value(u, v))
+            except Exception:
+                pass
+    except Exception:
+        pass
+    if len(tess) > n_target:
+        step = len(tess) / float(n_target)
+        tess = [tess[int(i * step)] for i in range(n_target)]
+    return grid + tess
 
 
 class _Nearest:
@@ -73,8 +84,9 @@ class _Nearest:
         return best
 
 
-def one_way(A, B, budget, tol=0.01):
-    """Per face of A: max distance of sampled points to the boundary of B."""
+def one_way(A, B, budget, tol=0.01, max_dense=6):
+    """Per face of A: max distance of sampled points to the boundary of B. The worst faces
+    (above tol/2, at most max_dense of them) are re-sampled densely so the maximum converges."""
     nb = _Nearest(B)
     total = sum(f.Area for f in A.Faces) or 1.0
     out = []
@@ -85,14 +97,16 @@ def one_way(A, B, budget, tol=0.01):
             d = nb.dist(p)
             if d != float("inf") and d > m:
                 m, mp = d, p
-        if m > 0.5 * tol and n < 400:
-            # densify faces that look bad so the maximum converges on small features
-            for p in sample_face(f, 400):
-                d = nb.dist(p)
-                if d != float("inf") and d > m:
-                    m, mp = d, p
         out.append({"face": i, "dev": m, "at": mp, "area": f.Area, "surface": f.Surface.__class__.__name__,
-                    "bbox": f.BoundBox})
+                    "bbox": f.BoundBox, "_f": f})
+    bad = sorted([x for x in out if x["dev"] > 0.5 * tol], key=lambda x: -x["dev"])[:max_dense]
+    for x in bad:
+        for p in sample_face(x["_f"], 250):
+            d = nb.dist(p)
+            if d != float("inf") and d > x["dev"]:
+                x["dev"], x["at"] = d, p
+    for x in out:
+        x.pop("_f", None)
     return out
 
 

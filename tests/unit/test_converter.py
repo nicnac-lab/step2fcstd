@@ -260,3 +260,41 @@ def test_cli_exit_codes(tmp_path=None):
     r = subprocess.run([py, "-m", "step2fcstd", stp, "-o", os.path.join(d, "x.FCStd"), "--tolerance", "-1"],
                        env=env, capture_output=True)
     assert r.returncode == 1
+
+
+# ------------------------------------------------------------------ phase 3
+def _sweep_ok(path):
+    sys.path.insert(0, HERE)
+    from param_sweep import sweep
+    n, fails = sweep(path)
+    assert not fails, fails
+
+
+def test_param_sweep_pockets_and_holes():
+    # every alias +-10 % must keep one valid solid (review H3 / M5)
+    s = Part.makeBox(60, 40, 15)
+    s = s.cut(Part.makeBox(20, 15, 6, V(5, 5, 9))).cut(Part.makeBox(10, 40, 4, V(45, 0, 11)))
+    s = s.cut(Part.makeCylinder(3, 15, V(35, 30, 0)))
+    rep, code, out = run(s, "sweep")
+    check_ok(rep, code)
+    _sweep_ok(out)
+
+
+def test_disjoint_solids_flagged():
+    comp = Part.makeCompound([Part.makeBox(10, 10, 10), Part.makeBox(5, 5, 5, V(30, 0, 0))])
+    rep, code, out = run(comp, "disjoint")
+    assert code == 2 and rep["status"] == "partial"
+    assert any("separate solid" in f["note"] for f in rep["flagged"])
+    assert rep["max_deviation_mm"] > 1      # honest: the second solid is not in the Body
+
+
+def test_polar_hole_pattern_pcd():
+    import math
+    s = Part.makeCylinder(40, 8)
+    for k in range(6):
+        a = math.radians(15 + 60 * k)
+        s = s.cut(Part.makeCylinder(3, 8, V(25 * math.cos(a), 25 * math.sin(a), 0)))
+    rep, code, out = run(s, "pcd")
+    check_ok(rep, code)
+    assert any(abs(v - 50) < 1e-6 for k, v in rep["dims"].items() if "PCD" in k)
+    _sweep_ok(out)

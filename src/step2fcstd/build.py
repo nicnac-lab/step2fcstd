@@ -95,20 +95,37 @@ class Builder:
         self.overcut_alias = None
         self.current = None        # expected body shape so far (our own booleans)
         self.prev_vol = 0.0        # volume of the last good FreeCAD feature
+        self.stock_lengths = {}
         self.counters = {}
 
     # ---------------------------------------------------------- helpers
     def _hook(self, sb, f):
         sb.nearest = self.levels.nearest
+        sb.levels_obj = self.levels
         if f.ftype == "Pocket":
             if self.overcut_alias is None:
                 self.overcut_alias = self.dims.add("Overcut", 1.0, "cutter overrun past outer faces")
             sb.overcut_alias = self.overcut_alias
             sb.overcut = self.dims.value(self.overcut_alias)
 
-    def _register_coords(self, sb, sres):
-        for ax, val, expr in sb.coordinate_levels(sres):
+    def _register_coords(self, sb, sres, readout=False):
+        lv = sb.coordinate_levels(sres)
+        for ax, val, expr in lv:
             self.levels.add(ax, val, expr)
+        if not readout:
+            return
+        # derived (formula) readouts of a pocket's extreme coordinates, e.g. a slot floor height
+        existing = {round(d.value, 9) for d in self.dims.items}
+        for ax in (sb.ua, sb.va):
+            vals = [(v, e) for a, v, e in lv if a == ax]
+            if not vals:
+                continue
+            for tag, (v, e) in (("Min", min(vals)), ("Max", max(vals))):
+                if round(v, 9) in existing or e == "0" or e.count("Dims.") < 2:
+                    continue
+                self.dims.add(f"{sb.prefix}{tag}{ax}", v, f"derived {tag.lower()} {ax} of {sb.prefix}",
+                              formula=e.replace("Dims.", ""))
+                existing.add(round(v, 9))
 
     def flush_dims(self):
         start = self.written
@@ -123,7 +140,14 @@ class Builder:
                 got = float(getattr(got, "Value", got))
             except Exception:
                 got = None
-            if got is None or abs(got - d.value) > 1e-6:
+            lim = 1e-6
+            if self.dims.snap:
+                # inputs may be snapped (review M4): accept the drift of a few snapped terms
+                lim = 1e-6 + (self.dims.max_change or self.dims.snap / 2) * (1 + d.formula.count("+") + d.formula.count("-"))
+            if got is not None and abs(got - d.value) <= lim:
+                d.value = got
+                continue
+            if got is None or abs(got - d.value) > lim:
                 self.res.warnings.append(f"Dims formula for {d.alias} ({d.formula}) gave {got}; using value")
                 d.formula = None
                 from .naming import fmt_num
@@ -229,7 +253,16 @@ class Builder:
         return True
 
     def add_groove(self, f):
-        """Bend approximation: Groove of a circle about an in-plane construction axis."""
+        """Bend approximation: Groove of a circle about an in-plane construction axis.
+        Its fitted values are never snapped: they are an approximation, not design values."""
+        snap = self.dims.snap
+        self.dims.snap = None
+        try:
+            return self._add_groove(f)
+        finally:
+            self.dims.snap = snap
+
+    def _add_groove(self, f):
         import Sketcher
         Cn = Sketcher.Constraint
         sp = f.spec
@@ -320,6 +353,17 @@ class Builder:
         return True
 
     def add_feature(self, f):
+        """Add one planned feature; on any exception the objects it created are removed and the
+        feature is flagged (review M6)."""
+        before = set(o.Name for o in self.doc.Objects)
+        try:
+            return self._add_feature(f)
+        except Exception as e:
+            new = [o for o in self.doc.Objects if o.Name not in before]
+            self._remove(new)
+            return self._fail(f, f.name or "feature", f"raised {e!r}")
+
+    def _add_feature(self, f):
         if f.ftype == "Revolution":
             return self.add_revolution(f)
         if f.ftype == "Groove":
@@ -351,9 +395,11 @@ class Builder:
         L = f.hi - f.lo
         far_expr = self.levels.find(axis, far)
         if is_pad:
-            ext = AXIS_EXTENT[axis] if f.role == "stock" else "Height"
+            ext = AXIS_EXTENT[axis]     # review L5: by axis for bosses too
             len_alias = self.dims.add(f"{name}{ext}", L, f"{name} pad length along {axis}")
             len_expr = f"Dims.{len_alias}"
+            if f.role == "stock":
+                self.stock_lengths.setdefault(axis, []).append((len_alias, L))
             far_level = ((f"{e_expr} + " if e_expr != "0" else "") + len_expr
                          if f.entry == "lo" else f"{e_expr} - {len_expr}")
             if f.role == "stock" and e_expr != "0" and self.levels.find(axis, far) is None:
@@ -378,7 +424,8 @@ class Builder:
         self.flush_dims()
         sb.bind_expressions(sres)
         sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr)) if e_expr != "0" else None
-        self._register_coords(sb, sres)
+        self._register_coords(sb, sres, readout=not is_pad)
+        self.flush_dims()
         self.doc.recompute()
         sk_info = sketch_health(sk, sres.problems)
         # feature
@@ -448,8 +495,9 @@ class Builder:
         except Exception:
             return False, None
         if exp_delta is None:
-            return (delta != 0), delta
-        tolv = max(1e-3, 0.02 * abs(exp_delta), 1e-6 * abs(shp.Volume))
+            want = 1 if feat.isDerivedFrom("PartDesign::FeatureAdditive") else -1
+            return (delta * want > 0), delta
+        tolv = max(1e-9, 0.02 * abs(exp_delta), 1e-6 * abs(shp.Volume))     # scale-aware (review M11)
         if self.dims.snap:
             tolv = max(tolv, 0.05 * abs(exp_delta))
         if abs(exp_delta) > tolv and delta * exp_delta <= 0:
@@ -487,6 +535,18 @@ class Builder:
         self.doc.recompute()
 
     def finish(self):
+        # stacked stock: the overall size along the stacking axis as its own (derived) dimension
+        for axis, lst in self.stock_lengths.items():
+            if len(lst) > 1:
+                self.dims.add(f"Total{AXIS_EXTENT[axis]}", sum(v for _, v in lst),
+                              f"overall stock size along {axis}", formula=" + ".join(a for a, _ in lst))
+        self.flush_dims()
+        # full recompute, as a user (or the harness) would do after opening the file
+        for o in self.doc.Objects:
+            try:
+                o.touch()
+            except Exception:
+                pass
         self.doc.recompute()
         for o in self.body.Group:
             try:

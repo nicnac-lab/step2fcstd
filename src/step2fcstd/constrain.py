@@ -38,6 +38,7 @@ class SketchBuilder:
         self.overcut = 0.0
         self.local_shift = (0.0, 0.0)      # global = local + shift (in-plane attachment offset)
         self.sym_axes = set()
+        self.readouts = []      # (named index, base, absolute value, level formula) for derived positions
         self.sk, self.dims, self.prefix, self.axis = sk, dims, prefix, axis
         self.ua, self.va = FRAME_UV_AXES[axis]
         self.geo = []           # (seg, gid, start_pos, end_pos)
@@ -221,6 +222,89 @@ class SketchBuilder:
         return groups
 
     # ---------------------------------------------------------- dimensioning
+    def _on_level(self, i, val):
+        """Is local coordinate `val` (0 = u, 1 = v) exactly on a known level of an earlier sketch?"""
+        if self.nearest is None:
+            return False
+        ax = self.ua if i == 0 else self.va
+        c, e = self.nearest(ax, val + self.local_shift[i])
+        if abs(c - val - self.local_shift[i]) >= 1e-9:
+            return False
+        # the origin level counts only when the sketch has earlier levels on this axis at all
+        return e != "0" or any(True for _ in self._levels_on(ax))
+
+    def _levels_on(self, ax):
+        lv = getattr(self, "levels_obj", None)
+        return lv.lv[ax] if lv is not None else []
+
+    def _polar(self, groups):
+        """Holes on a pitch circle: construction PCD circle (diameter alias), holes on it, one start
+        angle and one shared pitch angle - the pattern stays a pattern under edits."""
+        from .profile import fit_circle
+        sk = self.sk
+        p = self.prefix
+        for grp in groups:
+            if len(grp) < 3 or grp[0][2] != "circle":
+                continue
+            gs_all = [g for _, g, _ in grp]
+            cs_all = [(sk.Geometry[g].Center.x, sk.Geometry[g].Center.y) for g in gs_all]
+            # largest co-circular subset (several hole patterns can share one sketch)
+            best = None
+            n = len(cs_all)
+            import itertools
+            for i, j, k in itertools.combinations(range(min(n, 16)), 3):
+                res = fit_circle([cs_all[i], cs_all[j], cs_all[k]])
+                if res is None:
+                    continue
+                (cx, cy), R, err = res
+                if R < 1e-6 or R > 1e5:
+                    continue
+                inl = [m for m in range(n) if abs(math.hypot(cs_all[m][0] - cx, cs_all[m][1] - cy) - R) < 1e-6 * max(1.0, R)]
+                if len(inl) >= 3 and (best is None or len(inl) > len(best)):
+                    best = inl
+            if best is None:
+                continue
+            gs = [gs_all[m] for m in best]
+            cs = [cs_all[m] for m in best]
+            (cx, cy), R, err = fit_circle(cs)
+            ang = lambda i: math.atan2(cs[i][1] - cy, cs[i][0] - cx) % (2 * math.pi)
+            order = sorted(range(len(gs)), key=ang)
+            angs = [ang(i) for i in order]
+            steps = [(angs[(i + 1) % len(angs)] - angs[i]) % (2 * math.pi) for i in range(len(angs))]
+            pitch = steps[0]
+            uniform = all(abs(st - pitch) < 1e-6 for st in steps[:-1])
+            if not uniform:
+                continue    # any 3 points (or a rectangle of holes) are co-circular: only equal pitch is a pattern
+            pc = sk.addGeometry(Part.Circle(V(cx, cy, 0), V(0, 0, 1), R), True)
+            self.points.append((pc, 3, (cx, cy), "center"))
+            sk.solve()
+            self.dof = sk.DoF
+            for g in gs:
+                self.try_add(C("PointOnObject", g, 3, pc))
+            self.add_dim(C("Diameter", pc, 2 * R), f"{p}PCD", 2 * R, "pitch circle diameter")
+            lines = []
+            for i in order:
+                ln = sk.addGeometry(Part.LineSegment(V(cx, cy, 0), V(cs[i][0], cs[i][1], 0)), True)
+                sk.solve()
+                self.dof = sk.DoF
+                self.try_add(C("Coincident", ln, 1, pc, 3))
+                self.try_add(C("Coincident", ln, 2, gs[i], 3))
+                lines.append(ln)
+            a0 = angs[0]
+            self.add_dim(C("Angle", lines[0], a0), f"{p}PCDStart", math.degrees(a0), "angle of the first hole",
+                         unit="deg")
+            pitch_alias_tmpl = None
+            for k in range(1, len(lines)):
+                da = (angs[k] - angs[k - 1]) % (2 * math.pi)
+                c = C("Angle", lines[k - 1], 1, lines[k], 1, da)
+                if uniform and pitch_alias_tmpl is not None:
+                    self.add_dim(c, f"{p}PCDPitch", math.degrees(da), "pitch angle", unit="deg", tmpl=pitch_alias_tmpl)
+                else:
+                    idx = self.add_dim(c, f"{p}PCDPitch", math.degrees(da), "pitch angle", unit="deg")
+                    if uniform and idx is not None:
+                        pitch_alias_tmpl = ("PITCH", len(self.named) - 1)
+            self.pitch_links = getattr(self, "pitch_links", []) + ([pitch_alias_tmpl] if pitch_alias_tmpl else [])
+
     def _dims(self, groups):
         p = self.prefix
         # radii / diameters
@@ -235,6 +319,7 @@ class SketchBuilder:
                 self.add_dim(C("Diameter", g, 2 * r), f"{p}Dia{suf}", 2 * r, "diameter")
             else:
                 self.add_dim(C("Radius", g, r), f"{p}R{suf}", r, "corner/arc radius")
+        self._polar(groups)
         for grp in groups:
             for r, g, k in grp[1:]:
                 if self.dof == 0:
@@ -247,8 +332,8 @@ class SketchBuilder:
                 return
         verts = [q for q in self.points if q[3] == "vertex"]
         bb = self.bbox
-        # overall extents
-        if len(verts) >= 2:
+        # overall extents (not for turned profiles: radii and shoulders already fix them)
+        if len(verts) >= 2 and not self.revolve_axis:
             for dim_i, (cname, ax) in enumerate((("DistanceX", self.ua), ("DistanceY", self.va))):
                 if self.dof == 0:
                     return
@@ -257,7 +342,8 @@ class SketchBuilder:
                 val = b[2][dim_i] - a[2][dim_i]
                 lo_b, hi_b = (bb[0], bb[2]) if dim_i == 0 else (bb[1], bb[3])
                 extreme = abs(a[2][dim_i] - lo_b) < 1e-6 and abs(b[2][dim_i] - hi_b) < 1e-6
-                if val > 1e-6 and extreme:
+                tied = self._on_level(dim_i, a[2][dim_i]) and self._on_level(dim_i, b[2][dim_i])
+                if val > 1e-6 and extreme and not tied:
                     self.add_dim(C(cname, a[0], a[1], b[0], b[1], val), f"{p}{AXIS_EXTENT[ax]}", val,
                                  f"overall {AXIS_EXTENT[ax].lower()} ({ax})")
         # distances between arc / circle centres (e.g. link centres)
@@ -345,6 +431,10 @@ class SketchBuilder:
                 continue    # its length is implied by the arcs: no chained totals (review M5)
             if abs(dy) > 1e-4 * L and abs(dx) > 1e-4 * L and g not in width_edges:
                 continue    # slanted: its end points get positions instead
+            i_ax = 0 if abs(dy) <= 1e-4 * L else 1
+            if abs(dy) <= 1e-4 * L or abs(dx) <= 1e-4 * L:
+                if self._on_level(i_ax, s.p0[i_ax]) and self._on_level(i_ax, s.p1[i_ax]):
+                    continue    # both ends sit on earlier edges: positions tie them instead
             name = f"{p}Edge{self.n_line + 1}"
             if abs(dy) <= 1e-4 * L:
                 a, b = (1, 2) if s.p1[0] >= s.p0[0] else (2, 1)
@@ -375,6 +465,10 @@ class SketchBuilder:
                 return
             r = s.p0[k]
             if abs(r) < 1e-9:
+                # the profile edge on the revolution axis stays on it under every edit
+                ax_id = H_AXIS if self.revolve_axis == "H_Axis" else V_AXIS
+                self.try_add(C("PointOnObject", g, 1, ax_id))
+                self.try_add(C("PointOnObject", g, 2, ax_id))
                 continue
             n += 1
             cname = "DistanceY" if k == 1 else "DistanceX"
@@ -385,10 +479,11 @@ class SketchBuilder:
         n = 0
         cname = "DistanceX" if k == 1 else "DistanceY"
         axis_id = V_AXIS if k == 1 else H_AXIS
-        def rad_between(x0, x1):
+        def rad_between(x0, x1, need_lo=True, need_hi=True):
             for s2, g2 in par:
                 lo = min(s2.p0[1 - k], s2.p1[1 - k]); hi = max(s2.p0[1 - k], s2.p1[1 - k])
-                if abs(lo - x0) < 1e-7 and abs(hi - x1) < 1e-7:
+                if (not need_lo or abs(lo - x0) < 1e-7) and (not need_hi or abs(hi - x1) < 1e-7) \
+                        and lo >= x0 - 1e-7 and hi <= x1 + 1e-7:
                     return abs(s2.p0[k])
             return None
         xs = [t[0].p0[1 - k] for t in perp]
@@ -398,8 +493,8 @@ class SketchBuilder:
             x = s.p0[1 - k]
             if 0 < idx < len(perp) - 1 and idx >= 2:
                 r_in = rad_between(xs[idx - 1], x)
-                r_l = rad_between(xs[idx - 2], xs[idx - 1])
-                r_r = rad_between(x, xs[idx + 1])
+                r_l = rad_between(xs[idx - 2], xs[idx - 1], need_lo=False)
+                r_r = rad_between(x, xs[idx + 1], need_hi=False)
                 if r_in is not None and r_l is not None and r_r is not None and r_in < r_l and r_in < r_r:
                     # groove: its width relative to the previous shoulder
                     s0, g0 = perp[idx - 1]
@@ -426,6 +521,13 @@ class SketchBuilder:
                 nm = f"{p}Chamfer{n}" if abs(da - dr) < 1e-7 else f"{p}Taper{n}"
                 if self.add_dim(C(cname, g, a, g, b, da), nm, da, "axial length of a chamfer / taper") is None:
                     n -= 1
+                    continue
+                k_ax = len(self.named) - 1
+                rname = "DistanceY" if cname == "DistanceX" else "DistanceX"
+                ra, rb = (1, 2) if s.p1[k] >= s.p0[k] else (2, 1)
+                tm = ("PITCH", k_ax) if abs(da - dr) < 1e-7 else None
+                self.add_dim(C(rname, g, ra, g, rb, dr), f"{p}{'Chamfer' if tm else 'Taper'}{n}Radial", dr,
+                             "radial length of a chamfer / taper", tmpl=tm)
 
     def _positions(self, cand):
         p = self.prefix
@@ -466,8 +568,9 @@ class SketchBuilder:
                         self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val,
                                      "open side past the stock boundary", tmpl=f"{e_loc} {sg} Dims.{self.overcut_alias}")
                     else:
-                        self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}Off{ax}", off,
-                                     f"offset along {ax} from a related edge", tmpl=e_loc + " + Dims.{alias}")
+                        if self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}Off{ax}", off,
+                                        f"offset along {ax} from a related edge", tmpl=e_loc + " + Dims.{alias}") is not None:
+                            self.readouts.append((len(self.named) - 1, f"{p}{ax}", val + shift, e.replace("Dims.", "")))
                 else:
                     self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val, f"position along {ax}")
 
@@ -509,13 +612,17 @@ class SketchBuilder:
         sk = self.sk
         # name constraints and bind them to Dims
         nref = 0
-        for idx, base, value, unit, desc, tmpl in self.named:
+        named_alias = {}
+        for k, (idx, base, value, unit, desc, tmpl) in enumerate(self.named):
+            if isinstance(tmpl, tuple) and tmpl[0] == "PITCH":
+                tmpl = f"Dims.{named_alias[tmpl[1]]}"
             if tmpl is not None and "{alias}" not in tmpl:
                 nref += 1
                 name = f"{self.prefix}Ref{nref}"
                 expr = tmpl
             else:
                 alias = self.dims.add(base, value, desc, unit=unit)
+                named_alias[k] = alias
                 name = alias
                 expr = f"Dims.{alias}" if tmpl is None else tmpl.replace("{alias}", alias)
             try:
@@ -523,6 +630,10 @@ class SketchBuilder:
             except Exception:
                 pass
             res.dims.append((name, expr, idx))
+        for k, base, val, lvl in self.readouts:
+            if k in named_alias:
+                f = f"{lvl} + {named_alias[k]}" if lvl != "0" else named_alias[k]
+                self.dims.add(base, val, "absolute position (derived)", formula=f)
         sk.solve()
         res.dof = sk.DoF
         res.n_constraints = sk.ConstraintCount

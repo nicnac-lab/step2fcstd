@@ -223,6 +223,10 @@ class _Comp:
         self.feats.append({'type': 'Pocket', 'profile': 'rect', 'note': 'stepped band on +X end',
                            'dims': {'L': sl, 'depth': sd}})
         self.kds += [kd('StepL', sl, [self.L - sl]), kd('StepDepth', sd, [self.H - sd])]
+        # as in t3_stepped_block_*: with a step the overall height may be exposed as band thicknesses
+        for k in self.kds:
+            if k['name'] == 'StockH':
+                k['alt'] = sorted(set(k['alt'] + [float(sd), float(self.H - sd)]))
         return s
 
     # -------- placement helpers

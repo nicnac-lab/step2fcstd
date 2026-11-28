@@ -327,8 +327,23 @@ class Approximation:
         self.dev_after = None
         self.accepted = False
 
+    def bbox(self):
+        """Region affected by the approximation: the leftover plus the extended slabs."""
+        bb = App.BoundBox(self.solid.BoundBox)
+        for f, lo, hi in self.extended:
+            try:
+                bb.add(f.shape().BoundBox)
+            except Exception:
+                pass
+        if self.torus is not None:
+            try:
+                bb.add(self.torus.tool().BoundBox)
+            except Exception:
+                pass
+        return bb
+
     def record(self):
-        bb = self.solid.BoundBox
+        bb = self.bbox()
         parts = []
         if self.extended:
             parts.append(f"{len(self.extended)} adjacent cut(s) extended through the region")

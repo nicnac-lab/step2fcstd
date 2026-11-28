@@ -7,7 +7,7 @@ AXES = ("X", "Y", "Z")
 AXVEC = {"X": V(1, 0, 0), "Y": V(0, 1, 0), "Z": V(0, 0, 1)}
 
 # Sketch frames of the PartDesign origin planes in FreeCAD 1.1 (verified empirically,
-# see tests/unit/test_frames.py): plane role, local u, local v, sketch normal n.
+# see tests/unit/test_converter.py::test_frames_match_freecad): plane role, local u, local v, sketch normal n.
 FRAMES = {
     "Z": ("XY_Plane", V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)),
     "Y": ("XZ_Plane", V(1, 0, 0), V(0, 0, 1), V(0, -1, 0)),
