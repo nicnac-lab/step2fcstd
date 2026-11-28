@@ -3,3 +3,4 @@ __pycache__/
 *.brep
 *.FCBak
 *.FCStd1
+tests/harness/out/

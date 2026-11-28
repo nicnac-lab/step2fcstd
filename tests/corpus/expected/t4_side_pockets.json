@@ -1,0 +1,128 @@
+{
+  "name": "t4_side_pockets",
+  "tier": "T4",
+  "description": "60x40x30 block: pocket from +X side, slot from -Y side, D8 hole from top",
+  "step": "step/t4_side_pockets.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 40,
+        "H": 30
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "+X",
+      "profile": "rect",
+      "dims": {
+        "W": 20,
+        "H": 12,
+        "depth": 15
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "-Y",
+      "profile": "rect",
+      "dims": {
+        "W": 10,
+        "H": 30,
+        "depth": 8
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "+Z",
+      "profile": "circle",
+      "dims": {
+        "D": 8,
+        "depth": 20
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "SidePocketW",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "SidePocketH",
+      "value": 12.0,
+      "alt": []
+    },
+    {
+      "name": "SidePocketDepth",
+      "value": 15.0,
+      "alt": [
+        45.0
+      ]
+    },
+    {
+      "name": "SlotW",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "SlotDepth",
+      "value": 8.0,
+      "alt": [
+        32.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 8.0,
+      "alt": [
+        4.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 64994.690350851284,
+  "area": 12582.654824574367,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    40.0,
+    30.0
+  ],
+  "bbox_size": [
+    60.0,
+    40.0,
+    30.0
+  ],
+  "n_faces": 17,
+  "n_edges": 39,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 16
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 64994.690350851284
+}

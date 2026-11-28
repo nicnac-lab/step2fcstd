@@ -1,0 +1,85 @@
+{
+  "name": "t5_tilted_15x",
+  "tier": "T5",
+  "description": "Block 40x30x10 with a hole, rotated 15 deg about X (no face is axis-aligned in YZ)",
+  "step": "step/t5_tilted_15x.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 40,
+        "W": 30,
+        "H": 10
+      },
+      "rotation_x_deg": 15
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 10
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 10.0,
+      "alt": [
+        5.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "Angle",
+      "value": 15.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 11214.601836602551,
+  "area": 3957.0796326794884,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    30.0,
+    10.0
+  ],
+  "bbox_size": [
+    40.0,
+    30.0,
+    10.0
+  ],
+  "n_faces": 7,
+  "n_edges": 15,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 11214.601836602551
+}

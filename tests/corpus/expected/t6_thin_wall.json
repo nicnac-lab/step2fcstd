@@ -1,0 +1,101 @@
+{
+  "name": "t6_thin_wall",
+  "tier": "T6",
+  "description": "30x20x10 box, two 6 deep pockets separated by a 0.2 mm rib, plus a 0.2 mm floor under a third pocket",
+  "step": "step/t6_thin_wall.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 30,
+        "W": 20,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 11.9,
+        "W": 16,
+        "depth": 6
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 11.9,
+        "W": 16,
+        "depth": 6
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 1.9,
+        "W": 16,
+        "depth": 9.8
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "Rib",
+      "value": 0.2,
+      "alt": []
+    },
+    {
+      "name": "DeepPocket",
+      "value": 9.8,
+      "alt": [
+        0.2
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 3417.280000000001,
+  "area": 3220.4400000000005,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    30.0,
+    20.0,
+    10.0
+  ],
+  "bbox_size": [
+    30.0,
+    20.0,
+    10.0
+  ],
+  "n_faces": 21,
+  "n_edges": 48,
+  "faces_by_type": {
+    "Plane": 21
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 3417.280000000001
+}

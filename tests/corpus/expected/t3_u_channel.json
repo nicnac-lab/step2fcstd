@@ -1,0 +1,68 @@
+{
+  "name": "t3_u_channel",
+  "tier": "T3",
+  "description": "U-channel 50 wide, 30 tall, 4 thick, extruded 80",
+  "step": "step/t3_u_channel.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {
+        "W": 50,
+        "H": 30,
+        "t": 4,
+        "L": 80
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Width",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Thick",
+      "value": 4.0,
+      "alt": []
+    },
+    {
+      "name": "Extrude",
+      "value": 80.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 32640.0,
+  "area": 17776.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    30.0,
+    80.0
+  ],
+  "bbox_size": [
+    50.0,
+    30.0,
+    80.0
+  ],
+  "n_faces": 10,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 32640.0
+}

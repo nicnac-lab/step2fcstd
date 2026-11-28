@@ -1,0 +1,115 @@
+{
+  "name": "t4_boss_holes_rect",
+  "tier": "T4",
+  "description": "100x70x8 plate, D30x12 centre boss, 4x D6 holes on 80x50 rectangle",
+  "step": "step/t4_boss_holes_rect.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 100,
+        "W": 70,
+        "H": 8
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 30,
+        "H": 12
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 6
+      },
+      "pattern": "rect 2x2 80x50",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 100.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 70.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "BossDia",
+      "value": 30.0,
+      "alt": [
+        15.0
+      ]
+    },
+    {
+      "name": "BossH",
+      "value": 12.0,
+      "alt": [
+        20.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 6.0,
+      "alt": [
+        3.0
+      ]
+    },
+    {
+      "name": "PitchX",
+      "value": 80.0,
+      "alt": [
+        40.0
+      ]
+    },
+    {
+      "name": "PitchY",
+      "value": 50.0,
+      "alt": [
+        25.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 63577.52148045857,
+  "area": 18227.9644737231,
+  "bbox": [
+    -50.0,
+    -35.0,
+    0.0,
+    50.0,
+    35.0,
+    20.0
+  ],
+  "bbox_size": [
+    100.0,
+    70.0,
+    20.0
+  ],
+  "n_faces": 12,
+  "n_edges": 27,
+  "faces_by_type": {
+    "Cylinder": 5,
+    "Plane": 7
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 63577.52148045857
+}

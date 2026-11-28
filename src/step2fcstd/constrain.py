@@ -1,0 +1,319 @@
+"""Profile -> Sketcher geometry + constraints, greedy dimensioning until DoF == 0.
+
+Every dimensional constraint is named after a Dims alias and bound to it by expression.
+Redundancy is avoided by adding each candidate constraint, solving, and rolling it back if the
+solver reports redundant/conflicting constraints or the DoF did not drop.
+"""
+import math
+
+import Sketcher
+
+from .fc import Part, V
+from .geom import FRAME_UV_AXES
+from .naming import AXIS_EXTENT, deg
+
+C = Sketcher.Constraint
+H_AXIS, V_AXIS, ROOT = -1, -2, -1
+
+
+class SketchResult:
+    def __init__(self):
+        self.dims = []          # (constraint name, alias)
+        self.n_constraints = 0
+        self.dof = None
+        self.fully = False
+        self.problems = []
+
+
+class SketchBuilder:
+    def __init__(self, sk, dims, prefix, axis, tol_ang=1e-7):
+        self.sk, self.dims, self.prefix, self.axis = sk, dims, prefix, axis
+        self.ua, self.va = FRAME_UV_AXES[axis]
+        self.geo = []           # (seg, gid, start_pos, end_pos)
+        self.points = []        # (gid, pos, (x, y), kind)  unique points
+        self.named = []         # (constraint index, base name, value, unit, desc)
+        self.tol_ang = tol_ang
+        self.dof = None
+        self.n_line = 0
+        self.n_ang = 0
+
+    # ---------------------------------------------------------- solver helpers
+    def _state(self):
+        sk = self.sk
+        return (list(sk.RedundantConstraints), list(sk.ConflictingConstraints),
+                list(sk.PartiallyRedundantConstraints), list(sk.MalformedConstraints))
+
+    def try_add(self, c):
+        sk = self.sk
+        before = self.dof
+        try:
+            idx = sk.addConstraint(c)
+        except Exception:
+            return None
+        rc = sk.solve()
+        red, con, pred, mal = self._state()
+        dof = sk.DoF
+        if rc != 0 or red or con or pred or mal or (before is not None and dof >= before):
+            sk.delConstraint(idx)
+            sk.solve()
+            self.dof = sk.DoF
+            return None
+        self.dof = dof
+        return idx
+
+    def add_dim(self, c, base, value, desc, unit="mm"):
+        idx = self.try_add(c)
+        if idx is not None:
+            self.named.append((idx, base, value, unit, desc))
+        return idx
+
+    # ---------------------------------------------------------- geometry
+    def add_profiles(self, profiles):
+        sk = self.sk
+        for prof in profiles:
+            for loop in prof.loops:
+                ids = []
+                for s in loop:
+                    if s.kind == "line":
+                        g = sk.addGeometry(Part.LineSegment(V(s.p0[0], s.p0[1], 0), V(s.p1[0], s.p1[1], 0)))
+                        ids.append((s, g, 1, 2))
+                    elif s.kind == "circle":
+                        g = sk.addGeometry(Part.Circle(V(s.c[0], s.c[1], 0), V(0, 0, 1), s.r))
+                        ids.append((s, g, 3, 3))
+                    else:
+                        a_s = math.atan2(s.p0[1] - s.c[1], s.p0[0] - s.c[0])
+                        a_e = math.atan2(s.p1[1] - s.c[1], s.p1[0] - s.c[0])
+                        if s.ccw:
+                            a0, a1, sp, ep = a_s, a_e, 1, 2
+                        else:
+                            a0, a1, sp, ep = a_e, a_s, 2, 1
+                        while a1 <= a0:
+                            a1 += 2 * math.pi
+                        g = sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(s.c[0], s.c[1], 0), V(0, 0, 1), s.r), a0, a1))
+                        ids.append((s, g, sp, ep))
+                self.geo.append(ids)
+        sk.solve()
+        self.dof = sk.DoF
+
+    def _junctions(self):
+        for ids in self.geo:
+            n = len(ids)
+            if n == 1:
+                s, g, _, _ = ids[0]
+                self.points.append((g, 3, s.c, "center"))
+                continue
+            for i in range(n):
+                s, g, sp, ep = ids[i]
+                t, h, tsp, tep = ids[(i + 1) % n]
+                self.points.append((g, ep, s.p1, "vertex"))
+                if s.kind == "arc":
+                    self.points.append((g, 3, s.c, "center"))
+                tan = False
+                if s.kind == "arc" or t.kind == "arc":
+                    d1 = s.tangent_at("end")
+                    d2 = t.tangent_at("start")
+                    cr = abs(d1[0] * d2[1] - d1[1] * d2[0])
+                    dt = d1[0] * d2[0] + d1[1] * d2[1]
+                    lim = 1e-3 if (s.fitted or t.fitted) else 1e-6
+                    tan = dt > 0 and cr < lim
+                if tan:
+                    ok = self.try_add(C("Tangent", g, ep, h, tsp))
+                    if ok is None:
+                        ok = self.try_add(C("Coincident", g, ep, h, tsp))
+                else:
+                    ok = self.try_add(C("Coincident", g, ep, h, tsp))
+                if ok is None:
+                    raise RuntimeError("could not join profile segments")
+
+    def _symmetry(self):
+        pts = self.points
+        tol = 1e-6
+        used = set()
+        for axis_id, mirror in ((V_AXIS, lambda p: (-p[0], p[1])), (H_AXIS, lambda p: (p[0], -p[1]))):
+            for i, (g1, p1, x1, k1) in enumerate(pts):
+                if (axis_id, i) in used:
+                    continue
+                m = mirror(x1)
+                if math.hypot(m[0] - x1[0], m[1] - x1[1]) < 1e-4:
+                    continue   # on the axis
+                for j in range(i + 1, len(pts)):
+                    g2, p2, x2, k2 = pts[j]
+                    if k1 != k2 or (axis_id, j) in used:
+                        continue
+                    if math.hypot(m[0] - x2[0], m[1] - x2[1]) < tol:
+                        if self.try_add(C("Symmetric", g1, p1, g2, p2, axis_id)) is not None:
+                            used.add((axis_id, i)); used.add((axis_id, j))
+                        break
+
+    def _orientation(self):
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if s.kind != "line":
+                    continue
+                dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
+                L = math.hypot(dx, dy)
+                lim = 1e-4 if s.fitted else self.tol_ang
+                if abs(dy) <= lim * L:
+                    self.try_add(C("Horizontal", g))
+                elif abs(dx) <= lim * L:
+                    self.try_add(C("Vertical", g))
+
+    def _equal(self):
+        rs = []
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if s.kind in ("arc", "circle"):
+                    rs.append((s.r, g, s.kind))
+        rs.sort()
+        groups = []
+        for r, g, k in rs:
+            if groups and abs(r - groups[-1][0][0]) <= 1e-6 * max(1.0, r) and groups[-1][0][2] == k:
+                groups[-1].append((r, g, k))
+            else:
+                groups.append([(r, g, k)])
+        for grp in groups:
+            for r, g, k in grp[1:]:
+                self.try_add(C("Equal", grp[0][1], g))
+        return groups
+
+    # ---------------------------------------------------------- dimensioning
+    def _dims(self, groups):
+        p = self.prefix
+        # radii / diameters
+        nr = 0
+        for grp in groups:
+            r, g, k = grp[0]
+            if self.dof == 0:
+                return
+            nr += 1
+            suf = "" if len(groups) == 1 else str(nr)
+            if k == "circle":
+                self.add_dim(C("Diameter", g, 2 * r), f"{p}Dia{suf}", 2 * r, "diameter")
+            else:
+                self.add_dim(C("Radius", g, r), f"{p}R{suf}", r, "corner/arc radius")
+        for grp in groups:
+            for r, g, k in grp[1:]:
+                if self.dof == 0:
+                    return
+                self.add_dim(C("Radius" if k == "arc" else "Diameter", g, r if k == "arc" else 2 * r),
+                             f"{p}R", r if k == "arc" else 2 * r, "radius")
+        verts = [q for q in self.points if q[3] == "vertex"]
+        # overall extents
+        if len(verts) >= 2:
+            for dim_i, (cname, ax) in enumerate((("DistanceX", self.ua), ("DistanceY", self.va))):
+                if self.dof == 0:
+                    return
+                a = min(verts, key=lambda q: q[2][dim_i])
+                b = max(verts, key=lambda q: q[2][dim_i])
+                val = b[2][dim_i] - a[2][dim_i]
+                if val > 1e-6:
+                    self.add_dim(C(cname, a[0], a[1], b[0], b[1], val), f"{p}{AXIS_EXTENT[ax]}", val,
+                                 f"overall {AXIS_EXTENT[ax].lower()} ({ax})")
+        # line lengths
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if self.dof == 0:
+                    return
+                if s.kind != "line":
+                    continue
+                dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
+                L = math.hypot(dx, dy)
+                if abs(dy) <= 1e-4 * L:
+                    a, b = (1, 2) if s.p1[0] >= s.p0[0] else (2, 1)
+                    self.n_line += 1
+                    self.add_dim(C("DistanceX", g, a, g, b, abs(dx)), f"{p}Edge{self.n_line}", abs(dx),
+                                 f"edge length ({self.ua})")
+                elif abs(dx) <= 1e-4 * L:
+                    a, b = (1, 2) if s.p1[1] >= s.p0[1] else (2, 1)
+                    self.n_line += 1
+                    self.add_dim(C("DistanceY", g, a, g, b, abs(dy)), f"{p}Edge{self.n_line}", abs(dy),
+                                 f"edge length ({self.va})")
+                else:
+                    self.n_line += 1
+                    self.add_dim(C("Distance", g, L), f"{p}Edge{self.n_line}", L, "edge length")
+        # angles of slanted lines
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if self.dof == 0:
+                    return
+                if s.kind != "line":
+                    continue
+                dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
+                L = math.hypot(dx, dy)
+                if abs(dy) > 1e-4 * L and abs(dx) > 1e-4 * L:
+                    a = math.atan2(dy, dx)
+                    self.n_ang += 1
+                    self.add_dim(C("Angle", g, a), f"{p}Angle{self.n_ang}", deg(a), "edge angle", unit="deg")
+        # positions: centres first, then vertices nearest the origin
+        cand = sorted(self.points, key=lambda q: (0 if q[3] == "center" else 1, abs(q[2][0]) + abs(q[2][1])))
+        self._positions(cand)
+        if self.dof and self.dof > 0:
+            self._fallback()
+
+    def _positions(self, cand):
+        p = self.prefix
+        for g, pos, xy, kind in cand:
+            if self.dof == 0:
+                return
+            for i, (cname, ax, axis_id) in enumerate((("DistanceX", self.ua, V_AXIS), ("DistanceY", self.va, H_AXIS))):
+                if self.dof == 0:
+                    return
+                val = xy[i]
+                if abs(val) < 1e-9:
+                    self.try_add(C("PointOnObject", g, pos, axis_id))
+                else:
+                    self.add_dim(C(cname, ROOT, 1, g, pos, val), f"{p}{ax}", val, f"position along {ax}")
+
+    def _fallback(self):
+        sk = self.sk
+        for _ in range(3):
+            if self.dof == 0:
+                return
+            try:
+                dep = sk.getGeometryWithDependentParameters()
+            except Exception:
+                dep = []
+            pts = []
+            for g, pos in dep:
+                if pos in (1, 2, 3):
+                    try:
+                        pt = sk.getPoint(g, pos)
+                    except Exception:
+                        continue
+                    pts.append((g, pos, (pt.x, pt.y), "vertex"))
+                elif pos == 0:
+                    geo = sk.Geometry[g]
+                    if hasattr(geo, "Radius"):
+                        self.add_dim(C("Radius", g, geo.Radius), f"{self.prefix}R", geo.Radius, "radius")
+            self._positions(pts)
+
+    # ---------------------------------------------------------- main
+    def build(self, profiles):
+        res = SketchResult()
+        self.add_profiles(profiles)
+        self._junctions()
+        self._symmetry()
+        self._orientation()
+        groups = self._equal()
+        self._dims(groups)
+        sk = self.sk
+        # name constraints and bind them to Dims
+        for idx, base, value, unit, desc in self.named:
+            alias = self.dims.add(base, value, desc, unit=unit)
+            try:
+                sk.renameConstraint(idx, alias)
+            except Exception:
+                pass
+            res.dims.append((alias, alias))
+        sk.solve()
+        res.dof = sk.DoF
+        res.n_constraints = sk.ConstraintCount
+        res.fully = bool(sk.FullyConstrained) and res.dof == 0
+        red, con, pred, mal = self._state()
+        if red or con or pred or mal:
+            res.problems.append(f"redundant={red} conflicting={con} partial={pred} malformed={mal}")
+        return res
+
+    def bind_expressions(self, res):
+        for name, alias in res.dims:
+            self.sk.setExpression(f"Constraints.{name}", f"Dims.{alias}")

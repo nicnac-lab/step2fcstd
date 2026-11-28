@@ -1,0 +1,83 @@
+{
+  "name": "t5_shaft_x",
+  "tier": "T5",
+  "description": "Revolved shaft along X with 1x45 end chamfers and a groove",
+  "step": "step/t5_shaft_x.stp",
+  "features": [
+    {
+      "type": "Revolution",
+      "profile": "polygon",
+      "axis": "X",
+      "dims": {
+        "D1": 24,
+        "L1": 30,
+        "D2": 16,
+        "L2": 40,
+        "chamfer": 1
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "D1",
+      "value": 24.0,
+      "alt": [
+        12.0
+      ]
+    },
+    {
+      "name": "D2",
+      "value": 16.0,
+      "alt": [
+        8.0
+      ]
+    },
+    {
+      "name": "L1",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "L2",
+      "value": 40.0,
+      "alt": [
+        70.0
+      ]
+    },
+    {
+      "name": "Chamfer",
+      "value": 1.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 21459.172219120213,
+  "area": 5182.811426779327,
+  "bbox": [
+    0.0,
+    -12.0,
+    -12.0,
+    70.00000000000045,
+    12.0,
+    12.0
+  ],
+  "bbox_size": [
+    70.00000000000045,
+    24.0,
+    24.0
+  ],
+  "n_faces": 11,
+  "n_edges": 16,
+  "faces_by_type": {
+    "Cone": 2,
+    "Cylinder": 4,
+    "Plane": 5
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 2.169987185679152e-14,
+  "built_volume": 21459.17221912068
+}

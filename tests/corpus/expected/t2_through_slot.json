@@ -1,0 +1,90 @@
+{
+  "name": "t2_through_slot",
+  "tier": "T2",
+  "description": "60x30x10 plate with a 25x6 obround through slot",
+  "step": "step/t2_through_slot.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 30,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "obround",
+      "dims": {
+        "L": 25,
+        "W": 6
+      },
+      "extent": "through",
+      "center": [
+        30,
+        15
+      ]
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "SlotWidth",
+      "value": 6.0,
+      "alt": [
+        3.0
+      ]
+    },
+    {
+      "name": "SlotLength",
+      "value": 25.0,
+      "alt": [
+        19.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 16577.25666117692,
+  "area": 5683.946891450771,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    30.0,
+    10.0
+  ],
+  "bbox_size": [
+    60.0,
+    30.0,
+    10.0
+  ],
+  "n_faces": 10,
+  "n_edges": 26,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 16577.25666117692
+}

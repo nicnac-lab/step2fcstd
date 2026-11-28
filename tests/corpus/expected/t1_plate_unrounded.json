@@ -1,0 +1,73 @@
+{
+  "name": "t1_plate_unrounded",
+  "tier": "T1",
+  "description": "Plate with Plasticity-style unrounded dimensions, off origin",
+  "step": "step/t1_plate_unrounded.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 81.037936534,
+        "W": 51.38883428,
+        "H": 11.084575206
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 81.037936534,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 51.38883428,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 11.084575206,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "PosX",
+      "value": -29.481,
+      "alt": []
+    },
+    {
+      "name": "PosY",
+      "value": 3.70266,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 46161.104801769565,
+  "area": 11264.679182628786,
+  "bbox": [
+    -29.481,
+    3.70266,
+    0.0,
+    51.55693653400001,
+    55.09149428,
+    11.084575206
+  ],
+  "bbox_size": [
+    81.03793653400001,
+    51.38883428,
+    11.084575206
+  ],
+  "n_faces": 6,
+  "n_edges": 12,
+  "faces_by_type": {
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.5762095914793848e-16,
+  "built_volume": 46161.10480176956
+}

@@ -1,0 +1,86 @@
+{
+  "name": "t6_tangent_boss",
+  "tier": "T6",
+  "description": "D16 boss on a 50x30x6 plate, boss side tangent to the plate +X wall",
+  "step": "step/t6_tangent_boss.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 50,
+        "W": 30,
+        "H": 6
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 16,
+        "H": 10
+      },
+      "tangent_to": "x=50"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 6.0,
+      "alt": []
+    },
+    {
+      "name": "BossDia",
+      "value": 16.0,
+      "alt": [
+        8.0
+      ]
+    },
+    {
+      "name": "BossH",
+      "value": 10.0,
+      "alt": [
+        16.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 11010.61929829747,
+  "area": 4462.654824574367,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    30.0,
+    16.0
+  ],
+  "bbox_size": [
+    50.0,
+    30.0,
+    16.0
+  ],
+  "n_faces": 8,
+  "n_edges": 16,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 7
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 11010.61929829747
+}

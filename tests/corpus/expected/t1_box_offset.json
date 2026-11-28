@@ -1,0 +1,83 @@
+{
+  "name": "t1_box_offset",
+  "tier": "T1",
+  "description": "30x20x15 box placed off-origin at (12.5,-7.25,3)",
+  "step": "step/t1_box_offset.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 30,
+        "W": 20,
+        "H": 15
+      },
+      "placement": [
+        12.5,
+        -7.25,
+        3
+      ]
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 15.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "PosX",
+      "value": 12.5,
+      "alt": []
+    },
+    {
+      "name": "PosY",
+      "value": -7.25,
+      "alt": []
+    },
+    {
+      "name": "PosZ",
+      "value": 3.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 9000.0,
+  "area": 2700.0,
+  "bbox": [
+    12.5,
+    -7.25,
+    3.0,
+    42.5,
+    12.75,
+    18.0
+  ],
+  "bbox_size": [
+    30.0,
+    20.0,
+    15.0
+  ],
+  "n_faces": 6,
+  "n_edges": 12,
+  "faces_by_type": {
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 9000.0
+}

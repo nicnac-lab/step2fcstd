@@ -1,0 +1,114 @@
+{
+  "name": "t5_stepped_shaft",
+  "tier": "T5",
+  "description": "Revolved shaft along Z: D20x20, D15x30 with 2x1 groove, D10x20",
+  "step": "step/t5_stepped_shaft.stp",
+  "features": [
+    {
+      "type": "Revolution",
+      "profile": "polygon",
+      "axis": "Z",
+      "dims": {
+        "D1": 20,
+        "L1": 20,
+        "D2": 15,
+        "L2": 30,
+        "D3": 10,
+        "L3": 20,
+        "groove_w": 2,
+        "groove_d": 1
+      }
+    },
+    {
+      "type": "Groove",
+      "dims": {
+        "W": 2,
+        "depth": 1
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "D1",
+      "value": 20.0,
+      "alt": [
+        10.0
+      ]
+    },
+    {
+      "name": "D2",
+      "value": 15.0,
+      "alt": [
+        7.5
+      ]
+    },
+    {
+      "name": "D3",
+      "value": 10.0,
+      "alt": [
+        5.0
+      ]
+    },
+    {
+      "name": "L1",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "L2",
+      "value": 30.0,
+      "alt": [
+        50.0
+      ]
+    },
+    {
+      "name": "L3",
+      "value": 20.0,
+      "alt": [
+        70.0
+      ]
+    },
+    {
+      "name": "GrooveW",
+      "value": 2.0,
+      "alt": []
+    },
+    {
+      "name": "GrooveDia",
+      "value": 13.0,
+      "alt": [
+        6.5,
+        1.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 13067.454642606748,
+  "area": 4002.3890406733967,
+  "bbox": [
+    -10.0,
+    -10.0,
+    0.0,
+    10.0,
+    10.0,
+    70.0
+  ],
+  "bbox_size": [
+    20.0,
+    20.0,
+    70.0
+  ],
+  "n_faces": 11,
+  "n_edges": 15,
+  "faces_by_type": {
+    "Cylinder": 5,
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 13067.454642606748
+}

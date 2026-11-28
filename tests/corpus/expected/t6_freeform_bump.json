@@ -1,0 +1,67 @@
+{
+  "name": "t6_freeform_bump",
+  "tier": "T6",
+  "description": "60x40x10 block with a BSpline-lofted freeform bump on top; must be flagged, not crash",
+  "step": "step/t6_freeform_bump.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 40,
+        "H": 10
+      }
+    },
+    {
+      "type": "Freeform",
+      "note": "lofted BSpline bump, expect flagged"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": true,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 25241.89613087007,
+  "area": 6923.464315520826,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    40.0,
+    16.0
+  ],
+  "bbox_size": [
+    60.0,
+    40.0,
+    16.0
+  ],
+  "n_faces": 8,
+  "n_edges": 15,
+  "faces_by_type": {
+    "BSplineSurface": 1,
+    "Plane": 7
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.599783334396145e-13,
+  "built_volume": 25241.896130866033
+}

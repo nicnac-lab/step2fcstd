@@ -1,0 +1,85 @@
+{
+  "name": "t3_stepped_block_2",
+  "tier": "T3",
+  "description": "2 height bands: 60x40x10 base, 25 long rear riser to 22",
+  "step": "step/t3_stepped_block_2.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 40,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 25,
+        "W": 40,
+        "H": 12
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "H1",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "H2",
+      "value": 22.0,
+      "alt": [
+        12.0
+      ]
+    },
+    {
+      "name": "StepL",
+      "value": 25.0,
+      "alt": [
+        35.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "n_solids_in_file": 1,
+  "volume": 36000.0,
+  "area": 8360.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    40.0,
+    22.0
+  ],
+  "bbox_size": [
+    60.0,
+    40.0,
+    22.0
+  ],
+  "n_faces": 8,
+  "n_edges": 18,
+  "faces_by_type": {
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 36000.0
+}
