@@ -1,6 +1,6 @@
 """Build the FreeCAD document: Dims sheet, Body, sketches and Pad/Pocket features from a Plan."""
 from .fc import App, Part, V
-from .geom import FRAMES, FRAME_UV_AXES, AXVEC, frame_sign, prism, fuse_all
+from .geom import FRAMES, FRAME_UV_AXES, AXVEC, frame_sign
 from .constrain import SketchBuilder
 from .naming import AXIS_EXTENT
 
@@ -555,15 +555,9 @@ class Builder:
             except Exception:
                 pass
         tip = self.body.Tip
-        self.res.shape = tip.Shape.copy() if tip is not None else None
+        shp = tip.Shape if tip is not None else self.body.Shape
+        self.res.shape = shp.copy() if shp is not None and not shp.isNull() else None
         return self.res
-
-
-def build(plan, T, dims, tol, log=None, name="Model"):
-    b = Builder(dims, tol, log, name)
-    for f in plan.features:
-        b.add_feature(f)
-    return b
 
 
 def add_blend(builder, group, T, tol):

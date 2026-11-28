@@ -1,7 +1,10 @@
 """Verification: volumes and bidirectional point-sampled surface deviation."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 
-from .fc import Part, V
+from .fc import Part
 
 
 def sample_face(face, n_target):
@@ -119,7 +122,8 @@ def _in_boxes(p, boxes, pad):
     return False
 
 
-def verify(ref, out, flagged_boxes, tol, budget=2500):
+def verify(ref: "Part.Shape", out: "Part.Shape", flagged_boxes: list, tol: float, budget: int = 2500) -> dict:
+    """Volumes and bidirectional point-sampled surface deviation of `out` against `ref`."""
     res = {}
     vr, vo = ref.Volume, (out.Volume if out is not None else 0.0)
     res["volume_ref"] = vr

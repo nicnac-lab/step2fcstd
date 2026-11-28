@@ -298,3 +298,36 @@ def test_polar_hole_pattern_pcd():
     check_ok(rep, code)
     assert any(abs(v - 50) < 1e-6 for k, v in rep["dims"].items() if "PCD" in k)
     _sweep_ok(out)
+
+
+# ------------------------------------------------------------------ phase 4
+def test_cli_version_and_dims_csv():
+    import subprocess
+    from step2fcstd import __version__
+    d = tempfile.mkdtemp(prefix="s2f_cli4_")
+    stp = os.path.join(d, "b.step")
+    Part.makeBox(12, 8, 4).exportStep(stp)
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.path.join(HERE, "..", "..", "src")
+    r = subprocess.run([sys.executable, "-m", "step2fcstd", "--version"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and __version__ in (r.stdout + r.stderr)
+    csv_path = os.path.join(d, "dims.csv")
+    r = subprocess.run([sys.executable, "-m", "step2fcstd", stp, "-o", os.path.join(d, "noext"), "-q",
+                        "--no-approx", "--dims-csv", csv_path], env=env)
+    assert r.returncode == 0
+    assert os.path.exists(os.path.join(d, "noext.FCStd")) and os.path.exists(os.path.join(d, "noext.report.json"))
+    rows = open(csv_path).read().splitlines()
+    assert rows[0].startswith("alias,value") and any(r_.startswith("BaseWidth,12") for r_ in rows)
+
+
+def test_freecad_finder_honours_env(monkeypatch=None):
+    from step2fcstd import fc
+    old = os.environ.get("FREECAD_LIB")
+    os.environ["FREECAD_LIB"] = os.path.dirname(fc.App.__file__) if hasattr(fc.App, "__file__") else "/opt/fc/lib"
+    try:
+        assert os.environ["FREECAD_LIB"] in fc._candidates()
+    finally:
+        if old is None:
+            os.environ.pop("FREECAD_LIB", None)
+        else:
+            os.environ["FREECAD_LIB"] = old

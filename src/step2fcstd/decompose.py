@@ -5,12 +5,14 @@ hypotheses (holes), each extended band by band while it stays inside the allowed
 (void of the target for cuts, the target itself for additions). A lazy greedy set cover
 picks prisms; selected prisms are then shrunk to the extent they are actually needed.
 """
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 
 from .fc import Part, V
-from .geom import (AXES, AXVEC, bbox_range, coord, face_role, prism, section_faces,
-                   surface_kind, to_local, FRAME_UV_AXES, safe_vol)
-from .analyze import make_bands, face_roles, merge_values, axis_events
+from .geom import (AXES, AXVEC, bbox_range, face_role, prism, section_faces, surface_kind, to_local, FRAME_UV_AXES)
+from .analyze import make_bands, face_roles, merge_values
 
 
 class Prism:
@@ -66,7 +68,7 @@ class CoverResult:
         self.notes = []
 
 
-PROXY = 1e-4
+from .constants import PROXY, SHRINK_FRACTION, GAIN_TIE  # noqa: E402
 DEADLINE = None     # absolute time.time() after which covering stops (rest is flagged)
 
 
@@ -94,9 +96,9 @@ def offset_face(face, d):
     except Exception:
         return face
     key = (face.hashCode(), round(d, 12))
-    if key in _OFFSET_CACHE:
-        r = _OFFSET_CACHE[key]
-        return face if r is None else r
+    hit = _OFFSET_CACHE.get(key)
+    if hit is not None and hit[0].isSame(face):      # the stored face keeps its hash from being reused
+        return face if hit[1] is None else hit[1]
     res = None
     try:
         f = face.makeOffset2D(d, 0, False, False, False)
@@ -105,7 +107,7 @@ def offset_face(face, d):
             res = fs[0] if len(fs) == 1 else f
     except Exception:
         res = None
-    _OFFSET_CACHE[key] = res
+    _OFFSET_CACHE[key] = (face, res)
     return face if res is None else res
 
 
@@ -120,16 +122,6 @@ def _vol_tol(shape_area, tol):
     return max(1e-6, 0.25 * tol * shape_area)
 
 
-def _inside(p_shape, allowed, tol):
-    """Is p_shape inside `allowed` (up to a thin sliver of thickness ~tol)?
-    p_shape should be a slightly shrunk proxy so that no faces coincide."""
-    try:
-        out = p_shape.cut(allowed)
-        return out.Volume <= _vol_tol(p_shape.Area, tol)
-    except Exception:
-        return False
-
-
 class Checker:
     """Fast containment test of a prism slab against the target T (no solid booleans).
 
@@ -141,7 +133,7 @@ class Checker:
     def __init__(self, T, tol):
         self.T = T
         self.faces = [(f, f.BoundBox) for f in T.Faces]
-        self.shrink = max(PROXY, 0.4 * tol)
+        self.shrink = max(PROXY, SHRINK_FRACTION * tol)
         self.end_shrink = None      # None: same as shrink
         self.calls = 0
 
@@ -434,7 +426,7 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
         evals = []
         best_gain = 0.0
         for p in pool:
-            if ub[id(p)] < 0.98 * best_gain:
+            if ub[id(p)] < GAIN_TIE * best_gain:
                 break
             q = _useful(p, mask)
             qb = q.BoundBox
@@ -453,7 +445,7 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
             break
         # among near-best gains prefer the prism with the least redundant volume
         # prefer prisms that open onto the outside (pocket entered from an exterior face, review H3c)
-        near = [(-getattr(p, "ext", 0), p.volume, -g, p) for g, p in evals if g >= 0.98 * best_gain]
+        near = [(-getattr(p, "ext", 0), p.volume, -g, p) for g, p in evals if g >= GAIN_TIE * best_gain]
         near.sort(key=lambda t: (t[0], t[1], t[2]))
         best = near[0][3]
         g = ub[id(best)]
@@ -562,7 +554,8 @@ def leftover_solids(comps, covered, expected_left, tol):
     return out
 
 
-def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None, te=None):
+def cover(comps: list, kind: str, allowed: "Part.Shape", mask: "Part.Shape", air: "Part.Shape", tol: float,
+          overcut: float = 1.0, log: Optional[Callable[[str], None]] = None, te: Optional["Part.Shape"] = None) -> "CoverResult":
     """Cover residual components with prisms.
 
     allowed: the target solid T (containment is tested against it directly).

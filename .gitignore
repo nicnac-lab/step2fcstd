@@ -5,3 +5,4 @@ __pycache__/
 *.FCStd1
 tests/harness/out/
 tests/harness/results/work/
+src/*.egg-info/

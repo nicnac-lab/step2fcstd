@@ -10,9 +10,12 @@ features are built they are re-applied as PartDesign Fillet / Chamfer features w
 chosen geometrically (sharp body edges that are off the target surface and nearest to the
 group's blend faces) and whose Radius / Size are bound to Dims aliases.
 """
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 
-from .fc import Part, V
+from .fc import Part
 from .geom import AXES, AXVEC, is_parallel, surface_kind
 
 TWO_PI = 2 * math.pi
@@ -172,7 +175,8 @@ def _freeform(g):
     return all(face_role(g, a) == "other" for a in AXES) and surface_kind(g) not in ("toroid", "sphere", "cone")
 
 
-def find_groups(T):
+def find_groups(T: "Part.Shape") -> List["BlendGroup"]:
+    """Blend groups (by kind and size) of T that should become PartDesign Fillet/Chamfer features."""
     cls = classify(T)
     # blends that touch freeform surfaces cannot be defeatured reliably: leave them alone
     emap = _edge_faces(T)

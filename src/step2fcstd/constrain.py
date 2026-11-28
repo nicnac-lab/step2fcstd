@@ -10,7 +10,7 @@ import Sketcher
 
 from .fc import Part, V
 from .geom import FRAME_UV_AXES
-from .naming import AXIS_EXTENT, deg
+from .naming import AXIS_EXTENT
 
 C = Sketcher.Constraint
 H_AXIS, V_AXIS, ROOT = -1, -2, -1
@@ -409,7 +409,7 @@ class SketchBuilder:
         for ids in self.geo:
             n = len(ids)
             for i in range(n):
-                s0, g0 = ids[i - 1][0], ids[i - 1][1]
+                s0 = ids[i - 1][0]
                 s1, g1 = ids[i][0], ids[i][1]
                 s2 = ids[(i + 1) % n][0]
                 if s1.kind == s0.kind == s2.kind == "line" and n >= 4:

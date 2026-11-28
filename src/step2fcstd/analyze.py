@@ -1,9 +1,11 @@
 """Shape analysis: band events along an axis, clean/dirty bands, 2.5D envelope (stock pads)."""
-from .fc import Part
-from .geom import (AXES, AXVEC, bbox_range, coord, face_role, safe_vol, section_faces, prism,
-                   face_at, fuse_all, surface_kind)
+from __future__ import annotations
 
-EV_TOL = 1e-6
+from typing import Callable, List, Optional, Tuple  # noqa: F401
+from .fc import Part
+from .geom import AXVEC, bbox_range, coord, face_role, section_faces, prism, face_at, fuse_all
+
+from .constants import EVENT_TOL as EV_TOL
 
 
 class Band:
@@ -16,7 +18,10 @@ class Band:
 
     @property
     def mid(self):
-        return 0.5 * (self.lo + self.hi)
+        """Section level inside the band: off-centre (golden section) so that a feature placed
+        symmetrically in the band (e.g. a hole axis on the mid-plane, review N-H3) is not cut
+        exactly through its axis."""
+        return self.lo + 0.381966011 * (self.hi - self.lo)
 
     def __repr__(self):
         return f"Band[{self.lo:.4f},{self.hi:.4f}{'' if self.clean else ' dirty'}]"
@@ -70,12 +75,15 @@ _OBB = {}
 def opt_bbox(f):
     """Tight bounding box of a face, cached (review M15)."""
     k = f.hashCode()
-    if k not in _OBB:
-        try:
-            _OBB[k] = f.optimalBoundingBox(False, False)
-        except Exception:
-            _OBB[k] = f.BoundBox
-    return _OBB[k]
+    hit = _OBB.get(k)
+    if hit is not None and hit[0].isSame(f):
+        return hit[1]
+    try:
+        bb = f.optimalBoundingBox(False, False)
+    except Exception:
+        bb = f.BoundBox
+    _OBB[k] = (f, bb)     # keep f alive so its hash is not reused
+    return bb
 
 
 def make_bands(shape, axis, roles=None, min_thick=1e-5):
@@ -206,7 +214,7 @@ class PadGroup:
         return f"PadGroup({self.axis} [{self.lo:.4f},{self.hi:.4f}] area={area(self.faces):.3f})"
 
 
-def envelope(shape, axis, log=None):
+def envelope(shape: "Part.Shape", axis: str, log: Optional[Callable[[str], None]] = None) -> List["PadGroup"]:
     """2.5D stock decomposition of `shape` along `axis` -> list of PadGroup (bottom to top).
 
     Each band's section is filled (inner wires dropped), gaps enclosed on both sides along the
@@ -220,10 +228,18 @@ def envelope(shape, axis, log=None):
     bands = [Band(a, b, True) for a, b in zip(levels[:-1], levels[1:]) if b - a > 1e-5]
     if not bands:
         return []
+    dirty = [bbox_range(opt_bbox(f), axis) for f, r in roles if r == "other"]
     for b in bands:
         fs = section_faces(shape, axis, b.mid)
         b.faces = fs
-        b.filled = union2d(at_zero(filled(fs), axis, b.mid), axis)
+        fl = at_zero(filled(fs), axis, b.mid)
+        if any(d0 < b.hi - 1e-7 and d1 > b.lo + 1e-7 for d0, d1 in dirty):
+            # a cross feature (e.g. a hole perpendicular to the axis) may cut this section:
+            # use the union of several sections so the stock is the band's full material
+            for t in (0.08, 0.92):
+                h = b.lo + t * (b.hi - b.lo)
+                fl += at_zero(filled(section_faces(shape, axis, h)), axis, h)
+        b.filled = union2d(fl, axis)
     bands = [b for b in bands if b.filled]
     n = len(bands)
     # column hull: fill regions that have material both below and above
@@ -296,14 +312,3 @@ def incompatible_area(shape, axis):
     return sum(f.Area for f in shape.Faces if face_role(f, axis) == "other")
 
 
-def unsupported_faces(shape):
-    """Faces that no axis-aligned prism can produce (freeform, off-axis, revolved)."""
-    out = []
-    for f in shape.Faces:
-        if not any(face_role(f, a) != "other" for a in AXES):
-            out.append(f)
-    return out
-
-
-def describe_face(f):
-    return surface_kind(f)

@@ -5,6 +5,9 @@ Used for bends like the KindleStand cable path, where a vertical hole turns into
 channel through a freeform bridge. The fit is accepted only if the region's deviation after the
 build stays within a limit (default 0.5 mm); otherwise the region stays flagged.
 """
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 
 import numpy as np
@@ -172,10 +175,13 @@ _TOUCH = {}
 
 def _touching(T, solid, tol):
     from .freeform import faces_touching
-    k = (id(T), id(solid))
-    if k not in _TOUCH:
-        _TOUCH[k] = faces_touching(T, solid, max(tol, 1e-3))
-    return _TOUCH[k]
+    k = (T.hashCode(), solid.hashCode())
+    hit = _TOUCH.get(k)
+    if hit is not None and hit[0].isSame(T) and hit[1].isSame(solid):
+        return hit[2]
+    res = faces_touching(T, solid, max(tol, 1e-3))
+    _TOUCH[k] = (T, solid, res)
+    return res
 
 
 def _cyl_candidates(T, solid, tol):
@@ -442,7 +448,8 @@ def _extend_adjacent(plan, T, L, tol, max_dev, apx):
             f.approx = True
 
 
-def approximate(plan, T, tol, max_dev=0.5, log=None):
+def approximate(plan: "Plan", T: "Part.Shape", tol: float, max_dev: float = 0.5,
+                log: Optional[Callable[[str], None]] = None) -> List["Approximation"]:
     """Try to approximate 'cut' leftovers of a plan. Returns a list of Approximation (accepted ones
     modify the plan; rejected ones are rolled back)."""
     from .plan import PlannedFeature

@@ -1,7 +1,5 @@
 """Low-level geometry helpers: axes/frames, face classification, sections, prisms."""
-import math
-
-from .fc import App, Part, V
+from .fc import Part, V
 
 AXES = ("X", "Y", "Z")
 AXVEC = {"X": V(1, 0, 0), "Y": V(0, 1, 0), "Z": V(0, 0, 1)}
@@ -16,7 +14,7 @@ FRAMES = {
 # which global axis the local u / v of each frame correspond to
 FRAME_UV_AXES = {"Z": ("X", "Y"), "Y": ("X", "Z"), "X": ("Y", "Z")}
 
-ANG_TOL = 1e-6  # |cos| tolerance for parallel / perpendicular tests
+from .constants import ANG_TOL
 
 
 def coord(p, axis):
@@ -106,20 +104,34 @@ def face_role(face, axis):
     return "other"
 
 
-def axis_aligned_kind(face):
-    """For reporting: is this face analytic and aligned with some world axis?"""
-    k = surface_kind(face)
-    if k == "plane":
-        n = face.Surface.Axis
-        return any(is_parallel(n, AXVEC[a], 1e-7) for a in AXES)
-    if k == "cylinder":
-        return any(is_parallel(face.Surface.Axis, AXVEC[a], 1e-7) for a in AXES)
-    return False
-
-
 # ---------------------------------------------------------------- sections & prisms
+_SECTION_CACHE = {}
+
+
+def clear_caches():
+    """Drop all per-conversion geometry caches (sections, offsets, bounding boxes, contacts)."""
+    _SECTION_CACHE.clear()
+    from . import analyze, decompose, approx
+    analyze._OBB.clear()
+    decompose._OFFSET_CACHE.clear()
+    approx._TOUCH.clear()
+
+
 def section_faces(shape, axis, c):
-    """Planar cross-section faces of `shape` at coordinate c along `axis`."""
+    """Planar cross-section faces of `shape` at coordinate c along `axis` (cached per shape;
+    callers must not modify the returned faces in place)."""
+    key = (shape.hashCode(), axis, round(c, 9))
+    hit = _SECTION_CACHE.get(key)
+    # the cache keeps a reference to the shape, so its hash can't be reused by a new shape;
+    # isSame() guards against collisions anyway
+    if hit is not None and hit[0].isSame(shape):
+        return list(hit[1])
+    res = _section_faces(shape, axis, c)
+    _SECTION_CACHE[key] = (shape, res)
+    return list(res)
+
+
+def _section_faces(shape, axis, c):
     a = AXVEC[axis]
     try:
         wires = shape.slice(a, c)
@@ -179,28 +191,9 @@ def safe_vol(shape):
         return 0.0
 
 
-def cut_vol(a, b, fuzzy=None):
-    """Volume of a - b (robust: returns a.Volume on failure is NOT done; returns None)."""
-    try:
-        r = a.cut(b) if fuzzy is None else a.cut(b, fuzzy)
-        return r.Volume
-    except Exception:
-        return None
-
-
 def big_box(bb, margin):
     return Part.makeBox(bb.XLength + 2 * margin, bb.YLength + 2 * margin, bb.ZLength + 2 * margin,
                         V(bb.XMin - margin, bb.YMin - margin, bb.ZMin - margin))
-
-
-def area2d_symdiff(f1, f2):
-    """Area of the symmetric difference of two coplanar faces (None on failure)."""
-    try:
-        a = f1.cut(f2).Area if f2 is not None else f1.Area
-        b = f2.cut(f1).Area if f2 is not None else 0.0
-        return a + b
-    except Exception:
-        return None
 
 
 def fuse_all(shapes):
@@ -218,9 +211,3 @@ def fuse_all(shapes):
         return r
 
 
-def round_key(x, nd=6):
-    return round(x, nd) + 0.0
-
-
-def angle_of(p, c):
-    return math.atan2(p[1] - c[1], p[0] - c[0])

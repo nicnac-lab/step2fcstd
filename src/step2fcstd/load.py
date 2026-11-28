@@ -1,4 +1,7 @@
 """STEP import: read, fuse touching solids, refine, validate."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import os
 
 from .fc import Part
@@ -8,7 +11,8 @@ class LoadError(Exception):
     pass
 
 
-def load_step(path, warnings):
+def load_step(path: str, warnings: List[str]) -> "Part.Shape":
+    """Read a STEP file and return one solid (or a compound of disjoint solids)."""
     if not os.path.isfile(path):
         raise LoadError(f"input not found: {path}")
     s = Part.Shape()

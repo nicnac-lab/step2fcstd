@@ -1,11 +1,14 @@
 """Feature planning: stock envelope along a primary axis + residual prism cover."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 import time
 
-from .fc import Part
-from .geom import AXES, big_box, fuse_all, surface_kind, face_role, bbox_range
+
+from .geom import AXES, big_box, fuse_all, bbox_range
 from .analyze import envelope, incompatible_area
-from .decompose import cover, Prism
+from .decompose import cover
 from .profile import face_to_profile, ProfileError
 
 
@@ -63,7 +66,32 @@ def _profiles_for(regions, axis, fit_tol):
     return profs
 
 
-def plan_axis(T, axis, tol, overcut=1.0, log=None):
+def _heal_pinch(face, g, axis, d=0.05):
+    """A section whose boundary touches itself (e.g. a slot tangent to the stock edge, review N-H2)
+    gives an invalid prism. Use its morphological closing (grow then shrink by d) as the stock:
+    the pinch is filled and the residual cover then cuts the slot back exactly."""
+    from .geom import prism
+    try:
+        if prism(face, axis, 0.0, g.lo, g.hi).isValid():
+            return face
+        grown = face.makeOffset2D(d, 0, False, False, False)
+        closed = grown.makeOffset2D(-d, 0, False, False, False)
+        fs = closed.Faces
+        if len(fs) == 1 and prism(fs[0], axis, 0.0, g.lo, g.hi).isValid() and abs(fs[0].Area - face.Area) > 1e-6:
+            return fs[0]
+    except Exception:
+        pass
+    # last resort: the bounding rectangle of the section; the residual cover cuts the rest
+    try:
+        from .geom import plane_face_covering
+        return plane_face_covering(face.BoundBox, axis, 0.0, 0.0)
+    except Exception:
+        return face
+
+
+def plan_axis(T: "Part.Shape", axis: str, tol: float, overcut: float = 1.0,
+              log: Optional[Callable[[str], None]] = None) -> "Plan":
+    """Stock envelope along `axis` plus residual pockets/bosses (see module docstring)."""
     t0 = time.time()
     P = Plan(axis)
     P.volume = T.Volume
@@ -75,6 +103,7 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         return P
     pads = []
     for g in groups:
+        g.faces = [_heal_pinch(f, g, axis) for f in g.faces]
         regions = [(f, 0.0) for f in g.faces]
         pf = PlannedFeature("Pad", axis, g.lo, g.hi, regions, "stock")
         try:
@@ -102,7 +131,8 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
     return P
 
 
-def residual_features(P, T, E, base_feats, tol, overcut=1.0, log=None):
+def residual_features(P: "Plan", T: "Part.Shape", E: "Part.Shape", base_feats: list, tol: float,
+                      overcut: float = 1.0, log: Optional[Callable[[str], None]] = None) -> None:
     """Cover (stock - target) with pockets and (target - stock) with bosses; fills P.features."""
     fit_tol = 0.5 * tol
     pads = base_feats
@@ -200,22 +230,3 @@ def axis_order(T):
     return [s[-1] for s in sc]
 
 
-def best_plan(T, tol, overcut=1.0, axes=None, log=None):
-    order = axes or axis_order(T)
-    plans = []
-    for a in order:
-        try:
-            p = plan_axis(T, a, tol, overcut, log)
-        except Exception as e:  # never crash on one axis
-            p = Plan(a)
-            p.ok = False
-            p.notes.append(f"planning along {a} failed: {e!r}")
-        plans.append(p)
-        if log:
-            log(f"plan {a}: score={p.score()} features={len(p.features)} leftover={len(p.leftover)} "
-                f"({p.time:.1f}s) {p.notes[:3]}")
-        # perfect single-feature-per-band plan: stop early
-        if p.ok and not p.leftover and len(p.features) <= 1:
-            break
-    plans.sort(key=lambda p: p.score())
-    return plans[0], plans

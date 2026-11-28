@@ -1,11 +1,13 @@
 """Axisymmetric (turned) parts: detect a world-aligned revolution axis, build the half-profile
 and plan a PartDesign Revolution as the stock, with the usual residual cover on top."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 import time
 
 from .fc import Part, V
-from .geom import (AXES, AXVEC, FRAME_UV_AXES, bbox_range, coord, is_parallel, section_faces,
-                   surface_kind, to_local, fuse_all)
+from .geom import (AXES, AXVEC, FRAME_UV_AXES, bbox_range, coord, is_parallel, section_faces, surface_kind, fuse_all)
 from .profile import face_to_profile, ProfileError
 from .geom import face_at
 from .analyze import union2d
@@ -144,7 +146,8 @@ def candidates(T, log=None):
     return specs
 
 
-def plan_revolve(T, tol, overcut=1.0, log=None):
+def plan_revolve(T: "Part.Shape", tol: float, overcut: float = 1.0,
+                 log: Optional[Callable[[str], None]] = None) -> Optional["Plan"]:
     """Plan with a Revolution stock. Returns a Plan or None."""
     from .plan import Plan, PlannedFeature, residual_features
     t0 = time.time()

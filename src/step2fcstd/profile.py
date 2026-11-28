@@ -1,10 +1,12 @@
 """Section region (planar face) -> clean 2D profile of lines / arcs / circles in sketch-local coords."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import math
 
 from .geom import to_local
 
-MERGE_TOL = 1e-5     # exact-geometry merge tolerance (mm)
-MIN_SEG = 1e-4       # segments shorter than this are collapsed (mm)
+from .constants import MERGE_TOL, MIN_SEG
 
 
 class ProfileError(Exception):
@@ -234,7 +236,7 @@ def wire_to_loop(wire, axis, fit_tol):
     for e in edges:
         s, cur = edge_to_seg(e, cur, axis, fit_tol)
         segs.append(s)
-    return clean_loop(segs)
+    return clean_loop(segs, fit_tol=fit_tol)
 
 
 def _collinear(s, t, tol):
@@ -257,7 +259,7 @@ def _cocircular(s, t, tol):
     return dist(s.c, t.c) <= tol and abs(s.r - t.r) <= tol and s.ccw == t.ccw
 
 
-def clean_loop(segs, merge_tol=MERGE_TOL):
+def clean_loop(segs, merge_tol=MERGE_TOL, fit_tol=0.005):
     if len(segs) == 1 and segs[0].kind == "circle":
         return segs
     # make endpoints exactly shared
@@ -302,6 +304,7 @@ def clean_loop(segs, merge_tol=MERGE_TOL):
             del segs[(i + 1) % n]
             changed = True
             break
+    segs = _merge_split_arcs(segs, 2 * fit_tol)
     if len(segs) == 1:
         s = segs[0]
         if s.kind == "arc" and dist(s.p0, s.p1) < 1e-6:
@@ -320,7 +323,47 @@ def clean_loop(segs, merge_tol=MERGE_TOL):
     return segs
 
 
-def face_to_profile(face, axis, coord, fit_tol=0.005):
+def _merge_split_arcs(segs, lim):
+    """arc - tiny line - arc with nearly the same circle -> one arc (review N-M9: Plasticity
+    exports holes as two half-cylinders of slightly different radius joined by 0.01 mm faces;
+    as separate sketch elements they make the sketch fragile under edits)."""
+    changed = True
+    while changed and len(segs) >= 3:
+        changed = False
+        n = len(segs)
+        for i in range(n):
+            a, l, b = segs[i], segs[(i + 1) % n], segs[(i + 2) % n]
+            if a.kind == "arc" and b.kind == "arc" and l.kind == "line" and l.length() <= lim \
+                    and abs(a.r - b.r) <= lim and dist(a.c, b.c) <= lim and a.ccw == b.ccw:
+                c = ((a.c[0] + b.c[0]) / 2, (a.c[1] + b.c[1]) / 2)
+                r = 0.5 * (a.r + b.r)
+                # endpoints re-projected onto the merged circle
+                def proj(p):
+                    d = dist(p, c)
+                    return (c[0] + (p[0] - c[0]) * r / d, c[1] + (p[1] - c[1]) * r / d)
+                p0, p1 = proj(a.p0), proj(b.p1)
+                m = Seg("arc", p0, p1, c, r, a.ccw, fitted=True)
+                idx = sorted([i, (i + 1) % n, (i + 2) % n])
+                keep = [s for k, s in enumerate(segs) if k not in idx]
+                # neighbours must meet the moved end points
+                prv = segs[(i - 1) % n]
+                nxt = segs[(i + 3) % n]
+                if prv in keep:
+                    prv.p1 = p0
+                if nxt in keep:
+                    nxt.p0 = p1
+                pos = min(idx) if idx == [i, i + 1, i + 2] else 0
+                keep.insert(pos if pos <= len(keep) else len(keep), m)
+                if len(keep) == 1 and dist(p0, p1) < 1e-6:
+                    keep = [Seg("circle", p0, p0, c, r, fitted=True)]
+                segs = keep
+                changed = True
+                break
+    return segs
+
+
+def face_to_profile(face: "Part.Face", axis: str, coord: float, fit_tol: float = 0.005) -> "Profile":
+    """Planar region -> Profile of clean lines / arcs / circles in the sketch frame of `axis`."""
     loops = []
     wires = [face.OuterWire] + [w for w in face.Wires if not w.isSame(face.OuterWire)]
     for w in wires:
@@ -332,9 +375,3 @@ def face_to_profile(face, axis, coord, fit_tol=0.005):
     return Profile(loops, axis, coord)
 
 
-def profile_is_analytic(face):
-    """Quick check: are all edges lines or circles?"""
-    for e in face.Edges:
-        if e.Curve.__class__.__name__ not in ("Line", "LineSegment", "Circle"):
-            return False
-    return True

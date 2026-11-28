@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "step2fcstd"
+version = "1.0.0"
+description = "Convert dumb STEP solids into fully constrained, spreadsheet-driven FreeCAD 1.1 PartDesign models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# FreeCAD is not on PyPI: it must come from conda-forge (freecad=1.1.3) or a FreeCAD install.
+# numpy ships with FreeCAD's conda package; it is listed so that a plain venv gets it too.
+dependencies = ["numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+step2fcstd = "step2fcstd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]

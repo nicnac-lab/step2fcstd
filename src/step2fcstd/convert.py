@@ -1,13 +1,16 @@
 """End-to-end conversion pipeline."""
+from __future__ import annotations
+
+from typing import Callable, List, Optional, Tuple  # noqa: F401
 import os
 import time
 import traceback
 
 from .fc import App, Part, version_string
-from .load import load_step, prepare_shape, LoadError
-from .plan import best_plan, plan_axis, axis_order
+from .load import load_step, LoadError
+from .plan import plan_axis, axis_order
 from .naming import Dims
-from .build import Builder, add_blend
+from .build import Builder, add_blend, FeatureRecord
 from .blends import find_groups, defeature
 from .freeform import flag_record, unsupported_faces
 from .verify import verify
@@ -80,12 +83,15 @@ def _plan(T, opts, log):
     return plans[0], plans
 
 
-def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
+def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional[dict] = None,
+                  log: Optional[Callable[[str], None]] = None, input_label: str = "<shape>") -> Tuple[dict, int]:
     """Convert a prepared solid. Returns (report, exit_code)."""
     log = log or (lambda *a: None)
     t_start = time.time()
     rep = rep or new_report(input_label, out_path, version_string())
     tol = opts.tolerance
+    from .geom import clear_caches
+    clear_caches()
     extras = []
     if len(T.Solids) > 1:
         # review M10: one Body = one solid. Build the largest, keep the others as flagged references
@@ -218,6 +224,23 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
         except Exception as e:
             b.res.warnings.append(f"feature {f} raised {e!r}")
             log(traceback.format_exc())
+    if not b.res.features:
+        # review N-H2: never end without output - fall back to the input solid as the Body's
+        # BaseFeature (flagged), so the user still gets a valid single-solid Body to work on
+        try:
+            bf = b.doc.addObject("Part::Feature", "BaseSolid")
+            bf.Shape = target
+            b.body.BaseFeature = bf
+            b.doc.recompute()
+            bb = target.BoundBox
+            b.res.flagged.append({"kind": "boolean_failure", "faces": len(target.Faces), "area": round(target.Area, 4),
+                                  "bbox": [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax],
+                                  "note": "no feature could be built: the input solid is used as the Body's "
+                                          "BaseFeature (not parametric)"})
+            b.res.features.append(FeatureRecord("BaseSolid", "BaseFeature", None, target.Volume, target.Volume, True))
+            b.prev_vol = target.Volume
+        except Exception as e:
+            log(f"BaseFeature fallback failed: {e!r}")
     for g in groups:
         g.applied = False
         try:
@@ -271,6 +294,8 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
                       "expected_volume_delta": round(r.expected_delta, 6) if r.expected_delta is not None else None}
                      for r in res.features],
         "dims": dims.as_dict(),
+        "dims_table": [{"alias": d.alias, "value": d.value, "unit": d.unit, "formula": d.formula,
+                        "description": d.desc} for d in dims.items],
         "blends": [{"kind": g.kind, "size": g.size, "faces": len(g.faces), "feature": g.name,
                     "applied": g.applied} for g in groups],
         "flagged": flagged,
@@ -302,8 +327,10 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
         out["dev"] = dev
         out["dev_unflagged"] = v.get("max_deviation_unflagged_mm", dev)
         try:
-            body_valid = shp.isValid() and all("Invalid" not in o.State and "Error" not in o.State
-                                               for o in res.body.Group if hasattr(o, "State"))
+            bs = res.body.Shape      # review N-H3: the Body's own shape, even when every state is clean
+            body_valid = (shp.isValid() and not bs.isNull() and bs.isValid() and len(bs.Solids) == 1
+                          and all("Invalid" not in o.State and "Error" not in o.State
+                                  for o in res.body.Group if hasattr(o, "State")))
         except Exception:
             body_valid = False
         fields["body_valid"] = body_valid
@@ -314,7 +341,9 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
     return out
 
 
-def convert_file(inp, out_path, opts, report_path=None, log=None):
+def convert_file(inp: str, out_path: str, opts: "Options", report_path: Optional[str] = None,
+                 log: Optional[Callable[[str], None]] = None) -> Tuple[dict, int]:
+    """Convert a STEP file; always writes the report. Returns (report, exit code 0/1/2)."""
     log = log or (lambda *a: None)
     if not out_path.lower().endswith(".fcstd"):
         out_path = out_path + ".FCStd"      # review L6: FreeCAD saves with this suffix anyway
