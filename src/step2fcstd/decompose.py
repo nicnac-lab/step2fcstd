@@ -100,6 +100,69 @@ def _inside(p_shape, allowed, tol):
         return False
 
 
+class Checker:
+    """Fast containment test of a prism slab against the target T (no solid booleans).
+
+    A slab shrunk by `shrink` is allowed for a cut if no face of T reaches into it and a point of
+    it lies outside T; for an addition if no face reaches into it and a point lies inside T.
+    The shrink lets walls coincide and tolerates intrusions shallower than `shrink`.
+    """
+
+    def __init__(self, T, tol):
+        self.T = T
+        self.faces = [(f, f.BoundBox) for f in T.Faces]
+        self.shrink = max(PROXY, 0.4 * tol)
+        self.calls = 0
+
+    def ok(self, face, axis, fc, a, b, kind):
+        self.calls += 1
+        d = self.shrink
+        if b - a <= 2 * d:
+            d = PROXY
+        f2 = offset_face(face, -d)
+        if f2 is face or f2.Area <= 0:
+            f2 = offset_face(face, -PROXY)
+            d = PROXY
+        try:
+            slab = prism(f2, axis, fc, a + d, b - d)
+        except Exception:
+            return False
+        sbb = slab.BoundBox
+        for f, fb in self.faces:
+            if not fb.intersect(sbb):
+                continue
+            try:
+                if slab.distToShape(f)[0] <= 1e-9:
+                    return False
+            except Exception:
+                return False
+        pt = _face_point(f2)
+        if pt is None:
+            return False
+        pt = pt + AXVEC[axis] * (0.5 * (a + b) - fc)
+        inside = self.T.isInside(pt, 1e-7, False)
+        return (not inside) if kind == "cut" else inside
+
+
+def _face_point(face):
+    c = face.CenterOfMass
+    if face.isInside(c, 1e-7, True):
+        return c
+    try:
+        u0, u1, v0, v1 = face.ParameterRange
+        for k in range(1, 12):
+            for m in range(1, 12):
+                u = u0 + (u1 - u0) * k / 12.0
+                v = v0 + (v1 - v0) * m / 12.0
+                if face.isPartOfDomain(u, v):
+                    p = face.valueAt(u, v)
+                    if face.isInside(p, 1e-7, False):
+                        return p
+    except Exception:
+        pass
+    return None
+
+
 def _cyl_groups(C, axis):
     groups = {}
     for f in C.Faces:
@@ -145,7 +208,7 @@ def _circle_face(axis, c_local, r, at):
     return Part.Face(Part.Wire(circ))
 
 
-def generate_candidates(C, kind, allowed, tol, log=None):
+def generate_candidates(C, kind, checker, tol, log=None):
     cands = []
     seen = set()
     bbC = C.BoundBox
@@ -158,23 +221,38 @@ def generate_candidates(C, kind, allowed, tol, log=None):
         cmin, cmax = bbox_range(bbC, axis)
 
         def extend(face, fc, lo, hi, exact_lo, exact_hi):
-            # grow downwards / upwards over band edges while the slab stays allowed
+            """Grow [lo, hi] over band edges while the added slab stays allowed (binary search;
+            validity of a slab is monotone in its length)."""
+            def ok(a, b):
+                return checker.ok(face, axis, fc, a, b, kind)
             i = edges.index(lo) if lo in edges else None
             j = edges.index(hi) if hi in edges else None
-            if i is not None:
-                while i > 0:
-                    a = edges[i - 1]
-                    if not _inside(offset_prism(face, axis, fc, a, edges[i], -PROXY), allowed, tol):
-                        break
-                    i -= 1
-                lo = edges[i]
-            if j is not None:
-                while j < len(edges) - 1:
-                    b = edges[j + 1]
-                    if not _inside(offset_prism(face, axis, fc, edges[j], b, -PROXY), allowed, tol):
-                        break
-                    j += 1
-                hi = edges[j]
+            if i is not None and i > 0:
+                good, bad = i, None
+                if ok(edges[0], lo):
+                    good = 0
+                else:
+                    bad = 0
+                    while good - bad > 1:
+                        m = (good + bad) // 2
+                        if ok(edges[m], lo):
+                            good = m
+                        else:
+                            bad = m
+                lo = edges[good]
+            if j is not None and j < len(edges) - 1:
+                good, bad = j, None
+                if ok(hi, edges[-1]):
+                    good = len(edges) - 1
+                else:
+                    bad = len(edges) - 1
+                    while bad - good > 1:
+                        m = (good + bad) // 2
+                        if ok(hi, edges[m]):
+                            good = m
+                        else:
+                            bad = m
+                hi = edges[good]
             return lo, hi
 
         def add(face, fc, lo, hi, source):
@@ -214,6 +292,8 @@ def generate_candidates(C, kind, allowed, tol, log=None):
             return False
 
         for b in bands:
+            if not b.clean and b.hi - b.lo < 0.1:
+                continue   # thin dirty slivers between freeform extents: not worth a section
             regions = section_faces(C, axis, b.mid)
             for reg in regions:
                 if reg.Area < 1e-8:
@@ -234,7 +314,7 @@ def generate_candidates(C, kind, allowed, tol, log=None):
                 continue
             fc = 0.5 * (lo + hi)
             face = _circle_face(axis, c_loc, r, fc)
-            if not _inside(offset_prism(face, axis, fc, lo, hi, -PROXY), allowed, tol):
+            if not checker.ok(face, axis, fc, lo, hi, kind):
                 continue
             lo, hi = extend(face, fc, lo, hi, False, False)
             add(face, fc, lo, hi, "cylinder")
@@ -410,7 +490,8 @@ def leftover_solids(comps, covered, expected_left, tol):
 def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None):
     """Cover residual components with prisms.
 
-    kind 'cut': comps are parts of (stock - target); allowed = void of the target;
+    allowed: the target solid T (containment is tested against it directly).
+    kind 'cut': comps are parts of (stock - target);
                 mask = air outside stock and target.
     kind 'add': comps are parts of (target - stock); allowed = target; mask = stock.
     """
@@ -418,8 +499,9 @@ def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None):
     total = sum(c.Volume for c in comps)
     vol_eps = max(1e-5, 1e-7 * total)
     cands = []
+    checker = Checker(allowed, tol)
     for C in comps:
-        cands += generate_candidates(C, kind, allowed, tol, log)
+        cands += generate_candidates(C, kind, checker, tol, log)
     sel, covered = greedy_cover(total, cands, mask, vol_eps, log)
     shrink(sel, mask, vol_eps)
     if kind == "cut" and air is not None:

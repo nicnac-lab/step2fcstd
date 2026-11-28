@@ -14,7 +14,7 @@ def main(argv=None):
     ap.add_argument("--tolerance", type=float, default=0.01, help="verification / fitting tolerance in mm")
     ap.add_argument("--quiet", action="store_true", help="no progress output")
     ap.add_argument("--axis", choices=["X", "Y", "Z"], help="force the primary extrusion axis")
-    ap.add_argument("--plan-budget", type=float, default=45.0, help="seconds allowed for trying extra axes")
+    ap.add_argument("--plan-budget", type=float, default=25.0, help="seconds allowed for trying extra axes")
     args = ap.parse_args(argv)
 
     from .fc import quiet_console

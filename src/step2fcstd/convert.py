@@ -14,7 +14,7 @@ from .report import new_report, write_report
 
 
 class Options:
-    def __init__(self, tolerance=0.01, snap=None, quiet=False, axis=None, plan_budget=45.0,
+    def __init__(self, tolerance=0.01, snap=None, quiet=False, axis=None, plan_budget=25.0,
                  overcut=1.0, verify_budget=2500):
         self.tolerance = tolerance
         self.snap = snap
@@ -180,7 +180,7 @@ def _build_verify(T, best, opts, snap, out_path, log):
             warnings.append(f"body has {nsol} solids")
         out["dev"] = dev
         out["good"] = (dev <= tol and not flagged and fields["all_sketches_fully_constrained"]
-                       and v["volume_rel_error"] <= 1e-3 and nsol == 1)
+                       and v["volume_rel_error"] <= max(1e-5, 0.5 * tol * T.Area / T.Volume) and nsol == 1)
     fields["warnings"] = warnings
     out["t_verify"] = time.time() - t0
     return out

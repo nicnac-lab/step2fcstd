@@ -72,8 +72,24 @@ class Builder:
 
     # ---------------------------------------------------------- helpers
     def flush_dims(self):
+        start = self.written
         self.written = self.dims.write_sheet(self.ss, self.written)
         self.doc.recompute()
+        # safety: a formula must evaluate to the value it stands for
+        for i, d in enumerate(self.dims.items[start:], start=2 + start):
+            if not d.formula:
+                continue
+            try:
+                got = self.ss.get(d.alias)
+                got = float(getattr(got, "Value", got))
+            except Exception:
+                got = None
+            if got is None or abs(got - d.value) > 1e-6:
+                self.res.warnings.append(f"Dims formula for {d.alias} ({d.formula}) gave {got}; using value")
+                d.formula = None
+                from .naming import fmt_num
+                self.ss.set(f"B{i}", f"={fmt_num(d.value)}{d.unit}")
+                self.doc.recompute()
 
     def next_name(self, role):
         base = {"stock": "Pad", "boss": "Boss", "pocket": "Pocket", "hole": "Hole"}[role]
@@ -149,7 +165,7 @@ class Builder:
             formula = None
             if far_expr is not None and (e_expr != "0" or far_expr != "0"):
                 a, b = (_strip(e_expr), _strip(far_expr)) if f.entry == "hi" else (_strip(far_expr), _strip(e_expr))
-                formula = a if b == "0" else (f"-({b})" if a == "0" else f"{a} - {b}")
+                formula = a if b == "0" else (f"-({b})" if a == "0" else f"{a} - ({b})")
             len_alias = self.dims.add(f"{name}Depth", L, f"{name} depth along {axis}", formula=formula)
             len_expr = f"Dims.{len_alias}"
             self.levels.add(axis, far, f"{e_expr} - {len_expr}" if f.entry == "hi" else

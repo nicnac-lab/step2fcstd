@@ -256,6 +256,8 @@ def write_summary(results, outdir, meta):
                  meta['started'], len(results), meta['tol'], meta['wall_s'], meta['jobs']), '']
     if meta.get('verify_only'):
         lines += ['Mode: verify-only (existing outputs in `%s`)' % meta['verify_only'], '']
+    if meta.get('merged_from'):
+        lines += ['Merged from %d batch runs (wall time is the sum)' % len(meta['merged_from']), '']
     lines += ['## Per tier', '', '| Tier | Parts | Pass | Partial | Fail | Gate |', '|---|---|---|---|---|---|']
     gate_all = True
     for t in TIERS:
@@ -313,8 +315,28 @@ def main():
     ap.add_argument('--verify-only', default='')
     ap.add_argument('--src', default=os.path.join(REPO, 'src'),
                     help='directory put on PYTHONPATH that contains the step2fcstd package')
+    ap.add_argument('--merge', default='',
+                    help='comma-separated result dirs from batch runs; write one combined results.json/SUMMARY.md to --out')
     a = ap.parse_args()
     a.src = os.path.abspath(a.src)
+    if a.merge:
+        results, wall, metas = [], 0.0, []
+        for d in a.merge.split(','):
+            j = json.load(open(os.path.join(d.strip(), 'results.json')))
+            results += j['results']
+            wall += j['meta']['wall_s']
+            metas.append(j['meta'])
+        seen = {}
+        for r in results:
+            seen[r['name']] = r
+        results = sorted(seen.values(), key=lambda r: (r['tier'], r['name']))
+        meta = dict(metas[0], wall_s=wall, merged_from=a.merge.split(','))
+        os.makedirs(a.out, exist_ok=True)
+        with open(os.path.join(a.out, 'results.json'), 'w') as fh:
+            json.dump({'meta': meta, 'results': results}, fh, indent=1, default=str)
+        write_summary(results, a.out, meta)
+        print('merged %d parts -> %s' % (len(results), os.path.join(a.out, 'SUMMARY.md')))
+        return
     tiers = set(t.strip().upper() for t in a.tier.split(',') if t.strip())
     only = set(x.strip() for x in a.only.split(',') if x.strip())
     parts = load_corpus(tiers, only)

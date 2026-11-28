@@ -1,4 +1,5 @@
 """Feature planning: stock envelope along a primary axis + residual prism cover."""
+import math
 import time
 
 from .fc import Part
@@ -39,11 +40,16 @@ class Plan:
         self.notes = []
         self.ok = True
         self.time = 0.0
+        self.volume = 0.0
 
     def score(self):
         lv = sum(s.Volume for s, _, _ in self.leftover)
         nseg = sum(sum(p.n_segments() for p in f.profiles) for f in self.features)
-        return (0 if self.ok else 1, round(lv, 3), len(self.features), nseg)
+        # leftover in buckets of 0.1 % of the part volume (any leftover >= 1 bucket): small
+        # differences in unrecognised volume must not outweigh a much simpler feature tree
+        rel = lv / self.volume if self.volume else lv
+        lv = 0 if lv <= 1e-3 else max(1, int(math.ceil(rel * 1000 - 1e-9)))
+        return (0 if self.ok else 1, lv, len(self.features), nseg)
 
 
 def _profiles_for(regions, axis, fit_tol):
@@ -56,6 +62,7 @@ def _profiles_for(regions, axis, fit_tol):
 def plan_axis(T, axis, tol, overcut=1.0, log=None):
     t0 = time.time()
     P = Plan(axis)
+    P.volume = T.Volume
     fit_tol = 0.5 * tol
     groups = envelope(T, axis, log)
     if not groups:
@@ -69,10 +76,15 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         try:
             pf.profiles = _profiles_for(regions, axis, fit_tol)
         except ProfileError as e:
-            P.ok = False
-            P.notes.append(f"stock profile {axis}[{g.lo:.3f},{g.hi:.3f}] not representable: {e}")
-            return P
+            # leave this band out of the stock: its material ends up in the 'add' residual,
+            # where it is either covered by prisms or flagged
+            P.notes.append(f"stock profile {axis}[{g.lo:.3f},{g.hi:.3f}] not representable ({e}); band left out")
+            continue
         pads.append(pf)
+    if not pads:
+        P.ok = False
+        P.notes.append("no representable stock profile")
+        return P
     try:
         E = fuse_all([pf.shape() for pf in pads])
         if len(pads) > 1:
@@ -85,7 +97,6 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
     bb.add(E.BoundBox)
     margin = max(5.0, 2 * overcut)
     bigbox = big_box(bb, margin)
-    void = bigbox.cut(T)
     try:
         air = bigbox.cut(T.fuse(E))
     except Exception:
@@ -102,7 +113,7 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         P.leftover += [(s, "add", "material not reproduced") for s in r.leftover]
     mcomps = [c for c in minus.Solids if c.Volume > vol_eps]
     if mcomps:
-        r = cover(mcomps, "cut", void, air if air is not None else bigbox.cut(E), air, tol, overcut, log)
+        r = cover(mcomps, "cut", T, air if air is not None else bigbox.cut(E), air, tol, overcut, log)
         cuts += r.prisms
         P.notes += r.notes
         P.leftover += [(s, "cut", "material not removed") for s in r.leftover]
