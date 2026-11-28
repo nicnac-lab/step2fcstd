@@ -7,7 +7,8 @@ from .fc import App, Part, version_string
 from .load import load_step, prepare_shape, LoadError
 from .plan import best_plan, plan_axis, axis_order
 from .naming import Dims
-from .build import Builder
+from .build import Builder, add_blend
+from .blends import find_groups, defeature
 from .freeform import flag_record, unsupported_faces
 from .verify import verify
 from .report import new_report, write_report
@@ -15,7 +16,8 @@ from .report import new_report, write_report
 
 class Options:
     def __init__(self, tolerance=0.01, snap=None, quiet=False, axis=None, plan_budget=25.0,
-                 overcut=1.0, verify_budget=2500):
+                 overcut=1.0, verify_budget=2500, blends=True, approximate=True, max_approx_dev=0.5,
+                 time_limit=150.0):
         self.tolerance = tolerance
         self.snap = snap
         self.quiet = quiet
@@ -23,14 +25,38 @@ class Options:
         self.plan_budget = plan_budget
         self.overcut = overcut
         self.verify_budget = verify_budget
+        self.blends = blends
+        self.approximate = approximate
+        self.time_limit = time_limit
+        self.max_approx_dev = max_approx_dev
 
 
 def _plan(T, opts, log):
     axes = [opts.axis] if opts.axis else axis_order(T)
     t0 = time.time()
     plans = []
+    rp = None
+    if not opts.axis:
+        try:
+            from .revolve import plan_revolve
+            rp = plan_revolve(T, opts.tolerance, opts.overcut, log)
+            if rp is not None:
+                log(f"plan {rp.axis}: ok={rp.ok} features={len(rp.features)} leftover={len(rp.leftover)} "
+                    f"score={rp.score()} ({rp.time:.1f}s)")
+                plans.append(rp)
+        except Exception as e:
+            log(f"revolve planning failed: {e!r}")
+            log(traceback.format_exc())
+    if rp is not None and rp.ok and not rp.leftover and len(rp.features) <= 2:
+        axes = []   # a clean turned part with at most one secondary feature: prisms cannot do better
+    from .analyze import incompatible_area
+    inc = {a: incompatible_area(T, a) for a in axes}
     for i, a in enumerate(axes):
-        if i > 0 and time.time() - t0 > opts.plan_budget:
+        clean = [p for p in plans if p.ok and not p.leftover and p.axis in inc]
+        if clean and inc[a] > min(inc[p.axis] for p in clean) + 1e-6:
+            log(f"skipping axis {a}: a clean plan exists on a more extrusion-compatible axis")
+            continue
+        if plans and time.time() - t0 > opts.plan_budget:
             log(f"planning budget exhausted; skipping axis {a}")
             break
         try:
@@ -61,8 +87,45 @@ def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
     rep = rep or new_report(input_label, out_path, version_string())
     tol = opts.tolerance
     t0 = time.time()
-    best, plans = _plan(T, opts, log)
+    from . import decompose as _dc
+    _dc.DEADLINE = t_start + 0.6 * opts.time_limit if opts.time_limit else None
+    groups, target = [], T
+    if opts.blends:
+        try:
+            groups = find_groups(T)
+        except Exception as e:
+            rep["warnings"].append(f"blend recognition failed: {e!r}")
+            groups = []
+        if groups:
+            D = defeature(T, groups, rep["warnings"])
+            if D is not None:
+                target = D
+                log(f"blends: {groups} -> defeatured target {T.Volume:.3f} -> {D.Volume:.3f}")
+            else:
+                groups = []
+    best, plans = _plan(target, opts, log)
     rep["timings_s"]["recognise"] = round(time.time() - t0, 3)
+    approx = []
+    t1 = time.time()
+    if opts.approximate and best.ok and any(k == "cut" for _, k, _ in best.leftover):
+        from .approx import approximate
+        tried = 0
+        for p in plans:
+            if not p.ok or not any(k == "cut" for _, k, _ in p.leftover) or tried >= 2:
+                continue
+            if p is not best and p.score()[:2] != best.score()[:2]:
+                continue
+            tried += 1
+            try:
+                ap = approximate(p, target, opts.tolerance, opts.max_approx_dev, log)
+            except Exception as e:
+                log(f"approximation failed: {e!r}")
+                log(traceback.format_exc())
+                ap = []
+            if any(a.accepted for a in ap):
+                best, approx = p, ap
+                break
+        rep["timings_s"]["approximate"] = round(time.time() - t1, 3)
     for p in plans:
         for n in p.notes:
             if p is best:
@@ -73,11 +136,11 @@ def convert_shape(T, out_path, opts, rep=None, log=None, input_label="<shape>"):
         return rep, 1
     rep["primary_axis"] = best.axis
     t0 = time.time()
-    out = _build_verify(T, best, opts, opts.snap, out_path, log)
+    out = _build_verify(T, target, groups, best, opts, opts.snap, out_path, log, approx)
     if opts.snap and out["dims"].snapped and out["dev"] > tol:
         log(f"snapped model deviates {out['dev']:.4g} mm; rebuilding without snapping")
         _close(out["res"])
-        out2 = _build_verify(T, best, opts, None, out_path, log)
+        out2 = _build_verify(T, target, groups, best, opts, None, out_path, log, approx)
         out2["fields"]["warnings"] = [f"snapping moved geometry by {out['dev']:.4g} mm (> tolerance); "
                                       f"dims left unsnapped"] + out2["fields"]["warnings"]
         out = out2
@@ -119,7 +182,7 @@ def _close(res):
         pass
 
 
-def _build_verify(T, best, opts, snap, out_path, log):
+def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=()):
     tol = opts.tolerance
     t0 = time.time()
     dims = Dims(snap=snap, max_change=min(snap / 2, tol / 4) if snap else None)
@@ -132,10 +195,30 @@ def _build_verify(T, best, opts, snap, out_path, log):
         except Exception as e:
             b.res.warnings.append(f"feature {f} raised {e!r}")
             log(traceback.format_exc())
+    for g in groups:
+        g.applied = False
+        try:
+            add_blend(b, g, T, tol)
+        except Exception as e:
+            g.note = f"raised {e!r}"
+            log(traceback.format_exc())
     lefts = []
     flagged = list(b.res.flagged)
+    for g in groups:
+        if not g.applied:
+            bb = Part.makeCompound(g.faces).BoundBox
+            flagged.append({"kind": "unsupported", "faces": len(g.faces),
+                            "area": round(sum(f.Area for f in g.faces), 4),
+                            "bbox": [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax],
+                            "note": f"{g.kind} {g.size:.6g} could not be re-applied: {g.note}"})
     for sol, kind, note in best.leftover:
-        rec, faces = flag_record(T, sol, kind, note, tol)
+        rec, faces = flag_record(target, sol, kind, note, tol)
+        for a in approx:
+            if a.solid is sol and a.accepted:
+                rec["approximated"] = True
+                rec["approximation"] = a.record()
+                rec["note"] = rec["note"].replace("extra material left in model",
+                                                  f"approximated within {a.dev_after:.3f} mm")
         flagged.append(rec)
         lefts.append((sol, kind, note, faces))
     warnings = []
@@ -152,6 +235,8 @@ def _build_verify(T, best, opts, snap, out_path, log):
                       "expected_volume_delta": round(r.expected_delta, 6) if r.expected_delta is not None else None}
                      for r in res.features],
         "dims": dims.as_dict(),
+        "blends": [{"kind": g.kind, "size": g.size, "faces": len(g.faces), "feature": g.name,
+                    "applied": g.applied} for g in groups],
         "flagged": flagged,
         "all_sketches_fully_constrained": bool(res.sketches) and all(s["fully_constrained"] for s in res.sketches),
         "unsupported_input_faces": len(unsupported_faces(T)),
@@ -179,7 +264,13 @@ def _build_verify(T, best, opts, snap, out_path, log):
         if nsol != 1:
             warnings.append(f"body has {nsol} solids")
         out["dev"] = dev
-        out["good"] = (dev <= tol and not flagged and fields["all_sketches_fully_constrained"]
+        try:
+            body_valid = shp.isValid() and all("Invalid" not in o.State and "Error" not in o.State
+                                               for o in res.body.Group if hasattr(o, "State"))
+        except Exception:
+            body_valid = False
+        fields["body_valid"] = body_valid
+        out["good"] = body_valid and (dev <= tol and not flagged and fields["all_sketches_fully_constrained"]
                        and v["volume_rel_error"] <= max(1e-5, 0.5 * tol * T.Area / T.Volume) and nsol == 1)
     fields["warnings"] = warnings
     out["t_verify"] = time.time() - t0

@@ -30,29 +30,66 @@ def sample_face(face, n_target):
     return pts
 
 
+class _Nearest:
+    """Distance from points to the boundary of a shape, with bbox pruning over its faces
+    (review M3): faces are tried nearest-bbox first, stopping when no face can be closer."""
+
+    def __init__(self, B):
+        import numpy as np
+        self.np = np
+        self.faces = list(B.Faces)
+        bbs = [f.BoundBox for f in self.faces]
+        self.lo = np.array([[b.XMin, b.YMin, b.ZMin] for b in bbs]) - 1e-7
+        self.hi = np.array([[b.XMax, b.YMax, b.ZMax] for b in bbs]) + 1e-7
+        self.last = 0
+
+    def dist(self, p):
+        np = self.np
+        q = np.array([p.x, p.y, p.z])
+        d = np.maximum(np.maximum(self.lo - q, q - self.hi), 0.0)
+        bd = np.sqrt((d * d).sum(axis=1))
+        v = Part.Vertex(p)
+        best = float("inf")
+        # the face that served the previous point first: most points lie on coincident faces
+        order = [self.last] + [int(i) for i in np.argsort(bd)]
+        seen = set()
+        for i in order:
+            if i in seen:
+                continue
+            seen.add(i)
+            if bd[i] > best:
+                if i != self.last:
+                    break
+                continue
+            try:
+                dd = self.faces[i].distToShape(v)[0]
+            except Exception:
+                continue
+            if dd < best:
+                best = dd
+                self.last = i
+                if dd < 1e-7:
+                    break
+        return best
+
+
 def one_way(A, B, budget, tol=0.01):
     """Per face of A: max distance of sampled points to the boundary of B."""
-    Bs = Part.makeCompound(B.Faces)
+    nb = _Nearest(B)
     total = sum(f.Area for f in A.Faces) or 1.0
     out = []
     for i, f in enumerate(A.Faces):
         n = int(max(12, min(200, budget * f.Area / total)))
         m, mp = 0.0, None
         for p in sample_face(f, n):
-            try:
-                d = Bs.distToShape(Part.Vertex(p))[0]
-            except Exception:
-                continue
-            if d > m:
+            d = nb.dist(p)
+            if d != float("inf") and d > m:
                 m, mp = d, p
         if m > 0.5 * tol and n < 400:
             # densify faces that look bad so the maximum converges on small features
             for p in sample_face(f, 400):
-                try:
-                    d = Bs.distToShape(Part.Vertex(p))[0]
-                except Exception:
-                    continue
-                if d > m:
+                d = nb.dist(p)
+                if d != float("inf") and d > m:
                     m, mp = d, p
         out.append({"face": i, "dev": m, "at": mp, "area": f.Area, "surface": f.Surface.__class__.__name__,
                     "bbox": f.BoundBox})

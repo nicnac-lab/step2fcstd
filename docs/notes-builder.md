@@ -30,7 +30,58 @@
   - The first stock pad is `Base`.
 - Pocket direction: the default pocket cuts along -n. For the frame normals, XY gives +Z, XZ gives -Y and YZ gives +X (checked in a unit test).
 
-## Known gaps (Phase 1)
+## Known gaps (Phase 1, superseded below)
 - There are no PartDesign Fillet or Chamfer features, so 3D edge fillets, chamfers and floor fillets are flagged (t4_pocket_fillet_floor, t4_fillet_top_edges, t5_shaft_x chamfers).
 - There are no Groove/Revolution features and no torus fit. The KindleStand bend is flagged as about 98 mm³ of extra material; deviation is about 2.0 mm in the cable region versus 0.47 mm for the hand-built model.
 - Off-axis prisms are not supported, apart from slanted lines in a profile.
+
+
+# Phase 2
+
+## 3D fillets and chamfers (`blends.py`)
+- **Fillet face:** a partial cylinder (< 180°, axis-aligned) whose two axis-parallel side edges are G1 to their neighbours. Partial tori and spheres with at least 2 tangent edges also count.
+- **Chamfer face:** an oblique plane between two planes, with parallel, axis-aligned long edges and equal setbacks. The setback is measured in each neighbour plane: distance to the other plane divided by sin of the angle between them.
+- **Profile corner (kept in the sketch as an arc or line):** at least one end stops on a plane perpendicular to the blend axis, and every other end stops on such a cap or on a torus/sphere blend. An example is the vertical R5 corner of t4_fillet_top_edges.
+- **Removal:** the other blends are grouped by (kind, size) and removed with `Shape.defeaturing`. The defeatured solid D is planned and built instead of T. If defeaturing fails, or the result is not a single valid solid with fewer faces, the blends stay in the target and a warning is added.
+- **Re-application:** each group becomes one PartDesign Fillet or Chamfer, after all other features.
+  - Edge selection is geometric, not by name: a Tip edge qualifies if the points at 25/50/75 % of it are off T (distance > max(0.05·size, 2·tol)) and their nearest T face belongs to the group.
+  - Expected volume comes from `Part.makeFillet`/`makeChamfer` on the same edges. On a mismatch the feature is removed and the group is flagged `unsupported`.
+  - Aliases are `FilletNR` and `ChamferNSize`.
+
+## Revolved parts (`revolve.py`)
+- **Axis:** the coaxial group of cylinders, cones and tori with the largest area, needing at least 25 % of the surface and a mostly full revolution.
+- **Half-profile:** the union of half-sections at 0°, 7.3°, 16.1° and 29.7° (T rotated about the axis), in each of the two origin planes containing the axis and on each side. Off-axis cuts such as bolt holes disappear because some angle misses them. The candidate with the least symmetric difference from T is used.
+- **Revolution:** sketched on that origin plane with an in-plane `AttachmentOffset` that puts the axis on the sketch H/V axis, revolved about `H_Axis`/`V_Axis`. The residual cover (holes and so on) runs on top of it.
+- **Turned-profile dimensioning:**
+  - radius of every axis-parallel line (`RevolutionNRadiusK`);
+  - axial shoulder positions (`ShoulderK`), with a groove's second shoulder given relative to the first (`GrooveWidth`);
+  - the axial leg of chamfers and tapers (`ChamferK`/`TaperK`);
+  - then the generic greedy dimensioning.
+- **Planning:** the revolve plan is tried first. If it is clean and has at most 2 features, the prismatic axes are skipped.
+
+## KindleStand bend (`approx.py`)
+Approximation is only tried on plans that have 'cut' leftovers: up to 2 plans with the same leftover bucket.
+1. **Relaxed extension:** adjacent single-region pockets are extended through the leftover region (binary search) with a relaxed Checker: lateral intrusion up to max_dev (0.5 mm), end overshoot up to 0.1 mm.
+2. **Bend groove:** a tube leaves a straight cylinder of the region (the cable hole) tangentially. Its centre is C = H + t·h + R·d, with minor radius equal to the hole radius.
+   - (t, R) are found by a grid search with a truncated loss on the dominant freeform face, for every touching cylinder and direction d.
+   - The sweep is the 98th percentile of the inlier angles, capped where the spine meets another cylinder of the region (the channel), with a 3° lead-in.
+   - The tube is 0.05 mm per side under the hole. The groove is inserted before the first pocket, so it comes before the coaxial hole.
+3. **Acceptance:** the region deviation (two-way sampling inside the region bbox) must be ≤ 0.5 mm and better than before; otherwise everything is rolled back.
+   - The flag stays (`kind: freeform`, status `partial`) with `approximated: true` and `approximation.deviation_mm`.
+   - On KindleStand only the Z plan (where the arch is a pocket) can be extended, so it is chosen over Y.
+
+## Review-1 High findings
+- **H1:** single-circle faces are offset analytically. Other OCC offsets are called once and cached, never retried; if no offset is available, an unshrunk distance test is used. The CLI also runs the conversion in a child process (`--no-guard` disables this), so a native crash still writes a `failed` report and exits 1.
+- **H2:** `sketch_health()` uses `solve()`'s return code, the redundant/conflicting/partially-redundant/malformed lists and the empty-sketch case. Any problem means `fully_constrained=false`.
+- **H3:** greedy ties now prefer prisms that open onto the outside, so the big_1000mm pocket is a Z pocket from the top face and its plane follows `BaseHeight`. Not done: in-plane u/v levels shared between sketches (H3a) and in-plane overcut of open profile sides (H3b).
+- **H4:** a `--time-limit` (default 150 s) sets a covering deadline at 60 % of the limit; candidate generation, the greedy loop and shrink stop at the deadline and the rest becomes flagged leftover.
+  - M1: greedy gains and shrink cut only against selected proxies whose bbox intersects.
+  - M2: Parallel is skipped for H/V pairs, and centre distances only go to sorted neighbours.
+  - Axes less extrusion-compatible than a clean plan are skipped. A row of 20 holes went from 52 s to 7.7 s.
+- **Mediums also done:** M3 (bbox-pruned nearest-face distances in verify), M7 (`body_valid` required for `ok`), M8 (report directory created; JSON goes to stderr if it can't be written), M9 (usage errors exit 1; tolerance and snap are validated).
+
+## Remaining gaps
+- t6_thin_wall: the `Rib` (0.2 mm gap between two pockets) is not a dimension because sketch positions are absolute. Cross-sketch relative dims (H3a) are not done. It now picks the top-entry pocket, which is more natural; before, it matched 0.2 through a side pocket's floor position by coincidence.
+- t6_freeform_bump: honest partial (freeform boss missing).
+- The KindleStand bend is approximated within 0.47 mm (flagged). Runtime is about 85–105 s, of which approximation is about 35 s.
+- Unequal-distance chamfers, variable fillets and fillets on non-axis-aligned edges are not recognised (they stay in the target). Not done: M4–M6, M10–M15 and the Lows.

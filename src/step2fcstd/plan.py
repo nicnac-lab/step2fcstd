@@ -22,9 +22,13 @@ class PlannedFeature:
         self.over_lo = self.over_hi = False
         self.entry = "lo"
         self.name = None
+        self.rev = None
+        self._solid = None
 
     def shape(self):
         from .geom import prism
+        if self._solid is not None:
+            return self._solid
         return fuse_all([prism(f, self.axis, c, self.lo, self.hi) for f, c in self.regions])
 
     def __repr__(self):
@@ -93,14 +97,24 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         P.ok = False
         P.notes.append(f"envelope fuse failed: {e}")
         return P
+    residual_features(P, T, E, pads, tol, overcut, log)
+    P.time = time.time() - t0
+    return P
+
+
+def residual_features(P, T, E, base_feats, tol, overcut=1.0, log=None):
+    """Cover (stock - target) with pockets and (target - stock) with bosses; fills P.features."""
+    fit_tol = 0.5 * tol
+    pads = base_feats
     bb = T.BoundBox
     bb.add(E.BoundBox)
     margin = max(5.0, 2 * overcut)
     bigbox = big_box(bb, margin)
     try:
-        air = bigbox.cut(T.fuse(E))
+        te = T.fuse(E)
+        air = bigbox.cut(te)
     except Exception:
-        air = None
+        te, air = None, None
     minus = E.cut(T)
     plus = T.cut(E)
     vol_eps = max(1e-5, 1e-7 * T.Volume)
@@ -113,7 +127,7 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         P.leftover += [(s, "add", "material not reproduced") for s in r.leftover]
     mcomps = [c for c in minus.Solids if c.Volume > vol_eps]
     if mcomps:
-        r = cover(mcomps, "cut", T, air if air is not None else bigbox.cut(E), air, tol, overcut, log)
+        r = cover(mcomps, "cut", T, air if air is not None else bigbox.cut(E), air, tol, overcut, log, te=te)
         cuts += r.prisms
         P.notes += r.notes
         P.leftover += [(s, "cut", "material not removed") for s in r.leftover]
@@ -161,8 +175,6 @@ def plan_axis(T, axis, tol, overcut=1.0, log=None):
         else:
             f.entry = "lo"
     P.features = feats
-    P.time = time.time() - t0
-    return P
 
 
 def axis_order(T):

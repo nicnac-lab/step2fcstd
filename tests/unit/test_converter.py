@@ -189,3 +189,74 @@ def test_snap_reported():
     check_ok(rep, code, 1, vol_tol=1e-4)
     assert rep.get("snapped")
     assert any(v == 40.0 for v in rep["dims"].values())
+
+
+# ------------------------------------------------------------------ phase 2
+def test_small_hole_no_crash():
+    # review H1: OCC offset of small circle faces used to segfault
+    s = Part.makeBox(50, 40, 6).cut(Part.makeCylinder(1.0, 6, V(10, 10, 0)))
+    rep, code, out = run(s, "d2hole")
+    check_ok(rep, code, 2)
+
+
+def test_top_edge_fillet_feature():
+    b = Part.makeBox(60, 40, 15)
+    s = b.makeFillet(2, [e for e in b.Edges if abs(e.BoundBox.ZMin - 15) < 1e-9 and abs(e.BoundBox.ZMax - 15) < 1e-9])
+    rep, code, out = run(s, "topfillet")
+    check_ok(rep, code)
+    assert any(f["type"] == "Fillet" for f in rep["features"])
+    assert any(abs(v - 2) < 1e-9 for k, v in rep["dims"].items() if k.startswith("Fillet"))
+    reopen_check(out)
+
+
+def test_chamfer_feature():
+    b = Part.makeBox(50, 40, 20)
+    s = b.makeChamfer(2, [e for e in b.Edges if abs(e.BoundBox.ZMin - 20) < 1e-9 and abs(e.BoundBox.ZMax - 20) < 1e-9])
+    rep, code, out = run(s, "chamfer")
+    check_ok(rep, code)
+    assert any(f["type"] == "Chamfer" for f in rep["features"])
+    reopen_check(out)
+
+
+def test_turned_part_revolution():
+    s = Part.makeCylinder(10, 20).fuse(Part.makeCylinder(6, 30, V(0, 0, 20))).removeSplitter()
+    rep, code, out = run(s, "turned")
+    check_ok(rep, code, 1)
+    assert rep["features"][0]["type"] == "Revolution"
+    vals = list(rep["dims"].values())
+    assert any(abs(v - 10) < 1e-9 for v in vals) and any(abs(v - 6) < 1e-9 for v in vals)
+    reopen_check(out)
+
+
+def test_sketch_health_flags_redundancy():
+    # review H2: FullyConstrained stays True for redundant sketches; sketch_health must not
+    import Sketcher
+    from step2fcstd.build import sketch_health
+    doc = App.newDocument("health")
+    sk = doc.addObject("Sketcher::SketchObject", "S")
+    g = sk.addGeometry(Part.LineSegment(V(0, 0, 0), V(10, 0, 0)))
+    sk.addConstraint(Sketcher.Constraint("Horizontal", g))
+    sk.addConstraint(Sketcher.Constraint("DistanceY", g, 1, g, 2, 0.0))
+    info = sketch_health(sk)
+    assert info["fully_constrained"] is False and info.get("problems")
+    App.closeDocument(doc.Name)
+
+
+def test_cli_exit_codes(tmp_path=None):
+    import json
+    import subprocess
+    d = tempfile.mkdtemp(prefix="s2f_cli_")
+    stp = os.path.join(d, "b.step")
+    Part.makeBox(10, 10, 10).exportStep(stp)
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.path.join(HERE, "..", "..", "src")
+    py = sys.executable
+    r = subprocess.run([py, "-m", "step2fcstd", stp, "-o", os.path.join(d, "o.FCStd"), "--quiet",
+                        "--report", os.path.join(d, "sub", "r.json")], env=env)
+    assert r.returncode == 0
+    assert json.load(open(os.path.join(d, "sub", "r.json")))["status"] == "ok"
+    r = subprocess.run([py, "-m", "step2fcstd", stp], env=env, capture_output=True)
+    assert r.returncode == 1           # usage error is not "partial"
+    r = subprocess.run([py, "-m", "step2fcstd", stp, "-o", os.path.join(d, "x.FCStd"), "--tolerance", "-1"],
+                       env=env, capture_output=True)
+    assert r.returncode == 1

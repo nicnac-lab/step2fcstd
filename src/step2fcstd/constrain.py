@@ -26,7 +26,9 @@ class SketchResult:
 
 
 class SketchBuilder:
-    def __init__(self, sk, dims, prefix, axis, tol_ang=1e-7):
+    def __init__(self, sk, dims, prefix, axis, tol_ang=1e-7, revolve_axis=None):
+        self.revolve_axis = revolve_axis   # 'H_Axis' / 'V_Axis' for turned half-profiles
+        self.sym_axes = set()
         self.sk, self.dims, self.prefix, self.axis = sk, dims, prefix, axis
         self.ua, self.va = FRAME_UV_AXES[axis]
         self.geo = []           # (seg, gid, start_pos, end_pos)
@@ -143,6 +145,7 @@ class SketchBuilder:
                     if math.hypot(m[0] - x2[0], m[1] - x2[1]) < tol:
                         if self.try_add(C("Symmetric", g1, p1, g2, p2, axis_id)) is not None:
                             used.add((axis_id, i)); used.add((axis_id, j))
+                            self.sym_axes.add("V" if axis_id == V_AXIS else "H")
                         break
 
     def _orientation(self):
@@ -182,6 +185,8 @@ class SketchBuilder:
             for j in range(i + 1, len(lines)):
                 g, d, f1 = lines[i]
                 h, e, f2 = lines[j]
+                if (abs(d[0]) < 1e-9 or abs(d[1]) < 1e-9) and (abs(e[0]) < 1e-9 or abs(e[1]) < 1e-9):
+                    continue    # both already horizontal / vertical
                 cr = abs(d[0] * e[1] - d[1] * e[0])
                 if cr < (1e-4 if (f1 or f2) else 1e-7):
                     self.try_add(C("Parallel", g, h))
@@ -225,6 +230,10 @@ class SketchBuilder:
                     return
                 self.add_dim(C("Radius" if k == "arc" else "Diameter", g, r if k == "arc" else 2 * r),
                              f"{p}R", r if k == "arc" else 2 * r, "radius")
+        if self.revolve_axis:
+            self._turned_dims()
+            if self.dof == 0:
+                return
         verts = [q for q in self.points if q[3] == "vertex"]
         bb = self.bbox
         # overall extents
@@ -248,8 +257,16 @@ class SketchBuilder:
                 seen.add((g, pos))
                 cents.append((g, pos, xy))
         nc = 0
+        # only neighbouring centres (sorted along each sketch axis) - not all O(n^2) pairs
+        pairs = set()
+        for k in (0, 1):
+            order = sorted(range(len(cents)), key=lambda i: (cents[i][2][k], cents[i][2][1 - k]))
+            for a_, b_ in zip(order[:-1], order[1:]):
+                pairs.add((min(a_, b_), max(a_, b_)))
         for i in range(len(cents)):
             for j in range(i + 1, len(cents)):
+                if (i, j) not in pairs:
+                    continue
                 if self.dof == 0:
                     return
                 g1, p1, a = cents[i]
@@ -270,8 +287,17 @@ class SketchBuilder:
                         g1, p1, g2, p2, dy = g2, p2, g1, p1, -dy
                     self.add_dim(C("DistanceY", g1, p1, g2, p2, dy), f"{p}CentreDist{nc}", dy, "centre distance")
         # line lengths (shortest first: thicknesses are what designers dimension)
+        def spans_axis(s):
+            # an edge bisected by a symmetry axis of the sketch is a natural width / height
+            if not self.sym_axes:
+                return False
+            if "V" in self.sym_axes and s.p0[0] * s.p1[0] < 0 and abs(s.p0[0] + s.p1[0]) < 1e-6:
+                return True
+            if "H" in self.sym_axes and s.p0[1] * s.p1[1] < 0 and abs(s.p0[1] + s.p1[1]) < 1e-6:
+                return True
+            return False
         lines = sorted([(s.length(), s, g) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"],
-                       key=lambda t: t[0])
+                       key=lambda t: (0 if spans_axis(t[1]) else 1, t[0]))
         for _, s, g in lines:
             if self.dof == 0:
                 return
@@ -306,6 +332,71 @@ class SketchBuilder:
         self._positions(cand)
         if self.dof and self.dof > 0:
             self._fallback()
+
+    def _turned_dims(self):
+        """Half-profile of a turned part: radius of every axis-parallel line, then the step lengths."""
+        p = self.prefix
+        k = 1 if self.revolve_axis == "H_Axis" else 0      # coordinate measuring the radius
+        lines = [(s, g) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"]
+        par = [(s, g) for s, g in lines if abs(s.p1[k] - s.p0[k]) <= 1e-7 * max(1.0, s.length())]
+        par.sort(key=lambda t: -abs(t[0].p0[k]))
+        n = 0
+        for s, g in par:
+            if self.dof == 0:
+                return
+            r = s.p0[k]
+            if abs(r) < 1e-9:
+                continue
+            n += 1
+            cname = "DistanceY" if k == 1 else "DistanceX"
+            self.add_dim(C(cname, ROOT, 1, g, 1, r), f"{p}Radius{n}", r, "turned radius (distance from axis)")
+        # axial positions of the shoulders (lines perpendicular to the axis)
+        perp = [(s, g) for s, g in lines if abs(s.p1[1 - k] - s.p0[1 - k]) <= 1e-7 * max(1.0, s.length())]
+        perp.sort(key=lambda t: t[0].p0[1 - k])
+        n = 0
+        cname = "DistanceX" if k == 1 else "DistanceY"
+        axis_id = V_AXIS if k == 1 else H_AXIS
+        def rad_between(x0, x1):
+            for s2, g2 in par:
+                lo = min(s2.p0[1 - k], s2.p1[1 - k]); hi = max(s2.p0[1 - k], s2.p1[1 - k])
+                if abs(lo - x0) < 1e-7 and abs(hi - x1) < 1e-7:
+                    return abs(s2.p0[k])
+            return None
+        xs = [t[0].p0[1 - k] for t in perp]
+        for idx, (s, g) in enumerate(perp):
+            if self.dof == 0:
+                return
+            x = s.p0[1 - k]
+            if 0 < idx < len(perp) - 1 and idx >= 2:
+                r_in = rad_between(xs[idx - 1], x)
+                r_l = rad_between(xs[idx - 2], xs[idx - 1])
+                r_r = rad_between(x, xs[idx + 1])
+                if r_in is not None and r_l is not None and r_r is not None and r_in < r_l and r_in < r_r:
+                    # groove: its width relative to the previous shoulder
+                    s0, g0 = perp[idx - 1]
+                    w = x - xs[idx - 1]
+                    if self.add_dim(C(cname, g0, 1, g, 1, w), f"{p}GrooveWidth", w, "groove width") is not None:
+                        continue
+            if abs(x) < 1e-9:
+                self.try_add(C("PointOnObject", g, 1, axis_id))
+                continue
+            n += 1
+            if self.add_dim(C(cname, ROOT, 1, g, 1, x), f"{p}Shoulder{n}", x,
+                            "axial position of a shoulder") is None:
+                n -= 1
+        # chamfers / tapers: their axial leg
+        n = 0
+        for s, g in lines:
+            if self.dof == 0:
+                return
+            da = abs(s.p1[1 - k] - s.p0[1 - k])
+            dr = abs(s.p1[k] - s.p0[k])
+            if da > 1e-7 and dr > 1e-7:
+                a, b = (1, 2) if s.p1[1 - k] >= s.p0[1 - k] else (2, 1)
+                n += 1
+                nm = f"{p}Chamfer{n}" if abs(da - dr) < 1e-7 else f"{p}Taper{n}"
+                if self.add_dim(C(cname, g, a, g, b, da), nm, da, "axial length of a chamfer / taper") is None:
+                    n -= 1
 
     def _positions(self, cand):
         p = self.prefix

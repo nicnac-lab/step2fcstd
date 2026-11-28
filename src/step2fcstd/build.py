@@ -1,6 +1,6 @@
 """Build the FreeCAD document: Dims sheet, Body, sketches and Pad/Pocket features from a Plan."""
 from .fc import App, Part, V
-from .geom import FRAMES, AXVEC, frame_sign, prism, fuse_all
+from .geom import FRAMES, FRAME_UV_AXES, AXVEC, frame_sign, prism, fuse_all
 from .constrain import SketchBuilder
 from .naming import AXIS_EXTENT
 
@@ -20,6 +20,26 @@ class BuildResult:
         self.flagged = []       # dicts
         self.warnings = []
         self.shape = None
+
+
+def sketch_health(sk, problems=()):
+    """Honest sketch status (review H2): FreeCAD 1.1 keeps FullyConstrained True for redundant,
+    conflicting and failed solves, so the solver return code and all problem lists are checked."""
+    problems = list(problems)
+    rc = sk.solve()
+    red, con = list(sk.RedundantConstraints), list(sk.ConflictingConstraints)
+    pred, mal = list(sk.PartiallyRedundantConstraints), list(sk.MalformedConstraints)
+    if rc != 0:
+        problems.append(f"solve() returned {rc}")
+    if red or con or pred or mal:
+        problems.append(f"redundant={red} conflicting={con} partially_redundant={pred} malformed={mal}")
+    if sk.ConstraintCount == 0 or sk.GeometryCount == 0:
+        problems.append("empty sketch")
+    fully = rc == 0 and bool(sk.FullyConstrained) and sk.DoF == 0 and not problems
+    info = {"name": sk.Name, "fully_constrained": fully, "dof": int(sk.DoF), "constraints": int(sk.ConstraintCount)}
+    if problems:
+        info["problems"] = problems
+    return info
 
 
 class Levels:
@@ -92,7 +112,7 @@ class Builder:
                 self.doc.recompute()
 
     def next_name(self, role):
-        base = {"stock": "Pad", "boss": "Boss", "pocket": "Pocket", "hole": "Hole"}[role]
+        base = {"stock": "Pad", "boss": "Boss", "pocket": "Pocket", "hole": "Hole", "revolution": "Revolution", "groove": "Bend"}[role]
         n = self.counters.get(base, 0) + 1
         self.counters[base] = n
         if role == "stock" and n == 1:
@@ -129,7 +149,159 @@ class Builder:
         self.doc.recompute()
 
     # ---------------------------------------------------------- features
+    def add_revolution(self, f):
+        sp = f.rev
+        name = self.next_name("revolution")
+        f.name = name
+        F = sp.frame
+        s = frame_sign(F)
+        new_objs = []
+        sk = self.body.newObject("Sketcher::SketchObject", "Sk" + name)
+        new_objs.append(sk)
+        sk.AttachmentSupport = [(self.planes[FRAMES[F][0]], "")]
+        sk.MapMode = "FlatFace"
+        e_expr, _ = self.level_expr(F, sp.cF, f"{name}{F}", f"{name} sketch plane ({F})")
+        ua, va = FRAME_UV_AXES[F]
+        off = V(0, 0, s * sp.cF)
+        p_expr = self.levels.find(sp.P, sp.cP)
+        if p_expr is None:
+            pa = self.dims.add(f"{name}Axis{sp.P}", sp.cP, f"{name} axis position along {sp.P}")
+            p_expr = f"Dims.{pa}"
+        if sp.P == ua:
+            off.x = sp.cP
+        else:
+            off.y = sp.cP
+        sk.AttachmentOffset = App.Placement(off, App.Rotation())
+        sb = SketchBuilder(sk, self.dims, name, F, revolve_axis=sp.sketch_axis)
+        try:
+            sres = sb.build(f.profiles)
+        except Exception as ex:
+            self._remove(new_objs)
+            return self._fail(f, name, f"sketch construction failed: {ex}")
+        self.flush_dims()
+        sb.bind_expressions(sres)
+        if e_expr != "0":
+            sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr))
+        if p_expr != "0":
+            sk.setExpression(".AttachmentOffset.Base." + ("x" if sp.P == ua else "y"), p_expr)
+        self.doc.recompute()
+        sk_info = sketch_health(sk, sres.problems)
+        feat = self.body.newObject("PartDesign::Revolution", name)
+        new_objs.append(feat)
+        feat.Profile = sk
+        feat.ReferenceAxis = (sk, [sp.sketch_axis])
+        feat.Angle = 360.0
+        self.doc.recompute()
+        tool = f.shape()
+        exp_shape = tool if self.current is None else self.current.fuse(tool)
+        exp_delta = exp_shape.Volume - (self.current.Volume if self.current is not None else 0.0)
+        ok, delta = self._check(feat, self.prev_vol, exp_delta)
+        if not ok:
+            self._remove(new_objs)
+            return self._fail(f, name, f"revolution volume check failed (expected {exp_delta:.4g}, got {delta})")
+        self.current = exp_shape
+        self.prev_vol = feat.Shape.Volume
+        self.res.sketches.append(sk_info)
+        self.res.features.append(FeatureRecord(name, "Revolution", sk.Name, delta, exp_delta, True))
+        self.log(f"  {name}: revolution about {sp.axis} dofs={sk.DoF} cons={sk.ConstraintCount} delta={delta:.4f}")
+        return True
+
+    def add_groove(self, f):
+        """Bend approximation: Groove of a circle about an in-plane construction axis."""
+        import Sketcher
+        Cn = Sketcher.Constraint
+        sp = f.spec
+        name = self.next_name("groove")
+        f.name = name
+        sp.name = name
+        a = AXVEC[sp.axis]
+        d0 = AXVEC[sp.d0_axis] * sp.d0_sign
+        nvec = a.cross(d0)
+        Fn = [k for k in ("X", "Y", "Z") if abs(abs(nvec.dot(AXVEC[k])) - 1) < 1e-9][0]
+        s = frame_sign(Fn)
+        C = sp.centre()
+        cF = {"X": C.x, "Y": C.y, "Z": C.z}[Fn]
+        from .geom import to_local
+        ua, va = FRAME_UV_AXES[Fn]
+        ctr = to_local(C + d0 * sp.R, Fn)
+        c0 = to_local(C, Fn)
+        along_u = (ua == sp.axis)
+        sgn = 1.0 if (to_local(C + a, Fn)[0 if along_u else 1] - c0[0 if along_u else 1]) > 0 else -1.0
+        L = 4.0 * sp.tube_r
+        if along_u:
+            p1 = (c0[0] - sgn * L / 2, c0[1]); p2 = (c0[0] + sgn * L / 2, c0[1])
+        else:
+            p1 = (c0[0], c0[1] - sgn * L / 2); p2 = (c0[0], c0[1] + sgn * L / 2)
+        new_objs = []
+        sk = self.body.newObject("Sketcher::SketchObject", "Sk" + name)
+        new_objs.append(sk)
+        sk.AttachmentSupport = [(self.planes[FRAMES[Fn][0]], "")]
+        sk.MapMode = "FlatFace"
+        e_expr, _ = self.level_expr(Fn, cF, f"{name}{Fn}", f"{name} sketch plane ({Fn})")
+        sk.AttachmentOffset = App.Placement(V(0, 0, s * cF), App.Rotation())
+        gc = sk.addGeometry(Part.Circle(V(ctr[0], ctr[1], 0), V(0, 0, 1), sp.tube_r))
+        gl = sk.addGeometry(Part.LineSegment(V(p1[0], p1[1], 0), V(p2[0], p2[1], 0)), True)
+        cons = []
+        def dim(c, base, val, desc, unit="mm"):
+            i = sk.addConstraint(c)
+            al = self.dims.add(base, val, desc, unit=unit)
+            sk.renameConstraint(i, al)
+            cons.append((al, al))
+        sk.addConstraint(Cn("Horizontal" if along_u else "Vertical", gl))
+        dim(Cn("DistanceX", -1, 1, gc, 3, ctr[0]), f"{name}{ua}", ctr[0], "bend tube start centre")
+        dim(Cn("DistanceY", -1, 1, gc, 3, ctr[1]), f"{name}{va}", ctr[1], "bend tube start centre")
+        dim(Cn("Diameter", gc, 2 * sp.tube_r), f"{name}Dia", 2 * sp.tube_r,
+            "bend tube diameter (0.05 mm per side under the hole)")
+        if along_u:
+            dim(Cn("DistanceY", gc, 3, gl, 1, p1[1] - ctr[1]), f"{name}Radius", p1[1] - ctr[1], "bend centre-line radius (signed)")
+            dim(Cn("DistanceX", -1, 1, gl, 1, p1[0]), f"{name}Axis{ua}", p1[0], "bend axis start")
+            dim(Cn("DistanceX", gl, 1, gl, 2, p2[0] - p1[0]), f"{name}AxisLen", p2[0] - p1[0], "bend axis length")
+        else:
+            dim(Cn("DistanceX", gc, 3, gl, 1, p1[0] - ctr[0]), f"{name}Radius", p1[0] - ctr[0], "bend centre-line radius (signed)")
+            dim(Cn("DistanceY", -1, 1, gl, 1, p1[1]), f"{name}Axis{va}", p1[1], "bend axis start")
+            dim(Cn("DistanceY", gl, 1, gl, 2, p2[1] - p1[1]), f"{name}AxisLen", p2[1] - p1[1], "bend axis length")
+        a_al = self.dims.add(f"{name}Angle", sp.ang_pos, "bend sweep angle", unit="deg")
+        b_al = self.dims.add(f"{name}LeadIn", sp.ang_neg, "bend overlap into the feature it joins", unit="deg")
+        self.flush_dims()
+        for nm, al in cons:
+            sk.setExpression(f"Constraints.{nm}", f"Dims.{al}")
+        if e_expr != "0":
+            sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr))
+        self.doc.recompute()
+        sk_info = sketch_health(sk, [])
+        gr = self.body.newObject("PartDesign::Groove", name)
+        new_objs.append(gr)
+        gr.Profile = sk
+        gr.ReferenceAxis = (sk, ["Axis0"])
+        gr.Type = "TwoAngles"
+        tool = f.shape()
+        exp_shape = self.current.cut(tool)
+        exp_delta = exp_shape.Volume - self.current.Volume
+        ok = False
+        for ea, eb, rev in ((a_al, b_al, False), (b_al, a_al, False), (a_al, b_al, True), (b_al, a_al, True)):
+            gr.setExpression("Angle", f"Dims.{ea}")
+            gr.setExpression("Angle2", f"Dims.{eb}")
+            gr.Reversed = rev
+            self.doc.recompute()
+            ok, delta = self._check(gr, self.prev_vol, exp_delta)
+            if ok:
+                break
+        if not ok:
+            self._remove(new_objs)
+            return self._fail(f, name, f"bend groove volume check failed (expected {exp_delta:.4g})")
+        self.current = exp_shape
+        self.prev_vol = gr.Shape.Volume
+        self.res.sketches.append(sk_info)
+        self.res.features.append(FeatureRecord(name, "Groove", sk.Name, delta, exp_delta, True))
+        sp.applied = True
+        self.log(f"  {name}: bend groove delta={delta:.4f} dofs={sk.DoF}")
+        return True
+
     def add_feature(self, f):
+        if f.ftype == "Revolution":
+            return self.add_revolution(f)
+        if f.ftype == "Groove":
+            return self.add_groove(f)
         axis = f.axis
         name = self.next_name(f.role)
         f.name = name
@@ -159,8 +331,14 @@ class Builder:
             ext = AXIS_EXTENT[axis] if f.role == "stock" else "Height"
             len_alias = self.dims.add(f"{name}{ext}", L, f"{name} pad length along {axis}")
             len_expr = f"Dims.{len_alias}"
-            self.levels.add(axis, far, (f"{e_expr} + " if e_expr != "0" else "") + len_expr
-                            if f.entry == "lo" else f"{e_expr} - {len_expr}")
+            far_level = ((f"{e_expr} + " if e_expr != "0" else "") + len_expr
+                         if f.entry == "lo" else f"{e_expr} - {len_expr}")
+            if f.role == "stock" and e_expr != "0" and self.levels.find(axis, far) is None:
+                # stacked stock: name the overall level too (e.g. total height = BaseHeight + Pad2Height)
+                top = self.dims.add(f"{name}Top{axis}", far, f"{name} top level along {axis}",
+                                    formula=_strip(far_level))
+                far_level = f"Dims.{top}"
+            self.levels.add(axis, far, far_level)
         else:
             formula = None
             if far_expr is not None and (e_expr != "0" or far_expr != "0"):
@@ -178,15 +356,7 @@ class Builder:
         sb.bind_expressions(sres)
         sk.setExpression(".AttachmentOffset.Base.z", e_expr if s > 0 else _neg(e_expr)) if e_expr != "0" else None
         self.doc.recompute()
-        sk.solve()
-        fully = bool(sk.FullyConstrained) and sk.DoF == 0
-        problems = list(sres.problems)
-        if list(sk.RedundantConstraints) or list(sk.ConflictingConstraints) or list(sk.MalformedConstraints):
-            problems.append("redundant/conflicting after binding")
-        sk_info = {"name": sk.Name, "fully_constrained": fully, "dof": int(sk.DoF),
-                   "constraints": int(sk.ConstraintCount)}
-        if problems:
-            sk_info["problems"] = problems
+        sk_info = sketch_health(sk, sres.problems)
         # feature
         ftype = "PartDesign::Pad" if is_pad else "PartDesign::Pocket"
         feat = self.body.newObject(ftype, name)
@@ -310,3 +480,51 @@ def build(plan, T, dims, tol, log=None, name="Model"):
     for f in plan.features:
         b.add_feature(f)
     return b
+
+
+def add_blend(builder, group, T, tol):
+    """Re-apply a fillet / chamfer group as a PartDesign feature. Returns True on success."""
+    from .blends import select_edges
+    b = builder
+    tip = b.body.Tip
+    if tip is None:
+        return False
+    shp = tip.Shape
+    idx = select_edges(shp, T, group, tol)
+    kind = group.kind
+    base = "Fillet" if kind == "fillet" else "Chamfer"
+    n = b.counters.get(base, 0) + 1
+    b.counters[base] = n
+    name = f"{base}{n}"
+    group.name = name
+    if not idx:
+        group.note = "no matching edges found on the built body"
+        b.res.warnings.append(f"{name}: {group.note}")
+        return False
+    edges = [shp.Edges[i] for i in idx]
+    try:
+        exp = shp.makeFillet(group.size, edges) if kind == "fillet" else shp.makeChamfer(group.size, edges)
+        exp_delta = exp.Volume - shp.Volume
+    except Exception as e:
+        group.note = f"OCC {kind} of {len(edges)} edges failed: {e!r}"
+        b.res.warnings.append(f"{name}: {group.note}")
+        return False
+    alias = b.dims.add(f"{name}R" if kind == "fillet" else f"{name}Size", group.size,
+                       f"{kind} {'radius' if kind == 'fillet' else 'distance'}")
+    b.flush_dims()
+    feat = b.body.newObject("PartDesign::Fillet" if kind == "fillet" else "PartDesign::Chamfer", name)
+    feat.Base = (tip, [f"Edge{i + 1}" for i in idx])
+    feat.setExpression("Radius" if kind == "fillet" else "Size", f"Dims.{alias}")
+    b.doc.recompute()
+    ok, delta = b._check(feat, b.prev_vol, exp_delta)
+    if not ok:
+        group.note = f"PartDesign {kind} failed the volume check (expected {exp_delta:.4g}, got {delta})"
+        b.res.warnings.append(f"{name}: {group.note}")
+        b._remove([feat])
+        return False
+    b.current = exp
+    b.prev_vol = feat.Shape.Volume
+    b.res.features.append(FeatureRecord(name, base, None, delta, exp_delta, True))
+    b.log(f"  {name}: {kind} {group.size:.6g} on {len(idx)} edges delta={delta:.4f}")
+    group.applied = True
+    return True

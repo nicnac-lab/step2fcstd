@@ -15,7 +15,7 @@ from .analyze import make_bands, face_roles, merge_values, axis_events
 
 class Prism:
     __slots__ = ("axis", "lo", "hi", "face", "fc", "kind", "source", "over_lo", "over_hi",
-                 "_shape", "events", "_px")
+                 "_shape", "events", "_px", "ext")
 
     def __init__(self, axis, lo, hi, face, fc, kind, source):
         self.axis, self.lo, self.hi, self.face, self.fc = axis, lo, hi, face, fc
@@ -24,6 +24,7 @@ class Prism:
         self._shape = None
         self._px = {}
         self.events = []
+        self.ext = 0
 
     def shape(self):
         if self._shape is None:
@@ -66,17 +67,46 @@ class CoverResult:
 
 
 PROXY = 1e-4
+DEADLINE = None     # absolute time.time() after which covering stops (rest is flagged)
+
+
+def _expired():
+    import time
+    return DEADLINE is not None and time.time() > DEADLINE
+
+
+_OFFSET_CACHE = {}
 
 
 def offset_face(face, d):
+    """Planar face offset by d (grow > 0 / shrink < 0); returns the input face on failure.
+
+    Single-circle faces are rebuilt analytically: OCC's makeOffset2D throws on small circles and a
+    second call after that throw segfaults (review H1). Other faces call OCC at most once per
+    (face, d); failures are cached and never retried."""
+    try:
+        if len(face.Edges) == 1 and face.Edges[0].Curve.__class__.__name__ == "Circle" and not face.Wires[1:]:
+            c = face.Edges[0].Curve
+            r = c.Radius + d
+            if r <= 1e-9:
+                return face
+            return Part.Face(Part.Wire(Part.makeCircle(r, c.Center, c.Axis)))
+    except Exception:
+        return face
+    key = (face.hashCode(), round(d, 12))
+    if key in _OFFSET_CACHE:
+        r = _OFFSET_CACHE[key]
+        return face if r is None else r
+    res = None
     try:
         f = face.makeOffset2D(d, 0, False, False, False)
         fs = f.Faces
         if fs:
-            return fs[0] if len(fs) == 1 else f
+            res = fs[0] if len(fs) == 1 else f
     except Exception:
-        pass
-    return face
+        res = None
+    _OFFSET_CACHE[key] = res
+    return face if res is None else res
 
 
 def offset_prism(face, axis, fc, lo, hi, d):
@@ -112,6 +142,7 @@ class Checker:
         self.T = T
         self.faces = [(f, f.BoundBox) for f in T.Faces]
         self.shrink = max(PROXY, 0.4 * tol)
+        self.end_shrink = None      # None: same as shrink
         self.calls = 0
 
     def ok(self, face, axis, fc, a, b, kind):
@@ -121,10 +152,14 @@ class Checker:
             d = PROXY
         f2 = offset_face(face, -d)
         if f2 is face or f2.Area <= 0:
-            f2 = offset_face(face, -PROXY)
+            f2 = offset_face(face, -PROXY) if d != PROXY else face
             d = PROXY
+            if f2 is face:
+                # no offset available: test the unshrunk slab with a distance margin instead
+                return self._ok_unshrunk(face, axis, fc, a, b, kind)
+        de = d if self.end_shrink is None else min(d, self.end_shrink)
         try:
-            slab = prism(f2, axis, fc, a + d, b - d)
+            slab = prism(f2, axis, fc, a + de, b - de)
         except Exception:
             return False
         sbb = slab.BoundBox
@@ -142,6 +177,34 @@ class Checker:
         pt = pt + AXVEC[axis] * (0.5 * (a + b) - fc)
         inside = self.T.isInside(pt, 1e-7, False)
         return (not inside) if kind == "cut" else inside
+
+
+def _ok_unshrunk_impl(self, face, axis, fc, a, b, kind):
+    d = PROXY
+    try:
+        slab = prism(face, axis, fc, a + d, b - d)
+    except Exception:
+        return False
+    sbb = slab.BoundBox
+    for f, fb in self.faces:
+        if not fb.intersect(sbb):
+            continue
+        try:
+            dd = slab.distToShape(f)
+            # touching along the boundary is fine; reaching into the interior is not
+            if dd[0] <= 1e-9 and f.common(slab).Area > 1e-6:
+                return False
+        except Exception:
+            return False
+    pt = _face_point(face)
+    if pt is None:
+        return False
+    pt = pt + AXVEC[axis] * (0.5 * (a + b) - fc)
+    inside = self.T.isInside(pt, 1e-7, False)
+    return (not inside) if kind == "cut" else inside
+
+
+Checker._ok_unshrunk = _ok_unshrunk_impl
 
 
 def _face_point(face):
@@ -292,6 +355,8 @@ def generate_candidates(C, kind, checker, tol, log=None):
             return False
 
         for b in bands:
+            if _expired():
+                break
             if not b.clean and b.hi - b.lo < 0.1:
                 continue   # thin dirty slivers between freeform extents: not worth a section
             regions = section_faces(C, axis, b.mid)
@@ -360,14 +425,14 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
     which keeps them robust when the target's own booleans are flaky.
     """
     selected = []
-    covered = None          # union of grown proxies of selected prisms
+    sel_px = []             # grown proxies of the selected prisms
     rem = total_vol
     ub = {}
     for p in cands:
         q = _useful(p, mask)
         ub[id(p)] = q.Volume
     pool = [p for p in cands if ub[id(p)] > vol_eps]
-    while pool and rem > vol_eps:
+    while pool and rem > vol_eps and not _expired():
         pool.sort(key=lambda p: -ub[id(p)])
         evals = []
         best_gain = 0.0
@@ -375,11 +440,13 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
             if ub[id(p)] < 0.98 * best_gain:
                 break
             q = _useful(p, mask)
-            if covered is None:
+            qb = q.BoundBox
+            near = [x for x in sel_px if x.BoundBox.intersect(qb)]
+            if not near:
                 g = q.Volume
             else:
                 try:
-                    g = q.cut(covered).Volume
+                    g = q.cut(_union(near)).Volume
                 except Exception:
                     g = 0.0
             ub[id(p)] = g
@@ -388,14 +455,16 @@ def greedy_cover(total_vol, cands, mask, vol_eps, log=None):
         if best_gain <= vol_eps:
             break
         # among near-best gains prefer the prism with the least redundant volume
-        near = [(p.volume, -g, p) for g, p in evals if g >= 0.98 * best_gain]
-        near.sort(key=lambda t: (t[0], t[1]))
-        best = near[0][2]
+        # prefer prisms that open onto the outside (pocket entered from an exterior face, review H3c)
+        near = [(-getattr(p, "ext", 0), p.volume, -g, p) for g, p in evals if g >= 0.98 * best_gain]
+        near.sort(key=lambda t: (t[0], t[1], t[2]))
+        best = near[0][3]
         g = ub[id(best)]
         selected.append(best)
         pool.remove(best)
-        covered = best.proxy(PROXY) if covered is None else _union([covered, best.proxy(PROXY)])
+        sel_px.append(best.proxy(PROXY))
         rem -= g
+    covered = _union(sel_px) if sel_px else None
     return selected, covered
 
 
@@ -404,7 +473,13 @@ def shrink(selected, mask, vol_eps):
     if len(selected) < 2:
         return
     for p in selected:
-        others = _union([q.proxy(PROXY) for q in selected if q is not p])
+        if _expired():
+            return
+        pb = p.shape().BoundBox
+        near = [q.proxy(PROXY) for q in selected if q is not p and q.proxy(PROXY).BoundBox.intersect(pb)]
+        if not near:
+            continue
+        others = _union(near)
         ev = [e for e in p.events if p.lo - 1e-9 <= e <= p.hi + 1e-9]
         if len(ev) < 3:
             continue
@@ -431,13 +506,16 @@ def shrink(selected, mask, vol_eps):
             p.set_range(lo, hi)
 
 
-def set_overcuts(selected, air, overcut, tol):
+def set_overcuts(selected, te, overcut, tol):
+    """An end may overrun by `overcut` if the slab beyond it is outside both stock and target."""
+    chk = Checker(te, tol)
+    chk.shrink = PROXY
     for p in selected:
         if p.kind != "cut":
             continue
         try:
-            p.over_hi = _inside(offset_prism(p.face, p.axis, p.fc, p.hi, p.hi + overcut, -PROXY), air, tol * 0.1)
-            p.over_lo = _inside(offset_prism(p.face, p.axis, p.fc, p.lo - overcut, p.lo, -PROXY), air, tol * 0.1)
+            p.over_hi = chk.ok(p.face, p.axis, p.fc, p.hi, p.hi + overcut, "cut")
+            p.over_lo = chk.ok(p.face, p.axis, p.fc, p.lo - overcut, p.lo, "cut")
         except Exception:
             pass
 
@@ -487,7 +565,7 @@ def leftover_solids(comps, covered, expected_left, tol):
     return out
 
 
-def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None):
+def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None, te=None):
     """Cover residual components with prisms.
 
     allowed: the target solid T (containment is tested against it directly).
@@ -502,10 +580,19 @@ def cover(comps, kind, allowed, mask, air, tol, overcut=1.0, log=None):
     checker = Checker(allowed, tol)
     for C in comps:
         cands += generate_candidates(C, kind, checker, tol, log)
+    if kind == "cut" and te is not None and len(cands) > 1:
+        chk = Checker(te, tol)
+        chk.shrink = PROXY
+        for p in cands:
+            try:
+                p.ext = int(chk.ok(p.face, p.axis, p.fc, p.hi, p.hi + overcut, "cut")) + \
+                    int(chk.ok(p.face, p.axis, p.fc, p.lo - overcut, p.lo, "cut"))
+            except Exception:
+                p.ext = 0
     sel, covered = greedy_cover(total, cands, mask, vol_eps, log)
     shrink(sel, mask, vol_eps)
-    if kind == "cut" and air is not None:
-        set_overcuts(sel, air, overcut, tol)
+    if kind == "cut" and te is not None:
+        set_overcuts(sel, te, overcut, tol)
     res.prisms = sel
     sel_px = _union([p.proxy(PROXY) for p in sel])
     got = 0.0

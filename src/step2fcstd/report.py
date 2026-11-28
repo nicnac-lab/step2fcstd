@@ -29,5 +29,14 @@ def new_report(inp, out, fc_version):
 
 
 def write_report(rep, path):
-    with open(path, "w") as fh:
-        json.dump(_clean(rep), fh, indent=2)
+    import os
+    import sys
+    try:
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with open(path, "w") as fh:
+            json.dump(_clean(rep), fh, indent=2)
+    except OSError as e:
+        print(f"step2fcstd: cannot write report {path}: {e}", file=sys.stderr)
+        json.dump(_clean(rep), sys.stderr, indent=2)
