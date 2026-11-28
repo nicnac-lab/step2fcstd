@@ -1,6 +1,0 @@
-envelope Z: 1 bands -> 1 pads
-  1 candidates
-plan Z: ok=True features=2 leftover=0 score=(0, 0, 2, 5) (0.1s)
-  Base: Pad(stock Z [0.0000,10.0000] regions=1 over=False,False entry=lo) dofs=0 cons=12 delta=12000.0000
-  Hole1: Pocket(hole Z [0.0000,10.0000] regions=1 over=True,True entry=hi) dofs=0 cons=3 delta=-785.3982
-status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=0.92s

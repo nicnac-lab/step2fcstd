@@ -4,3 +4,4 @@ __pycache__/
 *.FCBak
 *.FCStd1
 tests/harness/out/
+tests/harness/results/work/
