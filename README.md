@@ -32,9 +32,10 @@ A hand-written rebuild of one Plasticity part (a Kindle stand). It isn't produce
 | `build_kindlestand.py` | Builds the parametric model (8 features, 25 `Dims` aliases), checks every sketch is fully constrained, saves `KindleStand.FCStd` and `new.brep` |
 | `devcheck.py` | Point-sampled surface distance between `ref.brep` and `new.brep`, both directions |
 | `compare.py` | Volume comparison with booleans (unreliable on coincident faces; kept for reference) |
+| `KindleStand.stp` | The original Plasticity export, used as the test input |
 | `KindleStand.FCStd` | The finished model |
 
-Run from a folder containing `KindleStand.stp` (or set `WORKDIR` to it):
+Run from `proof_of_concept/kindlestand/` (or set `WORKDIR` to a folder containing `KindleStand.stp`):
 
 ```
 freecadcmd import_reference.py
