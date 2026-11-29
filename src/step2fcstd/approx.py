@@ -485,7 +485,9 @@ def approximate(plan: "Plan", T: "Part.Shape", tol: float, max_dev: float = 0.5,
             apx.torus = spec
         try:
             M1 = _model(plan)
-            apx.dev_after = region_deviation(T, M1, sol.BoundBox)
+            box = apx.bbox()    # leftover plus extensions and groove (review N-M8)
+            apx.dev_before = region_deviation(T, M0, box)
+            apx.dev_after = region_deviation(T, M1, box)
             if log:
                 log(f"  with all approximations: {getattr(region_deviation, 'worst', None)}; extended "
                     f"{[(f.axis, round(lo, 3), round(hi, 3), round(f.lo, 3), round(f.hi, 3)) for f, lo, hi in apx.extended]}")
@@ -499,7 +501,9 @@ def approximate(plan: "Plan", T: "Part.Shape", tol: float, max_dev: float = 0.5,
             apx.torus = None
             try:
                 M1 = _model(plan)
-                d2 = region_deviation(T, M1, sol.BoundBox)
+                box = apx.bbox()
+                apx.dev_before = region_deviation(T, M0, box)
+                d2 = region_deviation(T, M1, box)
             except Exception:
                 d2 = None
             if d2 is not None and d2 <= max_dev + 1e-9 and (apx.dev_before is None or d2 < apx.dev_before):

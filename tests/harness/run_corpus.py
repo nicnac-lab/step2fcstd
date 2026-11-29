@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 CORPUS = os.path.join(REPO, 'tests', 'corpus')
-PY = '/opt/fc/bin/python'
+PY = sys.executable  # the FreeCAD-capable interpreter running this script
 TIERS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 STRICT_TIERS = {'T1', 'T2', 'T3', 'T4'}   # must pass; partial counts against the gate
 REPORT_KEYS = ['status', 'volume_ref', 'volume_out', 'max_deviation_mm',

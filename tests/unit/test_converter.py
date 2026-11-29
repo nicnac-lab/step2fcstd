@@ -331,3 +331,81 @@ def test_freecad_finder_honours_env(monkeypatch=None):
             os.environ.pop("FREECAD_LIB", None)
         else:
             os.environ["FREECAD_LIB"] = old
+
+
+# ------------------------------------------------------------------ review 2
+def test_options_reuse_does_not_leak_reference():
+    # review N-M6: a multi-solid input must not leave its reference on a reused Options object
+    opts = Options()
+    d = tempfile.mkdtemp(prefix="s2f_reuse_")
+    two = Part.makeCompound([Part.makeBox(10, 10, 10), Part.makeBox(5, 5, 5, V(30, 0, 0))])
+    convert_shape(prepare_shape(two, []), os.path.join(d, "two.FCStd"), opts, input_label="two")
+    rep, code = convert_shape(prepare_shape(Part.makeBox(20, 10, 10), []), os.path.join(d, "box.FCStd"), opts,
+                              input_label="box")
+    check_ok(rep, code)
+    assert abs(rep["volume_ref"] - 2000) < 1e-6
+
+
+def test_polar_pattern_with_gap_in_the_middle():
+    # review N-M2: a missing hole must not stop pattern recognition, wherever the gap falls
+    import math
+    s = Part.makeCylinder(40, 8)
+    for k in (0, 1, 2, 4, 5, 6):          # 7-hole pitch circle, hole 3 missing
+        a = math.radians(10 + k * 360.0 / 7)
+        s = s.cut(Part.makeCylinder(3, 8, V(28 * math.cos(a), 28 * math.sin(a), 0)))
+    rep, code, out = run(s, "pcd_gap")
+    check_ok(rep, code)
+    assert any(abs(v - 56) < 1e-6 for k, v in rep["dims"].items() if "PCD" in k), rep["dims"]
+    _sweep_ok(out)
+
+
+def test_deviation_records_merge_neighbours():
+    # review N-M4: faces over tolerance become flag records, neighbouring faces share one
+    from step2fcstd.convert import deviation_records
+
+    def face(x0, x1, dev):
+        return {"bbox": [x0, 0, 0, x1, 1, 1], "area": 1.0, "dev": dev}
+    recs = deviation_records([face(0, 1, 0.02), face(10, 11, 0.5), face(1.2, 2, 0.03)], 0.01)
+    assert sorted(r["faces"] for r in recs) == [1, 2]
+    assert all(r["kind"] == "deviation" for r in recs)
+    assert deviation_records([], 0.01) == []
+
+
+def test_child_exit_without_report_is_a_crash(monkeypatch):
+    # review N-M5: exit 1 with no report (FreeCAD's signal handler) must still leave a failed report
+    import json
+    import subprocess
+    from step2fcstd import cli
+    d = tempfile.mkdtemp(prefix="s2f_norep_")
+    out = os.path.join(d, "x.FCStd")
+    monkeypatch.setattr(cli.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1))
+    assert cli.main(["missing.stp", "-o", out, "-q"]) == 1
+    with open(os.path.join(d, "x.report.json")) as fh:
+        rep = json.load(fh)
+    assert rep["status"] == "failed" and any("crash" in w for w in rep["warnings"])
+
+
+def test_slot_tangent_to_stock_edge_gives_output():
+    # review N-H2: a through slot touching the stock edge used to fail with no FCStd
+    s = Part.makeBox(60, 30, 10)
+    slot = Part.makeBox(20, 12, 10, V(6, 9, 0))
+    slot = slot.fuse([Part.makeCylinder(6, 10, V(6, 15, 0)), Part.makeCylinder(6, 10, V(26, 15, 0))])
+    rep, code, out = run(s.cut(slot).removeSplitter(), "slot_tangent")
+    assert code in (0, 2), (rep["status"], rep["warnings"])
+    assert os.path.exists(out)
+    if code == 0:
+        check_ok(rep, code)
+
+
+def test_hole_on_band_mid_plane_stays_editable():
+    # review N-H3: a hole axis on a band mid-plane used to become two bosses and break under edits
+    s = Part.makeBox(30, 50, 30).fuse([Part.makeBox(30, 50, 20, V(30, 0, 0)),
+                                       Part.makeBox(20, 50, 10, V(60, 0, 0))]).removeSplitter()
+    for x, top in ((50, 20), (70, 10)):
+        s = s.cut(Part.makeCylinder(3, top, V(x, 25, 0)))
+    for y in (12, 38):
+        s = s.cut(Part.makeCylinder(2.5, 12, V(30, y, 25), V(-1, 0, 0)))
+    rep, code, out = run(s.removeSplitter(), "three_bands")
+    check_ok(rep, code)
+    assert not [f for f in rep["features"] if f["name"].startswith("Boss")], rep["features"]
+    _sweep_ok(out)

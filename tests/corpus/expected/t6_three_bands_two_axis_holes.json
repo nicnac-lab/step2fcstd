@@ -1,0 +1,98 @@
+{
+  "name": "t6_three_bands_two_axis_holes",
+  "tier": "T6",
+  "description": "Review N-H3: 3 stepped bands, Z holes (one on a band mid-plane) and X holes",
+  "step": "step/t6_three_bands_two_axis_holes.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "stepped",
+      "dims": {
+        "W": 50,
+        "H1": 30,
+        "H2": 20,
+        "H3": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 6
+      },
+      "axis": "Z",
+      "count": 2
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 5,
+        "depth": 12
+      },
+      "axis": "X",
+      "count": 2
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Width",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "H1",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDiaZ",
+      "value": 6.0,
+      "alt": [
+        3.0
+      ]
+    },
+    {
+      "name": "HoleDiaX",
+      "value": 5.0,
+      "alt": [
+        2.5
+      ]
+    },
+    {
+      "name": "HoleDepthX",
+      "value": 12.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 83680.53108549227,
+  "area": 15229.380460547707,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    80.0,
+    50.0,
+    30.0
+  ],
+  "bbox_size": [
+    80.0,
+    50.0,
+    30.0
+  ],
+  "n_faces": 16,
+  "n_edges": 36,
+  "faces_by_type": {
+    "Cylinder": 4,
+    "Plane": 12
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 83680.53108549227
+}

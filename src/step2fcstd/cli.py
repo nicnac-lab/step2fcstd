@@ -12,6 +12,8 @@ import logging
 import os
 import subprocess
 import sys
+import threading
+import time
 from typing import List, Optional
 
 from . import __version__
@@ -77,6 +79,7 @@ def _out_path(p: str) -> str:
 def _guarded(argv: List[str], args) -> int:
     env = dict(os.environ)
     env["STEP2FCSTD_CHILD"] = "1"
+    env["STEP2FCSTD_PARENT"] = str(os.getpid())
     out = _out_path(args.output)
     rep_path = args.report or (os.path.splitext(out)[0] + ".report.json")
     if os.path.exists(rep_path):
@@ -89,18 +92,49 @@ def _guarded(argv: List[str], args) -> int:
     except OSError as e:
         rc = -1
         log.error("could not start the converter process: %s", e)
-    if rc in (0, 1, 2):
+    # a native crash can surface as a normal exit code (FreeCAD's signal handler exits 1),
+    # so a "normal" exit only counts when the child also wrote its report (review N-M5)
+    if rc in (0, 1, 2) and os.path.exists(rep_path):
         return rc
     try:
         from .report import new_report, write_report
         rep = new_report(args.input, out, "")
         rep["status"] = "failed"
-        rep["warnings"].append(f"converter process died with exit code {rc} (native crash)")
+        rep["warnings"].append(f"converter process exited with code {rc} without a usable report "
+                               f"(native crash, or the report could not be written)")
         write_report(rep, rep_path)
     except Exception:
         pass
-    log.error("step2fcstd: converter crashed (exit %s)", rc)
+    log.error("step2fcstd: converter crashed or wrote no report (exit %s)", rc)
     return 1
+
+
+def _exit_with_parent() -> None:
+    """In the guarded child: exit as soon as the parent dies, so that a caller who kills the CLI (for
+    example on a timeout) does not leave the converter running (review N-M5)."""
+    pid = int(os.environ.get("STEP2FCSTD_PARENT") or 0)
+    if not pid:
+        return
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        handle = k32.OpenProcess(0x00100000, False, pid)      # SYNCHRONIZE
+        if not handle:
+            return
+
+        def wait():
+            if k32.WaitForSingleObject(handle, 0xFFFFFFFF) == 0:
+                os._exit(1)
+    else:
+        def wait():
+            while os.getppid() == pid:
+                time.sleep(0.5)
+            os._exit(1)
+    threading.Thread(target=wait, daemon=True).start()
 
 
 def write_dims_csv(rep: dict, path: str) -> None:
@@ -129,6 +163,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     _setup_logging(args)
     if not args.no_guard and not os.environ.get("STEP2FCSTD_CHILD"):
         return _guarded(argv, args)
+    if os.environ.get("STEP2FCSTD_CHILD"):
+        _exit_with_parent()
     out = _out_path(args.output)
     try:
         from .fc import quiet_console

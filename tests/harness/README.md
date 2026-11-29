@@ -1,11 +1,11 @@
 # step2fcstd test corpus and harness
 
-Everything runs under the FreeCAD 1.1.3 interpreter, `/opt/fc/bin/python`, from the repo root.
+Everything runs from the repo root under a Python that can import FreeCAD 1.1. The commands below show the original Linux path, `/opt/fc/bin/python`; on Windows use `"C:\Program Files\FreeCAD 1.1\bin\python.exe"`. The harness runs the converter with the same interpreter it was started with.
 
 ## 1. Regenerate the corpus
 
 ```
-/opt/fc/bin/python tests/corpus/generate.py              # all 68 parts (T1-T7), a few seconds
+/opt/fc/bin/python tests/corpus/generate.py              # all 70 parts (T1-T7), a few seconds
 /opt/fc/bin/python tests/corpus/generate.py --tier T2     # or --only t2_blind_hole,t3_link
 ```
 
@@ -28,7 +28,7 @@ The ground truth for each part lives in `expected/<name>.json`:
 | T3 | 9 | L, T, U extrusions, rounded plate, mixed-radius plate, 2 and 3 step blocks, polygon with angled notch, tangent-arc link |
 | T4 | 8 | boss + 4-hole rect pattern, boss + 6-hole PCD, pocket with 3D floor fillet, chamfered top, filleted top + rounded corners, extruded along X, extruded along Y, pockets from the sides |
 | T5 | 6 | stepped shaft (Z) with groove, shaft along X with chamfers, revolved flange + bolt circle, plate rotated 30° about Z, block tilted 15° about X, mirror-symmetric plate with hole row |
-| T6 | 8 | 3 touching solids, 2 coplanar touching solids, hole tangent to a wall, boss tangent to a wall, coplanar cutters, BSpline freeform bump, 0.2 mm rib/floor, KindleStand |
+| T6 | 10 | review probes (slot tangent to a wall, hole axis on a band mid-plane), 3 touching solids, 2 coplanar touching solids, hole tangent to a wall, boss tangent to a wall, coplanar cutters, BSpline freeform bump, 0.2 mm rib/floor, KindleStand |
 | T7 | 27 | fuzz/realistic (`corpus/t7_fuzz.py`). 7 review probes: D2 hole, 0.5 mm part with a D0.1 hole, 1000 mm part, two disjoint solids, edge-touching boxes, inch-unit STEP, coaxial D20/D10 holes. Plus 20 seeded random compositions `t7_rand_NN` (seed 7700+NN) with 2-6 features: rounded corners, stepped band, perimeter fillet/chamfer, pockets (some with rounded corners), obround slots, rect/row/mixed/polar hole patterns including holes of 2 mm or less, counterbores, side pockets and windows. Values are unrounded and the stock sits at random, mostly negative, coordinates. |
 
 ## 2. Run the harness

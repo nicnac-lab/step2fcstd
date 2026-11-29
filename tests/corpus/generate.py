@@ -550,6 +550,27 @@ def _():
     return fuse(box(50, 30, 6), cyl(8, 10, 42, 15, 6))
 
 
+@part('t6_slot_one_end_tangent', 'T6', 'Review N-H2: R6 through slot whose end is tangent to the x=0 wall',
+      [{'type': 'Pad', 'profile': 'rect', 'dims': {'L': 60, 'W': 30, 'H': 10}},
+       {'type': 'Pocket', 'profile': 'obround', 'dims': {'L': 32, 'W': 12}, 'extent': 'through', 'tangent_to': 'x=0'}],
+      [('Length', 60), ('Width', 30), ('Height', 10), ('SlotWidth', 12, [6])])
+def _():
+    return cut(box(60, 30, 10), obround(16, 15, 32, 12, 10))
+
+
+@part('t6_three_bands_two_axis_holes', 'T6',
+      'Review N-H3: 3 stepped bands, Z holes (one on a band mid-plane) and X holes',
+      [{'type': 'Pad', 'profile': 'stepped', 'dims': {'W': 50, 'H1': 30, 'H2': 20, 'H3': 10}},
+       {'type': 'Pocket', 'profile': 'circle', 'dims': {'D': 6}, 'axis': 'Z', 'count': 2},
+       {'type': 'Pocket', 'profile': 'circle', 'dims': {'D': 5, 'depth': 12}, 'axis': 'X', 'count': 2}],
+      [('Width', 50), ('H1', 30), dia('HoleDiaZ', 6), dia('HoleDiaX', 5), ('HoleDepthX', 12)])
+def _():
+    s = fuse(box(30, 50, 30), box(30, 50, 20, 30, 0, 0), box(20, 50, 10, 60, 0, 0))
+    tools = [cyl(3, 20, 50, 25, 0), cyl(3, 10, 70, 25, 0)]
+    tools += [cyl(2.5, 12, 30, y, 25, (-1, 0, 0)) for y in (12, 38)]
+    return cut(s, *tools)
+
+
 @part('t6_coplanar_cutters', 'T6', 'Stepped block; pocket floor coplanar with step face and pocket open on the y=0 wall',
       [{'type': 'Pad', 'profile': 'rect', 'dims': {'L': 50, 'W': 30, 'H': 10}},
        {'type': 'Pad', 'profile': 'rect', 'dims': {'L': 30, 'W': 30, 'H': 10}},

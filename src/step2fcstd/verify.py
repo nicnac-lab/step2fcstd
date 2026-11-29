@@ -136,8 +136,12 @@ def verify(ref: "Part.Shape", out: "Part.Shape", flagged_boxes: list, tol: float
     b = one_way(out, ref, budget, tol)
     res["max_deviation_mm"] = max([x["dev"] for x in a + b] or [0.0])
     pad = max(0.5, 10 * tol)
-    unflag = [x["dev"] for x in a + b if not _in_boxes(x["at"], flagged_boxes, pad)]
-    res["max_deviation_unflagged_mm"] = max(unflag or [0.0])
+    unflag = [x for x in a + b if not _in_boxes(x["at"], flagged_boxes, pad)]
+    res["max_deviation_unflagged_mm"] = max([x["dev"] for x in unflag] or [0.0])
+    res["unflagged_over_tol"] = [{"dev": x["dev"], "area": x["area"],
+                                  "bbox": [x["bbox"].XMin, x["bbox"].YMin, x["bbox"].ZMin,
+                                           x["bbox"].XMax, x["bbox"].YMax, x["bbox"].ZMax]}
+                                 for x in unflag if x["dev"] > tol]
     bad = [x for x in a if x["dev"] > tol]
     res["ref_faces_over_tol"] = len(bad)
     res["ref_faces_over_tol_area"] = sum(x["area"] for x in bad)

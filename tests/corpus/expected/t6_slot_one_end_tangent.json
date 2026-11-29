@@ -1,0 +1,81 @@
+{
+  "name": "t6_slot_one_end_tangent",
+  "tier": "T6",
+  "description": "Review N-H2: R6 through slot whose end is tangent to the x=0 wall",
+  "step": "step/t6_slot_one_end_tangent.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 30,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "obround",
+      "dims": {
+        "L": 32,
+        "W": 12
+      },
+      "extent": "through",
+      "tangent_to": "x=0"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "SlotWidth",
+      "value": 12.0,
+      "alt": [
+        6.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 14469.026644707676,
+  "area": 5470.79644737231,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    30.0,
+    10.0
+  ],
+  "bbox_size": [
+    60.0,
+    30.0,
+    10.0
+  ],
+  "n_faces": 10,
+  "n_edges": 30,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.257160863831284e-16,
+  "built_volume": 14469.026644707674
+}

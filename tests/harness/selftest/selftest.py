@@ -18,7 +18,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 H = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(H, '..', '..'))
-PY = '/opt/fc/bin/python'
+PY = sys.executable  # the FreeCAD-capable interpreter running this script
 RUN = os.path.join(H, 'run_corpus.py')
 
 CASES = [  # mode, part, expected grade, substring expected in reasons

@@ -93,9 +93,10 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
     from .geom import clear_caches
     clear_caches()
     extras = []
+    full_ref = None     # per conversion: never stored on opts, which callers may reuse (review N-M6)
     if len(T.Solids) > 1:
         # review M10: one Body = one solid. Build the largest, keep the others as flagged references
-        opts._full_ref = T
+        full_ref = T
         sols = sorted(T.Solids, key=lambda x: -x.Volume)
         T, extras = sols[0], sols[1:]
         rep["warnings"].append(f"{len(extras)} further disjoint solid(s) not built; kept as reference and flagged")
@@ -165,11 +166,11 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
         return rep, 1
     rep["primary_axis"] = best.axis
     t0 = time.time()
-    out = _build_verify(T, target, groups, best, opts, opts.snap, out_path, log, approx, extras)
+    out = _build_verify(T, target, groups, best, opts, opts.snap, out_path, log, approx, extras, full_ref)
     if opts.snap and out["dims"].snapped and out.get("dev_unflagged", out["dev"]) > tol:
         log(f"snapped model deviates {out['dev']:.4g} mm; rebuilding without snapping")
         _close(out["res"])
-        out2 = _build_verify(T, target, groups, best, opts, None, out_path, log, approx, extras)
+        out2 = _build_verify(T, target, groups, best, opts, None, out_path, log, approx, extras, full_ref)
         out2["fields"]["warnings"] = [f"snapping moved geometry by {out['dev']:.4g} mm (> tolerance); "
                                       f"dims left unsnapped"] + out2["fields"]["warnings"]
         out = out2
@@ -204,6 +205,32 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
     return rep, (0 if good else 2)
 
 
+def deviation_records(faces, tol):
+    """Flag records (kind ``deviation``) for faces over tolerance that no other flag covers: nearby
+    faces are merged into one record (review N-M4: nothing unrecognised may go unreported)."""
+    groups = []
+    pad = max(0.5, 10 * tol)
+    for x in faces:
+        g = {"bbox": list(x["bbox"]), "faces": 1, "area": x["area"], "dev": x["dev"]}
+        merged = True
+        while merged:
+            merged = False
+            for h in groups:
+                a, b = g["bbox"], h["bbox"]
+                if all(a[i] <= b[i + 3] + pad and b[i] <= a[i + 3] + pad for i in range(3)):
+                    g = {"bbox": [min(a[i], b[i]) for i in range(3)] + [max(a[i], b[i]) for i in range(3, 6)],
+                         "faces": g["faces"] + h["faces"], "area": g["area"] + h["area"],
+                         "dev": max(g["dev"], h["dev"])}
+                    groups.remove(h)
+                    merged = True
+                    break
+        groups.append(g)
+    return [{"kind": "deviation", "faces": g["faces"], "area": round(g["area"], 4),
+             "bbox": [round(v, 6) for v in g["bbox"]],
+             "note": f"surfaces differ by up to {g['dev']:.4g} mm (tolerance {tol} mm) and no other record "
+                     f"covers them"} for g in groups]
+
+
 def _close(res):
     try:
         App.closeDocument(res.doc.Name)
@@ -211,7 +238,7 @@ def _close(res):
         pass
 
 
-def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(), extras=()):
+def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(), extras=(), full_ref=None):
     tol = opts.tolerance
     t0 = time.time()
     dims = Dims(snap=snap, max_change=min(snap / 2, tol / 4) if snap else None)
@@ -313,7 +340,7 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
         warnings.append("body has no shape")
         out["failed"] = True
     else:
-        v = verify(getattr(opts, "_full_ref", None) or T, shp, [f["bbox"] for f in flagged], tol, opts.verify_budget)
+        v = verify(full_ref or T, shp, [f["bbox"] for f in flagged], tol, opts.verify_budget)
         fields.update({k: v[k] for k in ("volume_ref", "volume_out", "volume_rel_error", "max_deviation_mm")})
         fields["verification"] = {k: v[k] for k in v if k not in ("volume_ref", "volume_out", "volume_rel_error",
                                                                   "max_deviation_mm")}
@@ -326,6 +353,8 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
             warnings.append(f"body has {nsol} solids")
         out["dev"] = dev
         out["dev_unflagged"] = v.get("max_deviation_unflagged_mm", dev)
+        # appends to fields["flagged"], so these also keep the status from being "ok"
+        flagged += deviation_records(fields["verification"].pop("unflagged_over_tol", []), tol)
         try:
             bs = res.body.Shape      # review N-H3: the Body's own shape, even when every state is clean
             body_valid = (shp.isValid() and not bs.isNull() and bs.isValid() and len(bs.Solids) == 1

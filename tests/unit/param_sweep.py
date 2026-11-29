@@ -3,6 +3,7 @@ that the Body stays one valid solid and every sketch solves.
 
     /opt/fc/bin/python tests/unit/param_sweep.py FILE.FCStd [FILE2 ...] [--factors 0.9,1.1]
 """
+import argparse
 import sys
 
 sys.path.append("/opt/fc/lib")
@@ -53,10 +54,14 @@ def sweep(path, factors=(0.9, 1.1)):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--factors", default="0.9,1.1", help="comma-separated edit factors")
+    a = ap.parse_args()
+    factors = tuple(float(x) for x in a.factors.split(","))
     tot = bad = 0
-    for p in args:
-        n, f = sweep(p)
+    for p in a.files:
+        n, f = sweep(p, factors)
         tot += 1
         bad += bool(f)
         print(f"{p.split('/')[-1]}: {n} aliases, {len(f)} failures {f[:4]}")

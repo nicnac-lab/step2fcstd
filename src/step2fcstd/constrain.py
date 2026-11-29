@@ -271,8 +271,15 @@ class SketchBuilder:
             order = sorted(range(len(gs)), key=ang)
             angs = [ang(i) for i in order]
             steps = [(angs[(i + 1) % len(angs)] - angs[i]) % (2 * math.pi) for i in range(len(angs))]
+            # start after the largest step, so that a gap (missing holes) is the wrap-around step
+            # wherever it lies on the circle (review N-M2)
+            big = max(range(len(steps)), key=lambda i: steps[i])
+            if steps[big] > min(steps) + 1e-6:
+                r = (big + 1) % len(order)
+                order, angs, steps = order[r:] + order[:r], angs[r:] + angs[:r], steps[r:] + steps[:r]
             pitch = steps[0]
-            uniform = all(abs(st - pitch) < 1e-6 for st in steps[:-1])
+            gap = steps[-1] / pitch
+            uniform = all(abs(st - pitch) < 1e-6 for st in steps[:-1]) and abs(gap - round(gap)) < 1e-5
             if not uniform:
                 continue    # any 3 points (or a rectangle of holes) are co-circular: only equal pitch is a pattern
             pc = sk.addGeometry(Part.Circle(V(cx, cy, 0), V(0, 0, 1), R), True)

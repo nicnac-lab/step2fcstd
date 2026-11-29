@@ -37,7 +37,7 @@ Report JSON (`--report`; default `OUTPUT.report.json`):
   "sketches": [{"name": "SkBase", "fully_constrained": true, "dof": 0, "constraints": 11}],
   "features": [{"name": "Pad001", "type": "Pad", "sketch": "SkBase", "volume_delta": 0.0}],
   "dims": {"BaseWidth": 140.0},
-  "flagged": [{"kind": "freeform|unsupported|boolean_failure", "faces": 3, "area": 12.3, "bbox": [0,0,0,1,1,1], "note": "..."}],
+  "flagged": [{"kind": "freeform|unsupported|boolean_failure|deviation", "faces": 3, "area": 12.3, "bbox": [0,0,0,1,1,1], "note": "..."}],
   "timings_s": {"load": 0.0, "recognise": 0.0, "build": 0.0, "verify": 0.0, "total": 0.0},
   "warnings": ["..."]
 }
