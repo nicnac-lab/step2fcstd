@@ -23,14 +23,16 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 5,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   18,
+   18
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -47,6 +49,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.0658141036401503e-14,
+   1.0658141036401503e-14
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -55,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 28.6,
+  "file": 0.4,
+  "geometry": 30.8,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.4
+  "robust": 1.9
  },
  "stage_failures": {},
  "raw": {
@@ -116,7 +122,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 0.4
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -150,8 +156,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 28.2,
-   "_time_s": 28.6
+   "sample_time_s": 30.4,
+   "_time_s": 30.8
   },
   "constraints": {
    "sketches": [
@@ -248,21 +254,29 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pocket1MaxX",
+    "Pocket1MaxY",
+    "Pocket1MinX"
+   ],
+   "crashed": null,
+   "n_tasks": 18,
+   "n_done": 18,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 18,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 1.9
   }
  },
  "name": "35_shell_wall",
- "checker_wall_s": 30.0,
+ "checker_wall_s": 33.8,
  "tool_run": {
   "name": "35_shell_wall",
   "band": "D",

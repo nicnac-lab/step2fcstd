@@ -25,14 +25,16 @@
    "bore_d=8"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   58,
+   58
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -49,6 +51,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   5.372382412468251e-10,
+   5.376388589181269e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -62,11 +68,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['bore_d=8']",
  "stage_times_s": {
-  "file": 0.7,
-  "geometry": 110.2,
-  "constraints": 0.5,
-  "dims": 0.4,
-  "robust": 0.4
+  "file": 0.6,
+  "geometry": 122.9,
+  "constraints": 1.1,
+  "dims": 1.0,
+  "robust": 13.7
  },
  "stage_failures": {},
  "raw": {
@@ -123,7 +129,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.7
+   "_time_s": 0.6
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -157,8 +163,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 109.7,
-   "_time_s": 110.2
+   "sample_time_s": 122.4,
+   "_time_s": 122.9
   },
   "constraints": {
    "sketches": [
@@ -227,7 +233,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.5
+   "_time_s": 1.1
   },
   "dims": {
    "has_dims": true,
@@ -281,24 +287,31 @@
     "bore_d=8 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.4
+   "_time_s": 1.0
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pocket1Depth",
+    "Pocket1X"
+   ],
+   "crashed": null,
+   "n_tasks": 58,
+   "n_done": 58,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 58,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 13.7
   }
  },
  "name": "34_gear_polygon",
- "checker_wall_s": 112.2,
+ "checker_wall_s": 139.4,
  "tool_run": {
   "name": "34_gear_polygon",
   "band": "D",

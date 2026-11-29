@@ -23,14 +23,16 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 7,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   16,
+   16
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -47,6 +49,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   3.000000249535881e-10,
+   3.0000002482342605e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -55,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 41.0,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.3
+  "file": 0.8,
+  "geometry": 78.7,
+  "constraints": 0.6,
+  "dims": 0.6,
+  "robust": 5.3
  },
  "stage_failures": {},
  "raw": {
@@ -116,7 +122,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.8
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -150,8 +156,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 40.6,
-   "_time_s": 41.0
+   "sample_time_s": 78.1,
+   "_time_s": 78.7
   },
   "constraints": {
    "sketches": [
@@ -220,7 +226,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "dims": {
    "has_dims": true,
@@ -244,24 +250,32 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1X",
+    "Hole1Y"
+   ],
+   "crashed": null,
+   "n_tasks": 16,
+   "n_done": 16,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 16,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.3
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 5.3
   }
  },
  "name": "44_unrounded_values",
- "checker_wall_s": 42.4,
+ "checker_wall_s": 86.1,
  "tool_run": {
   "name": "44_unrounded_values",
   "band": "E",

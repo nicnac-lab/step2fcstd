@@ -46,6 +46,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   2.1000090555865873e-10,
+   2.1000090555865873e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -55,10 +59,10 @@
  "one_line": null,
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 13.7,
+  "geometry": 13.2,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.5
+  "robust": 0.6
  },
  "stage_failures": {},
  "raw": {
@@ -140,8 +144,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 13.4,
-   "_time_s": 13.7
+   "sample_time_s": 12.9,
+   "_time_s": 13.2
   },
   "constraints": {
    "sketches": [
@@ -217,11 +221,11 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.5
+   "_time_s": 0.6
   }
  },
  "name": "07_hex_prism",
- "checker_wall_s": 15.2,
+ "checker_wall_s": 14.8,
  "tool_run": {
   "name": "07_hex_prism",
   "band": "A",

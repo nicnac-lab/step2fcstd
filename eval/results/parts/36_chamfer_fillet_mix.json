@@ -144,11 +144,11 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   12,
+   12
   ],
   "robust_truncated": false,
   "dead_aliases": [],
@@ -169,6 +169,10 @@
   "inconsistencies": [],
   "n_flags": 1,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.0355339059322728,
+   1.0355339059322808
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -187,10 +191,10 @@
  "one_line": null,
  "stage_times_s": {
   "file": 0.4,
-  "geometry": 27.7,
+  "geometry": 31.6,
   "constraints": 0.4,
-  "dims": 0.4,
-  "robust": 0.4
+  "dims": 0.6,
+  "robust": 1.9
  },
  "stage_failures": {},
  "raw": {
@@ -532,8 +536,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 27.3,
-   "_time_s": 27.7
+   "sample_time_s": 31.2,
+   "_time_s": 31.6
   },
   "constraints": {
    "sketches": [
@@ -598,24 +602,24 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 0.4
+   "_time_s": 0.6
   },
   "robust": {
    "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "crashed": null,
+   "n_tasks": 12,
+   "n_done": 12,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 12,
+   "robust_ratio": 1.0,
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.4
+   "_time_s": 1.9
   }
  },
  "name": "36_chamfer_fillet_mix",
- "checker_wall_s": 29.4,
+ "checker_wall_s": 34.9,
  "tool_run": {
   "name": "36_chamfer_fillet_mix",
   "band": "D",

@@ -26,14 +26,16 @@
    "pocket[0]=20"
   ],
   "n_truth_dims": 8,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   32,
+   32
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 3,
    "PartDesign::Pad": 1,
@@ -50,6 +52,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   8.70124627534575e-10,
+   8.70124627534575e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -64,10 +70,10 @@
  "one_line": "dims: truth dims missing from Dims: ['length=60', 'pocket[0]=20']",
  "stage_times_s": {
   "file": 0.4,
-  "geometry": 42.0,
+  "geometry": 42.3,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.4
+  "robust": 4.1
  },
  "stage_failures": {},
  "raw": {
@@ -165,8 +171,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 41.7,
-   "_time_s": 42.0
+   "sample_time_s": 41.9,
+   "_time_s": 42.3
   },
   "constraints": {
    "sketches": [
@@ -305,21 +311,32 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1X_2",
+    "Hole1Y",
+    "Hole1Y_2",
+    "Pocket1MaxX",
+    "Pocket1MaxY"
+   ],
+   "crashed": null,
+   "n_tasks": 32,
+   "n_done": 32,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 32,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 4.1
   }
  },
  "name": "37_rot_z_plate",
- "checker_wall_s": 43.4,
+ "checker_wall_s": 47.6,
  "tool_run": {
   "name": "37_rot_z_plate",
   "band": "D",

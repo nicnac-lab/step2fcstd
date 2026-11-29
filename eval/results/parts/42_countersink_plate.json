@@ -147,14 +147,16 @@
    "angle=90"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   20,
+   20
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -171,6 +173,10 @@
   "inconsistencies": [],
   "n_flags": 4,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.590990257669732,
+   1.590990257669732
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -192,11 +198,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 38.5,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.5
+  "file": 0.3,
+  "geometry": 59.2,
+  "constraints": 0.9,
+  "dims": 0.6,
+  "robust": 3.0
  },
  "stage_failures": {},
  "raw": {
@@ -253,7 +259,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.3
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -522,8 +528,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 38.2,
-   "_time_s": 38.5
+   "sample_time_s": 58.8,
+   "_time_s": 59.2
   },
   "constraints": {
    "sketches": [
@@ -592,7 +598,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -626,24 +632,32 @@
     "head_d=9 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1MaxX",
+    "Hole1MaxY"
+   ],
+   "crashed": null,
+   "n_tasks": 20,
+   "n_done": 20,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 20,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.5
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 3.0
   }
  },
  "name": "42_countersink_plate",
- "checker_wall_s": 40.0,
+ "checker_wall_s": 64.1,
  "tool_run": {
   "name": "42_countersink_plate",
   "band": "D",

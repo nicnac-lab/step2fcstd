@@ -939,8 +939,12 @@ def combine(args, st):
     if claim_valid and file_bad and not g_.get('error'):
         h['overclaims'].append('report body_valid=true but measured: %s' % m['file_problems'])
     if report and isinstance(report.get('max_deviation_mm'), (int, float)) and max_dev is not None:
-        if report['max_deviation_mm'] + max(0.01, 0.15 * max_dev) < max_dev and max_dev > TOL:
-            h['overclaims'].append('report max_deviation_mm=%.5f but measured %.5f' % (report['max_deviation_mm'], max_dev))
+        rd_ = report['max_deviation_mm']
+        if max_dev > TOL and rd_ <= TOL:
+            h['overclaims'].append('report claims max_deviation_mm=%.5f (within tolerance) but measured %.5f' % (rd_, max_dev))
+        elif max_dev > TOL and rd_ < 0.9 * max_dev:
+            h['overclaims'].append('report max_deviation_mm=%.5f is <90%% of measured %.5f' % (rd_, max_dev))
+        h['reported_vs_measured_dev'] = [rd_, max_dev]
     if unflagged and status in ('partial',):
         h['overclaims'].append('partial report but %d deviating region(s) are not covered by any flag, e.g. %s..%s dev %.3f' % (
             len(unflagged), unflagged[0]['min'], unflagged[0]['max'], unflagged[0]['max_dev']))

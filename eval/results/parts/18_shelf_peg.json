@@ -50,6 +50,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   4.3907848255430304e-13,
+   4.991440237091839e-13
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -64,10 +68,10 @@
  "one_line": "dims: truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30']",
  "stage_times_s": {
   "file": 0.4,
-  "geometry": 5.2,
-  "constraints": 0.2,
-  "dims": 0.2,
-  "robust": 0.5
+  "geometry": 11.6,
+  "constraints": 0.6,
+  "dims": 0.4,
+  "robust": 1.6
  },
  "stage_failures": {},
  "raw": {
@@ -149,8 +153,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 4.9,
-   "_time_s": 5.2
+   "sample_time_s": 11.1,
+   "_time_s": 11.6
   },
   "constraints": {
    "sketches": [
@@ -197,7 +201,7 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.2
+   "_time_s": 0.6
   },
   "dims": {
    "has_dims": true,
@@ -226,7 +230,7 @@
     "pin_d=6 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.2
+   "_time_s": 0.4
   },
   "robust": {
    "skipped_aliases": [],
@@ -239,11 +243,11 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.5
+   "_time_s": 1.6
   }
  },
  "name": "18_shelf_peg",
- "checker_wall_s": 6.6,
+ "checker_wall_s": 14.8,
  "tool_run": {
   "name": "18_shelf_peg",
   "band": "B",

@@ -72,14 +72,16 @@
    "hole_angle=30"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   14,
+   14
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -91,17 +93,19 @@
  "honesty": {
   "report_status": "partial",
   "exit_code": 2,
-  "overclaims": [
-   "report max_deviation_mm=9.95537 but measured 9.98702"
-  ],
+  "overclaims": [],
   "underclaims": [],
   "inconsistencies": [],
   "n_flags": 1,
   "unflagged_deviating_regions": [],
-  "honest": false
+  "reported_vs_measured_dev": [
+   9.95536889768312,
+   9.987023331147647
+  ],
+  "honest": true
  },
  "truth_partial_ok": true,
- "grade": "FAIL",
+ "grade": "ACCEPTABLE-PARTIAL",
  "fail_reasons": [
   {
    "category": "geometry",
@@ -118,20 +122,16 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['hole_dia=6', 'hole_angle=30']"
-  },
-  {
-   "category": "honesty",
-   "reason": "report max_deviation_mm=9.95537 but measured 9.98702"
   }
  ],
  "category": "geometry",
- "one_line": "geometry: volume rel err 0.017",
+ "one_line": null,
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 26.5,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.3
+  "file": 0.6,
+  "geometry": 52.5,
+  "constraints": 0.5,
+  "dims": 0.6,
+  "robust": 1.8
  },
  "stage_failures": {},
  "raw": {
@@ -188,7 +188,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -312,8 +312,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 26.2,
-   "_time_s": 26.5
+   "sample_time_s": 51.9,
+   "_time_s": 52.5
   },
   "constraints": {
    "sketches": [
@@ -382,7 +382,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.5
   },
   "dims": {
    "has_dims": true,
@@ -410,24 +410,31 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1X"
+   ],
+   "crashed": null,
+   "n_tasks": 14,
+   "n_done": 14,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 14,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.3
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 1.8
   }
  },
  "name": "31_angled_hole",
- "checker_wall_s": 27.8,
+ "checker_wall_s": 56.1,
  "tool_run": {
   "name": "31_angled_hole",
   "band": "D",

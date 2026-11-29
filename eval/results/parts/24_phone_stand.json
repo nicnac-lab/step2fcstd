@@ -26,14 +26,16 @@
    "slot_angle=20"
   ],
   "n_truth_dims": 8,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   26,
+   26
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -50,6 +52,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   2.405444932075595e-11,
+   2.405444932075595e-11
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -63,11 +69,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['slot_w=5', 'slot_angle=20']",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 24.0,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.4
+  "file": 1.1,
+  "geometry": 61.9,
+  "constraints": 1.0,
+  "dims": 0.8,
+  "robust": 3.7
  },
  "stage_failures": {},
  "raw": {
@@ -124,7 +130,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 1.1
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -158,8 +164,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 23.6,
-   "_time_s": 24.0
+   "sample_time_s": 60.9,
+   "_time_s": 61.9
   },
   "constraints": {
    "sketches": [
@@ -228,7 +234,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 1.0
   },
   "dims": {
    "has_dims": true,
@@ -262,24 +268,31 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.8
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1Y"
+   ],
+   "crashed": null,
+   "n_tasks": 26,
+   "n_done": 26,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 26,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 3.7
   }
  },
  "name": "24_phone_stand",
- "checker_wall_s": 25.4,
+ "checker_wall_s": 68.7,
  "tool_run": {
   "name": "24_phone_stand",
   "band": "C",

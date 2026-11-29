@@ -73,38 +73,81 @@ def band_of(name, truth):
 
 
 def issue_groups(vs):
-    """Concrete, reproducible issues, ranked.  Each: (score, text)."""
-    issues = []
-    for name, v in vs.items():
-        if v.get('grade') == 'PASS':
-            continue
+    """Group failures across parts into reproducible issues; returns [(score, category, text)]."""
+    G = collections.OrderedDict()   # key -> dict(sev, cat, title, parts{name:evidence}, how)
+
+    def add(key, sev, cat, title, part, ev, how):
+        g = G.setdefault(key, {'sev': sev, 'cat': cat, 'title': title, 'parts': collections.OrderedDict(), 'how': how})
+        g['parts'][part] = ev
+
+    for name, v in sorted(vs.items()):
         m = v.get('measured') or {}
         h = v.get('honesty') or {}
-        base = '%s (%s): ' % (name, v.get('grade'))
+        raw = v.get('raw') or {}
         for o in h.get('overclaims', []):
-            issues.append((100, 'honesty', base + 'OVERCLAIM - ' + o + ' [measured: bidirectional sampled surface distance, report vs my own sampling]'))
+            add(('hon-over',), 100, 'honesty', 'OVERCLAIM: report/exit says ok or understates deviation, my measurement disagrees', name, o,
+                'bidirectional sampled face-to-surface distance vs report fields status/exit/max_deviation_mm')
         for u in h.get('underclaims', []):
-            issues.append((40, 'honesty', base + 'UNDERCLAIM - ' + u))
-        for i in h.get('inconsistencies', []):
-            issues.append((30, 'honesty', base + 'inconsistency - ' + i))
+            add(('hon-under',), 45, 'honesty', 'UNDERCLAIM: report partial/failed although output measures fine', name, u, 'same measurement, nothing flagged or measured wrong')
+        if v.get('grade') == 'ACCEPTABLE-PARTIAL':
+            continue       # honest flagged partials the truth allows are not defects
+        if v.get('grade') == 'PASS':
+            continue
         for r in v.get('fail_reasons', []):
             c, t = r['category'], r['reason']
             if c == 'honesty':
                 continue
-            sc = {'crash': 90, 'timeout': 85, 'geometry': 80, 'constraints': 70, 'robustness': 60, 'dims': 50}.get(c, 10)
-            extra = ''
-            if c == 'geometry' and m.get('deviating_regions'):
-                rg = m['deviating_regions'][:2]
-                extra = ' regions(bbox, max dev mm, side): ' + '; '.join('%s..%s dev %.3f %s' % (r['min'], r['max'], r['max_dev'], r.get('side')) for r in rg)
-            if c == 'robustness' and m.get('robust_failing'):
-                extra = ' failing edits: ' + ', '.join('%s x%.1f -> %s' % (e['alias'], e['factor'], '|'.join(e['why'])[:90]) for e in m['robust_failing'][:4])
-            if c == 'constraints' and m.get('unhealthy_sketches'):
-                extra = ' sketches: ' + str([(s['name'], 'solve=%s' % s['solve'], 'dof=%s' % s['dof'], 'conflict=%s' % s['conflicting'], 'redundant=%s' % s['redundant']) for s in m['unhealthy_sketches'][:3]])
-            if c == 'dims' and m.get('hardcoded'):
-                extra = ' hard-coded: ' + str(m['hardcoded'][:3])
-            issues.append((sc, c, base + t + extra))
-    issues.sort(key=lambda x: -x[0])
-    return issues
+            if c in ('crash', 'timeout'):
+                add(('crash', c), 90, c, 'tool/checker %s' % c, name, t, 'run_log.json / checker stage status')
+            elif c == 'geometry':
+                rg = (m.get('deviating_regions') or [])[:2]
+                ev = '%s | max dev %s mm, vol err %s; regions: %s' % (
+                    (m.get('file_problems') or [''])[0], fmt(m.get('max_dev')), fmt(m.get('vol_rel_err'), '%.3g'),
+                    '; '.join('%s..%s dev %.2f (%s)' % (x['min'], x['max'], x['max_dev'], x.get('side')) for x in rg))
+                key = ('geom-multisolid',) if 'solids' in ' '.join(m.get('file_problems') or []) else ('geom', 'deviation')
+                title = ('Body ends up with several solids (failed boolean features leave disjoint pieces)' if key[0] == 'geom-multisolid'
+                         else 'Output geometry deviates from STEP')
+                add(key, 80, 'geometry', title, name, ev, 'Body.Shape.Solids count after full recompute; two-way surface sampling')
+                break   # one geometry entry per part
+            elif c == 'constraints':
+                add(('cons',), 70, 'constraints', 'Sketch not solvable / not fully constrained after recompute', name,
+                    str([(x['name'], 'solve=%s' % x['solve'], 'dof=%s' % x['dof'], 'redundant=%s' % x['redundant'], 'conflict=%s' % x['conflicting']) for x in m.get('unhealthy_sketches', [])][:2]),
+                    'sk.solve(), sk.DoF, sk.RedundantConstraints/ConflictingConstraints after touch+recompute')
+            elif c == 'robustness':
+                rf = (raw.get('robust') or {}).get('failing') or m.get('robust_failing') or []
+                kinds = collections.Counter()
+                for e in rf:
+                    w = '|'.join(e['why'])
+                    kinds['sketch' if 'unhealthy' in w else ('solids' if ('solids' in w or 'shell' in w or 'invalid' in w) else 'feature')] += 1
+                dom = kinds.most_common(1)[0][0] if kinds else 'sketch'
+                title = {'sketch': 'Sketch becomes unsolvable (solve<0) when a Dims alias is scaled +/-10%',
+                         'solids': 'Edit splits Body into several solids / internal void / invalid shape (+/-10% edit)',
+                         'feature': 'Fillet/Pocket feature errors out after a +/-10% Dims edit'}[dom]
+                ex = '; '.join('%s x%.1f: %s' % (e['alias'], e['factor'], '|'.join(e['why'])[:70]) for e in rf[:3])
+                add(('rob', dom), 60, 'robustness', title, name, '%d of %d edits fail (%.0f%% robust). %s' % (len(rf), (m.get('robust_done') or [0, 0])[1] or 0, 100 * (m.get('robust_ratio') or 0), ex),
+                    'fresh copy per edit: set Dims cell to x1.1/x0.9, recompute, check objects/solids/shells/sketch solve')
+            elif c == 'dims':
+                soft = (raw.get('dims') or {}).get('soft_half_double') or []
+                miss = m.get('truth_missing') or []
+                if not m.get('has_dims'):
+                    add(('dims', 'nosheet'), 55, 'dims', 'No Dims spreadsheet', name, t, 'object list')
+                elif m.get('hardcoded') or m.get('hardcoded_features'):
+                    add(('dims', 'hard'), 55, 'dims', 'Sketch/feature dimensions without Dims expression', name, str((m.get('hardcoded') or m.get('hardcoded_features'))[:2]), 'ExpressionEngine vs driving constraints')
+                if soft:
+                    add(('dims', 'halfdbl'), 40, 'dims', 'Truth value only present in Dims as half/double (diameters exposed as radii, or coincidence)', name,
+                        'missing %s; Dims has %s' % (miss, list(((raw.get('dims') or {}).get('dims_values') or {}).items())[:5]), 'truth design_dims vs Dims cell values (tol 0.01 mm)')
+                rest = [x for x in miss if not any(x.split('=')[0] == y.split('=')[0] for y in soft)]
+                if rest:
+                    add(('dims', 'absent'), 42, 'dims', 'Truth design dimension not exposed in Dims at all', name,
+                        'missing %s; Dims has %s' % (rest, list(((raw.get('dims') or {}).get('dims_values') or {}).items())[:6]), 'truth design_dims (selected via dims_perfect_conversion_exposes) vs Dims cell values')
+    out = []
+    for k, g in G.items():
+        n = len(g['parts'])
+        ex = '; '.join('%s -> %s' % (p, e) for p, e in list(g['parts'].items())[:3])
+        out.append((g['sev'] * (1 + 0.15 * n), g['cat'], '**%s** - %d part(s): %s. Evidence: %s. Measured by: %s.' % (
+            g['title'], n, ', '.join(g['parts']), ex, g['how'])))
+    out.sort(key=lambda x: -x[0])
+    return out
 
 
 def write_report(vs, truths):

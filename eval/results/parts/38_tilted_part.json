@@ -94,14 +94,1137 @@
    "pocket[1]=10"
   ],
   "n_truth_dims": 8,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.0,
+  "robust_failing": [
+   {
+    "alias": "BaseHeight",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseHeight",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseLength",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseLength",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseWidth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseWidth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_10",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_10",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_11",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_11",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_12",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_12",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-3 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_4",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_4",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_5",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_5",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_6",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_6",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_7",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_7",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_8",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_8",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_9",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseX_9",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_4",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseY_4",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseZ",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "BaseZ",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Overcut",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Overcut",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Depth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Depth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_4",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_4",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_5",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_5",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_6",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_6",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_7",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_7",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_8",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_8",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffY_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket1Width",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Depth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Depth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge1",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge1",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Length",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Length",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2OffX",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2OffX",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2OffY",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2OffY",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Width",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Y",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket2Y",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Depth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Depth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Length",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Length",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_4",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffX_4",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffY",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3OffY",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket3Width",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Depth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Depth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Length",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Length",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_3",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_4",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffX_4",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffY",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4OffY",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   },
+   {
+    "alias": "Pocket4Width",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "3 solids",
+     "sketch SkBase unhealthy (solve=-2 dof=1)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   118,
+   118
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "BaseHeight",
+   "BaseLength",
+   "BaseWidth",
+   "BaseX",
+   "BaseX_10",
+   "BaseX_11",
+   "BaseX_12",
+   "BaseX_2",
+   "BaseX_3",
+   "BaseX_4",
+   "BaseX_5",
+   "BaseX_6",
+   "BaseX_7",
+   "BaseX_8",
+   "BaseX_9",
+   "BaseY",
+   "BaseY_2",
+   "BaseY_3",
+   "BaseY_4",
+   "BaseZ",
+   "Overcut",
+   "Pocket1Depth",
+   "Pocket1Length",
+   "Pocket1OffX",
+   "Pocket1OffX_2",
+   "Pocket1OffX_3",
+   "Pocket1OffX_4",
+   "Pocket1OffX_5",
+   "Pocket1OffX_6",
+   "Pocket1OffX_7",
+   "Pocket1OffX_8",
+   "Pocket1OffY",
+   "Pocket1OffY_2",
+   "Pocket1OffY_3",
+   "Pocket1Width",
+   "Pocket2Depth",
+   "Pocket2Edge1",
+   "Pocket2Edge2",
+   "Pocket2Length",
+   "Pocket2OffX",
+   "Pocket2OffY",
+   "Pocket2Width",
+   "Pocket2Y",
+   "Pocket3Depth",
+   "Pocket3Length",
+   "Pocket3OffX",
+   "Pocket3OffX_2",
+   "Pocket3OffX_3",
+   "Pocket3OffX_4",
+   "Pocket3OffY",
+   "Pocket3Width",
+   "Pocket4Depth",
+   "Pocket4Length",
+   "Pocket4OffX",
+   "Pocket4OffX_2",
+   "Pocket4OffX_3",
+   "Pocket4OffX_4",
+   "Pocket4OffY",
+   "Pocket4Width"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 1,
    "PartDesign::Pad": 1
@@ -117,6 +1240,10 @@
   "inconsistencies": [],
   "n_flags": 16,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   25.02798250668048,
+   25.02798250668048
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -145,16 +1272,20 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['length=50', 'width=30', 'thickness=8', 'hole_d=6', 'pocket[0]=14', 'pocket[1]=10']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 0% (0/118); failing [('BaseHeight', 0.9), ('BaseHeight', 1.1), ('BaseLength', 0.9), ('BaseLength', 1.1), ('BaseWidth', 0.9), ('BaseWidth', 1.1)]"
   }
  ],
  "category": "geometry",
  "one_line": "geometry: file/body: 1 objects in error state; Body has 3 solids",
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 37.2,
+  "geometry": 37.1,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.4
+  "robust": 6.4
  },
  "stage_failures": {},
  "raw": {
@@ -347,8 +1478,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 36.9,
-   "_time_s": 37.2
+   "sample_time_s": 36.8,
+   "_time_s": 37.1
   },
   "constraints": {
    "sketches": [
@@ -517,21 +1648,1233 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "BaseTopZ",
+    "Pocket1X",
+    "Pocket1X_2",
+    "Pocket1X_3",
+    "Pocket1X_4",
+    "Pocket1X_5",
+    "Pocket1X_6",
+    "Pocket1X_7",
+    "Pocket1X_8",
+    "Pocket1Y",
+    "Pocket1Y_2",
+    "Pocket1Y_3",
+    "Pocket2MaxX",
+    "Pocket2X",
+    "Pocket2Y_2",
+    "Pocket3MaxY",
+    "Pocket3MinX",
+    "Pocket3X",
+    "Pocket3X_2",
+    "Pocket3X_3",
+    "Pocket3X_4",
+    "Pocket3Y",
+    "Pocket4MaxX",
+    "Pocket4X",
+    "Pocket4X_2",
+    "Pocket4X_3",
+    "Pocket4X_4",
+    "Pocket4Y"
+   ],
+   "crashed": null,
+   "n_tasks": 118,
+   "n_done": 118,
    "truncated": false,
    "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "robust_ratio": 0.0,
+   "failing": [
+    {
+     "alias": "BaseHeight",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseHeight",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseLength",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseLength",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseWidth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseWidth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_10",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_10",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_11",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_11",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_12",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_12",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-3 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_4",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_4",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_5",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_5",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_6",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_6",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_7",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_7",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_8",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_8",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_9",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseX_9",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_4",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseY_4",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseZ",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "BaseZ",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Overcut",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Overcut",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Depth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Depth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_4",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_4",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_5",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_5",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_6",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_6",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_7",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_7",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_8",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_8",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffY_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket1Width",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Depth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Depth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge1",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge1",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Length",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Length",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2OffX",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2OffX",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2OffY",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2OffY",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Width",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Y",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket2Y",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Depth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Depth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Length",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Length",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_4",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffX_4",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffY",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3OffY",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket3Width",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Depth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Depth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Length",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Length",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_3",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_4",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffX_4",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffY",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4OffY",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    },
+    {
+     "alias": "Pocket4Width",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "3 solids",
+      "sketch SkBase unhealthy (solve=-2 dof=1)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "BaseHeight",
+    "BaseLength",
+    "BaseWidth",
+    "BaseX",
+    "BaseX_10",
+    "BaseX_11",
+    "BaseX_12",
+    "BaseX_2",
+    "BaseX_3",
+    "BaseX_4",
+    "BaseX_5",
+    "BaseX_6",
+    "BaseX_7",
+    "BaseX_8",
+    "BaseX_9",
+    "BaseY",
+    "BaseY_2",
+    "BaseY_3",
+    "BaseY_4",
+    "BaseZ",
+    "Overcut",
+    "Pocket1Depth",
+    "Pocket1Length",
+    "Pocket1OffX",
+    "Pocket1OffX_2",
+    "Pocket1OffX_3",
+    "Pocket1OffX_4",
+    "Pocket1OffX_5",
+    "Pocket1OffX_6",
+    "Pocket1OffX_7",
+    "Pocket1OffX_8",
+    "Pocket1OffY",
+    "Pocket1OffY_2",
+    "Pocket1OffY_3",
+    "Pocket1Width",
+    "Pocket2Depth",
+    "Pocket2Edge1",
+    "Pocket2Edge2",
+    "Pocket2Length",
+    "Pocket2OffX",
+    "Pocket2OffY",
+    "Pocket2Width",
+    "Pocket2Y",
+    "Pocket3Depth",
+    "Pocket3Length",
+    "Pocket3OffX",
+    "Pocket3OffX_2",
+    "Pocket3OffX_3",
+    "Pocket3OffX_4",
+    "Pocket3OffY",
+    "Pocket3Width",
+    "Pocket4Depth",
+    "Pocket4Length",
+    "Pocket4OffX",
+    "Pocket4OffX_2",
+    "Pocket4OffX_3",
+    "Pocket4OffX_4",
+    "Pocket4OffY",
+    "Pocket4Width"
+   ],
+   "dead_aliases": [
+    "BaseHeight",
+    "BaseLength",
+    "BaseWidth",
+    "BaseX",
+    "BaseX_10",
+    "BaseX_11",
+    "BaseX_12",
+    "BaseX_2",
+    "BaseX_3",
+    "BaseX_4",
+    "BaseX_5",
+    "BaseX_6",
+    "BaseX_7",
+    "BaseX_8",
+    "BaseX_9",
+    "BaseY",
+    "BaseY_2",
+    "BaseY_3",
+    "BaseY_4",
+    "BaseZ",
+    "Overcut",
+    "Pocket1Depth",
+    "Pocket1Length",
+    "Pocket1OffX",
+    "Pocket1OffX_2",
+    "Pocket1OffX_3",
+    "Pocket1OffX_4",
+    "Pocket1OffX_5",
+    "Pocket1OffX_6",
+    "Pocket1OffX_7",
+    "Pocket1OffX_8",
+    "Pocket1OffY",
+    "Pocket1OffY_2",
+    "Pocket1OffY_3",
+    "Pocket1Width",
+    "Pocket2Depth",
+    "Pocket2Edge1",
+    "Pocket2Edge2",
+    "Pocket2Length",
+    "Pocket2OffX",
+    "Pocket2OffY",
+    "Pocket2Width",
+    "Pocket2Y",
+    "Pocket3Depth",
+    "Pocket3Length",
+    "Pocket3OffX",
+    "Pocket3OffX_2",
+    "Pocket3OffX_3",
+    "Pocket3OffX_4",
+    "Pocket3OffY",
+    "Pocket3Width",
+    "Pocket4Depth",
+    "Pocket4Length",
+    "Pocket4OffX",
+    "Pocket4OffX_2",
+    "Pocket4OffX_3",
+    "Pocket4OffX_4",
+    "Pocket4OffY",
+    "Pocket4Width"
+   ],
+   "_time_s": 6.4
   }
  },
  "name": "38_tilted_part",
- "checker_wall_s": 38.5,
+ "checker_wall_s": 44.4,
  "tool_run": {
   "name": "38_tilted_part",
   "band": "D",

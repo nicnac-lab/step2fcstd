@@ -26,14 +26,33 @@
    "width=20"
   ],
   "n_truth_dims": 9,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.9285714285714286,
+  "robust_failing": [
+   {
+    "alias": "BaseCentreDist1",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 1 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket1CentreDist2",
+    "factor": 1.1,
+    "why": [
+     "2 solids",
+     "shell count 2 != 1 (internal void?)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   28,
+   28
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 4,
    "PartDesign::Pad": 2,
@@ -50,6 +69,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.6304788408914757e-13,
+   1.70094863414172e-13
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -58,16 +81,20 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['length=60', 'width=20']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 93% (26/28); failing [('BaseCentreDist1', 0.9), ('Pocket1CentreDist2', 1.1)]"
   }
  ],
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['length=60', 'width=20']",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 46.0,
+  "file": 1.8,
+  "geometry": 78.7,
   "constraints": 0.3,
   "dims": 0.4,
-  "robust": 0.5
+  "robust": 4.9
  },
  "stage_failures": {},
  "raw": {
@@ -138,7 +165,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 1.8
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -172,8 +199,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 45.6,
-   "_time_s": 46.0
+   "sample_time_s": 78.0,
+   "_time_s": 78.7
   },
   "constraints": {
    "sketches": [
@@ -332,21 +359,48 @@
    "_time_s": 0.4
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Pad2TopZ",
+    "Pocket1MaxX",
+    "Pocket1X",
+    "TotalHeight"
+   ],
+   "crashed": null,
+   "n_tasks": 28,
+   "n_done": 28,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.5
+   "n_ok": 26,
+   "robust_ratio": 0.9285714285714286,
+   "failing": [
+    {
+     "alias": "BaseCentreDist1",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 1 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket1CentreDist2",
+     "factor": 1.1,
+     "why": [
+      "2 solids",
+      "shell count 2 != 1 (internal void?)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 4.9
   }
  },
  "name": "46_tangent_stadium",
- "checker_wall_s": 47.7,
+ "checker_wall_s": 86.2,
  "tool_run": {
   "name": "46_tangent_stadium",
   "band": "E",

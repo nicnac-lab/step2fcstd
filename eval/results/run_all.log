@@ -17,18 +17,18 @@
 17_fillet_top_block          PASS               
 18_shelf_peg                 FAIL               dims: truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30']
 19_spacer_stepped            FAIL               dims: truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']
-20_enclosure_base            PASS               
+20_enclosure_base            FAIL               robustness: robust ratio 93% (52/56); failing [('BaseHeight', 0.9), ('Pocket1Depth', 1.1), ('Pocket1Length', 0.9), ('Pocket1Z', 0.9)]
 21_enclosure_lid             PASS               
 22_l_bracket                 PASS               
 23_u_bracket                 PASS               
 24_phone_stand               FAIL               dims: truth dims missing from Dims: ['slot_w=5', 'slot_angle=20']
 25_hinge_leaf                FAIL               dims: truth dims missing from Dims: ['knuckle_d=8']
 26_hexnut_trap               FAIL               dims: truth dims missing from Dims: ['nut_af=5.6']
-27_nameplate                 PASS               
+27_nameplate                 FAIL               robustness: robust ratio 89% (32/36); failing [('Pocket1CentreDist1', 0.9), ('Pocket1CentreDist1', 1.1), ('Pocket1CentreDist2', 0.9), ('Pocket1CentreD
 28_organiser_tray            FAIL               dims: truth dims missing from Dims: ['floor=2']
 29_cable_clip                FAIL               dims: truth dims missing from Dims: ['ring_od=14', 'ring_id=10']
 30_wall_hook                 FAIL               geometry: file/body: Body has 3 solids
-31_angled_hole               FAIL               geometry: volume rel err 0.017
+31_angled_hole               ACCEPTABLE-PARTIAL 
 32_tapered_loft              ACCEPTABLE-PARTIAL 
 33_knob_flats                ACCEPTABLE-PARTIAL 
 34_gear_polygon              FAIL               dims: truth dims missing from Dims: ['bore_d=8']
@@ -40,7 +40,7 @@
 40_dome_button               FAIL               dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']
 41_drawer_pull               ACCEPTABLE-PARTIAL 
 42_countersink_plate         ACCEPTABLE-PARTIAL 
-43_compound_touching         FAIL               geometry: max deviation 4.8000 mm in 2 region(s), first [30.0, 0.408, 0.4]..[30.0, 19.592, 9.6]
+43_compound_touching         FAIL               dims: truth dims missing from Dims: ['block[0]=30']
 44_unrounded_values          PASS               
 45_sliver_faces              PASS               
 46_tangent_stadium           FAIL               dims: truth dims missing from Dims: ['length=60', 'width=20']

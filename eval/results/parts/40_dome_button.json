@@ -102,6 +102,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   8.816125517174507e-14,
+   1.603623028495413e-13
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -119,8 +123,8 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 14.8,
+  "file": 0.3,
+  "geometry": 15.3,
   "constraints": 0.3,
   "dims": 0.3,
   "robust": 0.9
@@ -171,7 +175,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.3
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -205,8 +209,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 14.3,
-   "_time_s": 14.8
+   "sample_time_s": 14.9,
+   "_time_s": 15.3
   },
   "constraints": {
    "sketches": [
@@ -356,7 +360,7 @@
   }
  },
  "name": "40_dome_button",
- "checker_wall_s": 16.7,
+ "checker_wall_s": 17.1,
  "tool_run": {
   "name": "40_dome_button",
   "band": "D",

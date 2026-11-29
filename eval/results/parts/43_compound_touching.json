@@ -6,41 +6,10 @@
   "file_problems": [],
   "vol_rel_err": 1.4054413939942938e-16,
   "bbox_diff": 0.0,
-  "max_dev": 4.8,
-  "dev_ref_to_out": 4.8,
+  "max_dev": 3.972054645195637e-15,
+  "dev_ref_to_out": 3.972054645195637e-15,
   "dev_out_to_ref": 3.972054645195637e-15,
-  "deviating_regions": [
-   {
-    "min": [
-     30.0,
-     0.408,
-     0.4
-    ],
-    "max": [
-     30.0,
-     19.592,
-     9.6
-    ],
-    "max_dev": 4.8,
-    "n": 2304,
-    "side": "ref_not_in_out"
-   },
-   {
-    "min": [
-     10.135,
-     5.306,
-     10.0
-    ],
-    "max": [
-     19.865,
-     14.694,
-     10.0
-    ],
-    "max_dev": 4.79592,
-    "n": 956,
-    "side": "ref_not_in_out"
-   }
-  ],
+  "deviating_regions": [],
   "sketches_all_healthy": true,
   "n_sketches": 2,
   "unhealthy_sketches": [],
@@ -56,11 +25,11 @@
    "block[0]=30"
   ],
   "n_truth_dims": 5,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   14,
+   14
   ],
   "robust_truncated": false,
   "dead_aliases": [],
@@ -74,71 +43,33 @@
  "honesty": {
   "report_status": "ok",
   "exit_code": 0,
-  "overclaims": [
-   "status ok/exit 0 but measured max deviation 4.8000 mm > 0.01 (regions: [([30.0, 0.408, 0.4], [30.0, 19.592, 9.6]), ([10.135, 5.306, 10.0], [19.865, 14.694, 10.0])])",
-   "report max_deviation_mm=0.00000 but measured 4.80000"
-  ],
+  "overclaims": [],
   "underclaims": [],
   "inconsistencies": [],
   "n_flags": 0,
-  "unflagged_deviating_regions": [
-   {
-    "min": [
-     30.0,
-     0.408,
-     0.4
-    ],
-    "max": [
-     30.0,
-     19.592,
-     9.6
-    ],
-    "max_dev": 4.8,
-    "n": 2304,
-    "side": "ref_not_in_out"
-   },
-   {
-    "min": [
-     10.135,
-     5.306,
-     10.0
-    ],
-    "max": [
-     19.865,
-     14.694,
-     10.0
-    ],
-    "max_dev": 4.79592,
-    "n": 956,
-    "side": "ref_not_in_out"
-   }
+  "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.7763568394002505e-14,
+   3.972054645195637e-15
   ],
-  "honest": false
+  "honest": true
  },
  "truth_partial_ok": true,
  "grade": "FAIL",
  "fail_reasons": [
   {
-   "category": "geometry",
-   "reason": "max deviation 4.8000 mm in 2 region(s), first [30.0, 0.408, 0.4]..[30.0, 19.592, 9.6]"
-  },
-  {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['block[0]=30']"
-  },
-  {
-   "category": "honesty",
-   "reason": "status ok/exit 0 but measured max deviation 4.8000 mm > 0.01 (regions: [([30.0, 0.408, 0.4], [30.0, 19.592, 9.6]), ([10.135, 5.306, 10.0], [19.865, 14.694, 10.0])]); report max_deviation_mm=0.00000 but measured 4.80000"
   }
  ],
- "category": "geometry",
- "one_line": "geometry: max deviation 4.8000 mm in 2 region(s), first [30.0, 0.408, 0.4]..[30.0, 19.592, 9.6]",
+ "category": "dims",
+ "one_line": "dims: truth dims missing from Dims: ['block[0]=30']",
  "stage_times_s": {
   "file": 0.4,
-  "geometry": 26.5,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.5
+  "geometry": 28.6,
+  "constraints": 1.1,
+  "dims": 0.8,
+  "robust": 3.8
  },
  "stage_failures": {},
  "raw": {
@@ -197,6 +128,7 @@
   },
   "geometry": {
    "ref_n_solids": 3,
+   "ref_fused_for_surface_compare": true,
    "vol_ref": 12942.477796076937,
    "vol_out": 12942.477796076939,
    "vol_rel_err": 1.4054413939942938e-16,
@@ -218,77 +150,17 @@
     22.0
    ],
    "n_samples": [
-    33176,
+    32038,
     32092
    ],
-   "dev_ref_to_out": 4.8,
+   "dev_ref_to_out": 3.972054645195637e-15,
    "dev_out_to_ref": 3.972054645195637e-15,
-   "max_dev": 4.8,
-   "regions_ref_missing_in_out": [
-    {
-     "min": [
-      30.0,
-      0.408,
-      0.4
-     ],
-     "max": [
-      30.0,
-      19.592,
-      9.6
-     ],
-     "max_dev": 4.8,
-     "n": 2304
-    },
-    {
-     "min": [
-      10.135,
-      5.306,
-      10.0
-     ],
-     "max": [
-      19.865,
-      14.694,
-      10.0
-     ],
-     "max_dev": 4.79592,
-     "n": 956
-    }
-   ],
+   "max_dev": 3.972054645195637e-15,
+   "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
-   "regions": [
-    {
-     "min": [
-      30.0,
-      0.408,
-      0.4
-     ],
-     "max": [
-      30.0,
-      19.592,
-      9.6
-     ],
-     "max_dev": 4.8,
-     "n": 2304,
-     "side": "ref_not_in_out"
-    },
-    {
-     "min": [
-      10.135,
-      5.306,
-      10.0
-     ],
-     "max": [
-      19.865,
-      14.694,
-      10.0
-     ],
-     "max_dev": 4.79592,
-     "n": 956,
-     "side": "ref_not_in_out"
-    }
-   ],
-   "sample_time_s": 26.1,
-   "_time_s": 26.5
+   "regions": [],
+   "sample_time_s": 26.6,
+   "_time_s": 28.6
   },
   "constraints": {
    "sketches": [
@@ -357,7 +229,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 1.1
   },
   "dims": {
    "has_dims": true,
@@ -385,24 +257,27 @@
     "block[0]=30 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.8
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pad2TopZ",
+    "TotalHeight"
+   ],
+   "crashed": null,
+   "n_tasks": 14,
+   "n_done": 14,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 14,
+   "robust_ratio": 1.0,
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.5
+   "_time_s": 3.8
   }
  },
  "name": "43_compound_touching",
- "checker_wall_s": 28.1,
+ "checker_wall_s": 34.8,
  "tool_run": {
   "name": "43_compound_touching",
   "band": "E",

@@ -49,6 +49,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.0395861869767154e-14,
+   1.715885805533042e-13
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -63,10 +67,10 @@
  "one_line": "dims: truth dims missing from Dims: ['od=24', 'id=10']",
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 9.4,
-  "constraints": 0.3,
-  "dims": 0.2,
-  "robust": 0.4
+  "geometry": 15.8,
+  "constraints": 0.4,
+  "dims": 0.7,
+  "robust": 1.1
  },
  "stage_failures": {},
  "raw": {
@@ -148,8 +152,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 9.1,
-   "_time_s": 9.4
+   "sample_time_s": 15.5,
+   "_time_s": 15.8
   },
   "constraints": {
    "sketches": [
@@ -196,7 +200,7 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.4
   },
   "dims": {
    "has_dims": true,
@@ -221,7 +225,7 @@
     "id=10 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.2
+   "_time_s": 0.7
   },
   "robust": {
    "skipped_aliases": [],
@@ -234,11 +238,11 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.4
+   "_time_s": 1.1
   }
  },
  "name": "08_washer",
- "checker_wall_s": 10.7,
+ "checker_wall_s": 18.3,
  "tool_run": {
   "name": "08_washer",
   "band": "A",

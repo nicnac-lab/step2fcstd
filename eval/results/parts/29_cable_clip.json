@@ -26,14 +26,34 @@
    "ring_id=10"
   ],
   "n_truth_dims": 7,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.9285714285714286,
+  "robust_failing": [
+   {
+    "alias": "BaseR1",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkBase",
+     "sketch SkBase unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "BaseX_2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkBase",
+     "sketch SkBase unhealthy (solve=-1 dof=0)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   28,
+   28
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Hole1CentreDist1",
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -50,6 +70,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   2.123982767462139e-09,
+   2.1242030464316147e-09
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -58,16 +82,20 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['ring_od=14', 'ring_id=10']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 93% (26/28); failing [('BaseR1', 0.9), ('BaseX_2', 1.1)]"
   }
  ],
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['ring_od=14', 'ring_id=10']",
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 22.1,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.4
+  "geometry": 21.0,
+  "constraints": 0.6,
+  "dims": 0.7,
+  "robust": 7.5
  },
  "stage_failures": {},
  "raw": {
@@ -158,8 +186,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 21.8,
-   "_time_s": 22.1
+   "sample_time_s": 20.6,
+   "_time_s": 21.0
   },
   "constraints": {
    "sketches": [
@@ -228,7 +256,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.6
   },
   "dims": {
    "has_dims": true,
@@ -265,24 +293,51 @@
     "ring_id=10 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.7
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth"
+   ],
+   "crashed": null,
+   "n_tasks": 28,
+   "n_done": 28,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "n_ok": 26,
+   "robust_ratio": 0.9285714285714286,
+   "failing": [
+    {
+     "alias": "BaseR1",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkBase",
+      "sketch SkBase unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "BaseX_2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkBase",
+      "sketch SkBase unhealthy (solve=-1 dof=0)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "BaseR1",
+    "BaseX_2",
+    "Hole1CentreDist1",
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Hole1CentreDist1",
+    "Overcut"
+   ],
+   "_time_s": 7.5
   }
  },
  "name": "29_cable_clip",
- "checker_wall_s": 23.5,
+ "checker_wall_s": 30.1,
  "tool_run": {
   "name": "29_cable_clip",
   "band": "C",

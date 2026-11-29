@@ -86,14 +86,16 @@
    "top_l=34"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   14,
+   14
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 2,
    "PartDesign::Pad": 1,
@@ -110,6 +112,10 @@
   "inconsistencies": [],
   "n_flags": 2,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   2.966809058604956,
+   2.966809058604974
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -131,11 +137,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 26.5,
-  "constraints": 0.3,
+  "file": 0.6,
+  "geometry": 29.4,
+  "constraints": 0.4,
   "dims": 0.3,
-  "robust": 0.3
+  "robust": 0.9
  },
  "stage_failures": {},
  "raw": {
@@ -192,7 +198,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.6
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -345,8 +351,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 26.2,
-   "_time_s": 26.5
+   "sample_time_s": 28.8,
+   "_time_s": 29.4
   },
   "constraints": {
    "sketches": [
@@ -415,7 +421,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 0.4
   },
   "dims": {
    "has_dims": true,
@@ -444,21 +450,28 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "BaseTopX",
+    "Hole1Depth"
+   ],
+   "crashed": null,
+   "n_tasks": 14,
+   "n_done": 14,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 14,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.3
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 0.9
   }
  },
  "name": "32_tapered_loft",
- "checker_wall_s": 27.9,
+ "checker_wall_s": 31.7,
  "tool_run": {
   "name": "32_tapered_loft",
   "band": "D",

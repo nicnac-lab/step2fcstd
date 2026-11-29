@@ -48,6 +48,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.432144669219779e-14,
+   1.7130564986077266e-14
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -61,11 +65,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['diameter=30']",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 15.9,
+  "file": 0.3,
+  "geometry": 14.4,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.5
+  "robust": 0.4
  },
  "stage_failures": {},
  "raw": {
@@ -113,7 +117,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.3
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -147,8 +151,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 15.5,
-   "_time_s": 15.9
+   "sample_time_s": 14.1,
+   "_time_s": 14.4
   },
   "constraints": {
    "sketches": [
@@ -229,11 +233,11 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.5
+   "_time_s": 0.4
   }
  },
  "name": "03_cylinder",
- "checker_wall_s": 17.4,
+ "checker_wall_s": 15.6,
  "tool_run": {
   "name": "03_cylinder",
   "band": "A",

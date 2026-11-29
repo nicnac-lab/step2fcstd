@@ -23,11 +23,11 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 5,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   14,
+   14
   ],
   "robust_truncated": false,
   "dead_aliases": [],
@@ -46,6 +46,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.4210854715202004e-14,
+   7.105427357601002e-15
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -55,10 +59,10 @@
  "one_line": null,
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 23.3,
+  "geometry": 23.8,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.4
+  "robust": 0.9
  },
  "stage_failures": {},
  "raw": {
@@ -147,8 +151,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 23.0,
-   "_time_s": 23.3
+   "sample_time_s": 23.5,
+   "_time_s": 23.8
   },
   "constraints": {
    "sketches": [
@@ -242,21 +246,24 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pad2TopZ",
+    "TotalHeight"
+   ],
+   "crashed": null,
+   "n_tasks": 14,
+   "n_done": 14,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 14,
+   "robust_ratio": 1.0,
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.4
+   "_time_s": 0.9
   }
  },
  "name": "47_coplanar_fuse_unrefined",
- "checker_wall_s": 24.7,
+ "checker_wall_s": 25.7,
  "tool_run": {
   "name": "47_coplanar_fuse_unrefined",
   "band": "E",

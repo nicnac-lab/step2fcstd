@@ -23,14 +23,51 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 9,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.8888888888888888,
+  "robust_failing": [
+   {
+    "alias": "Pocket1CentreDist1",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Pocket1CentreDist1",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Pocket1CentreDist2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Pocket1CentreDist2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   36,
+   36
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut",
+   "Pocket1CentreDist1",
+   "Pocket1CentreDist2"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 3,
    "PartDesign::Pad": 1,
@@ -47,19 +84,28 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   1.4210854715202004e-14,
+   7.105427357601002e-15
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
- "grade": "PASS",
- "fail_reasons": [],
- "category": null,
- "one_line": null,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "robustness",
+   "reason": "robust ratio 89% (32/36); failing [('Pocket1CentreDist1', 0.9), ('Pocket1CentreDist1', 1.1), ('Pocket1CentreDist2', 0.9), ('Pocket1CentreDist2', 1.1)]"
+  }
+ ],
+ "category": "robustness",
+ "one_line": "robustness: robust ratio 89% (32/36); failing [('Pocket1CentreDist1', 0.9), ('Pocket1CentreDist1', 1.1), ('Pocket1CentreDist2', 0.9), ('Pocket1CentreDist2', 1.1)]",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 68.5,
-  "constraints": 0.5,
-  "dims": 0.5,
-  "robust": 0.4
+  "file": 0.8,
+  "geometry": 65.1,
+  "constraints": 0.3,
+  "dims": 0.4,
+  "robust": 6.0
  },
  "stage_failures": {},
  "raw": {
@@ -123,7 +169,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 0.8
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -157,8 +203,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 68.1,
-   "_time_s": 68.5
+   "sample_time_s": 64.4,
+   "_time_s": 65.1
   },
   "constraints": {
    "sketches": [
@@ -250,7 +296,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.5
+   "_time_s": 0.3
   },
   "dims": {
    "has_dims": true,
@@ -289,24 +335,74 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 0.5
+   "_time_s": 0.4
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1Y",
+    "Pocket1MaxX",
+    "Pocket1MaxY",
+    "Pocket1X",
+    "Pocket1X_2",
+    "Pocket1Y",
+    "Pocket1Y_2"
+   ],
+   "crashed": null,
+   "n_tasks": 36,
+   "n_done": 36,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "n_ok": 32,
+   "robust_ratio": 0.8888888888888888,
+   "failing": [
+    {
+     "alias": "Pocket1CentreDist1",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Pocket1CentreDist1",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Pocket1CentreDist2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Pocket1CentreDist2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "Overcut",
+    "Pocket1CentreDist1",
+    "Pocket1CentreDist2"
+   ],
+   "dead_aliases": [
+    "Overcut",
+    "Pocket1CentreDist1",
+    "Pocket1CentreDist2"
+   ],
+   "_time_s": 6.0
   }
  },
  "name": "27_nameplate",
- "checker_wall_s": 70.4,
+ "checker_wall_s": 72.8,
  "tool_run": {
   "name": "27_nameplate",
   "band": "C",

@@ -26,11 +26,28 @@
    "ramp_rise=12"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.9411764705882353,
+  "robust_failing": [
+   {
+    "alias": "Pocket1OffX_2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Pocket1OffX_3",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkPocket1",
+     "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   34,
+   34
   ],
   "robust_truncated": false,
   "dead_aliases": [],
@@ -50,6 +67,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   5.800773188258476e-10,
+   5.800833160421315e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -58,16 +79,20 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['ramp_run=30', 'ramp_rise=12']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 94% (32/34); failing [('Pocket1OffX_2', 0.9), ('Pocket1OffX_3', 1.1)]"
   }
  ],
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['ramp_run=30', 'ramp_rise=12']",
  "stage_times_s": {
   "file": 0.3,
-  "geometry": 23.3,
+  "geometry": 24.3,
   "constraints": 0.3,
   "dims": 0.3,
-  "robust": 0.4
+  "robust": 2.6
  },
  "stage_failures": {},
  "raw": {
@@ -158,8 +183,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 23.1,
-   "_time_s": 23.3
+   "sample_time_s": 24.0,
+   "_time_s": 24.3
   },
   "constraints": {
    "sketches": [
@@ -275,21 +300,48 @@
    "_time_s": 0.3
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pocket1MaxX",
+    "Pocket1MaxZ",
+    "Pocket1MinX",
+    "Pocket1X",
+    "Pocket1X_2",
+    "Pocket1X_3"
+   ],
+   "crashed": null,
+   "n_tasks": 34,
+   "n_done": 34,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
+   "n_ok": 32,
+   "robust_ratio": 0.9411764705882353,
+   "failing": [
+    {
+     "alias": "Pocket1OffX_2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Pocket1OffX_3",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkPocket1",
+      "sketch SkPocket1 unhealthy (solve=-1 dof=0)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "Pocket1OffX_2",
+    "Pocket1OffX_3"
+   ],
    "dead_aliases": [],
-   "_time_s": 0.4
+   "_time_s": 2.6
   }
  },
  "name": "39_ramp_slot",
- "checker_wall_s": 24.7,
+ "checker_wall_s": 27.9,
  "tool_run": {
   "name": "39_ramp_slot",
   "band": "D",

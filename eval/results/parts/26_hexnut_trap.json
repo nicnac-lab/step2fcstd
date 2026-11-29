@@ -25,14 +25,16 @@
    "nut_af=5.6"
   ],
   "n_truth_dims": 6,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   26,
+   26
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 3,
    "PartDesign::Pad": 2,
@@ -49,6 +51,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   4.6200024603650364e-10,
+   4.62579338328373e-10
+  ],
   "honest": true
  },
  "truth_partial_ok": false,
@@ -62,11 +68,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['nut_af=5.6']",
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 29.8,
-  "constraints": 0.4,
-  "dims": 0.3,
-  "robust": 0.4
+  "file": 1.3,
+  "geometry": 53.3,
+  "constraints": 0.5,
+  "dims": 0.5,
+  "robust": 5.0
  },
  "stage_failures": {},
  "raw": {
@@ -130,7 +136,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 1.3
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -164,8 +170,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 29.5,
-   "_time_s": 29.8
+   "sample_time_s": 52.2,
+   "_time_s": 53.3
   },
   "constraints": {
    "sketches": [
@@ -257,7 +263,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.4
+   "_time_s": 0.5
   },
   "dims": {
    "has_dims": true,
@@ -291,24 +297,33 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 0.5
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Hole1Depth",
+    "Hole1X",
+    "Pad2TopZ",
+    "TotalHeight"
+   ],
+   "crashed": null,
+   "n_tasks": 26,
+   "n_done": 26,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 26,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 5.0
   }
  },
  "name": "26_hexnut_trap",
- "checker_wall_s": 31.3,
+ "checker_wall_s": 60.8,
  "tool_run": {
   "name": "26_hexnut_trap",
   "band": "C",

@@ -25,14 +25,88 @@
    "floor=2"
   ],
   "n_truth_dims": 8,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.6875,
+  "robust_failing": [
+   {
+    "alias": "BaseHeight",
+    "factor": 0.9,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "BaseLength",
+    "factor": 0.9,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "BaseWidth",
+    "factor": 0.9,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket1Depth",
+    "factor": 1.1,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 1.1,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 0.9,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket1Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket2Width",
+    "factor": 1.1,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket2Width",
+    "factor": 0.9,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   },
+   {
+    "alias": "Pocket3CentreDist2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: Fillet1"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   32,
+   32
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Pocket1Length",
+   "Pocket2Width"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 4,
    "PartDesign::Pad": 1,
@@ -59,6 +133,10 @@
   "inconsistencies": [],
   "n_flags": 0,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   8.53806982001633e-14,
+   9.237162316478351e-14
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -67,16 +145,20 @@
   {
    "category": "dims",
    "reason": "truth dims missing from Dims: ['floor=2']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 69% (22/32); failing [('BaseHeight', 0.9), ('BaseLength', 0.9), ('BaseWidth', 0.9), ('Pocket1Depth', 1.1), ('Pocket1Length', 0.9), ('Pocket1Length', 1.1)]"
   }
  ],
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['floor=2']",
  "stage_times_s": {
-  "file": 0.8,
-  "geometry": 59.4,
+  "file": 0.9,
+  "geometry": 54.9,
   "constraints": 0.4,
   "dims": 0.4,
-  "robust": 0.5
+  "robust": 8.7
  },
  "stage_failures": {},
  "raw": {
@@ -165,7 +247,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.8
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -199,8 +281,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 58.9,
-   "_time_s": 59.4
+   "sample_time_s": 54.3,
+   "_time_s": 54.9
   },
   "constraints": {
    "sketches": [
@@ -361,21 +443,113 @@
    "_time_s": 0.4
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pocket1MaxX",
+    "Pocket1MaxY",
+    "Pocket1MinX",
+    "Pocket2Depth",
+    "Pocket2MaxX",
+    "Pocket2MinY",
+    "Pocket3Depth",
+    "Pocket3MaxY"
+   ],
+   "crashed": null,
+   "n_tasks": 32,
+   "n_done": 32,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.5
+   "n_ok": 22,
+   "robust_ratio": 0.6875,
+   "failing": [
+    {
+     "alias": "BaseHeight",
+     "factor": 0.9,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "BaseLength",
+     "factor": 0.9,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "BaseWidth",
+     "factor": 0.9,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket1Depth",
+     "factor": 1.1,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 1.1,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 0.9,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket1Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket2Width",
+     "factor": 1.1,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket2Width",
+     "factor": 0.9,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    },
+    {
+     "alias": "Pocket3CentreDist2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: Fillet1"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "BaseHeight",
+    "BaseLength",
+    "BaseWidth",
+    "Pocket1Depth",
+    "Pocket1Length",
+    "Pocket1Width",
+    "Pocket2Width",
+    "Pocket3CentreDist2"
+   ],
+   "dead_aliases": [
+    "Pocket1Length",
+    "Pocket2Width"
+   ],
+   "_time_s": 8.7
   }
  },
  "name": "28_organiser_tray",
- "checker_wall_s": 61.6,
+ "checker_wall_s": 65.3,
  "tool_run": {
   "name": "28_organiser_tray",
   "band": "C",

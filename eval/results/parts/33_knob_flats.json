@@ -58,14 +58,16 @@
    "shaft_d=6"
   ],
   "n_truth_dims": 9,
-  "robust_ratio": null,
+  "robust_ratio": 1.0,
   "robust_failing": [],
   "robust_done": [
-   0,
-   0
+   24,
+   24
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Overcut"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 3,
    "PartDesign::Pad": 2,
@@ -82,6 +84,10 @@
   "inconsistencies": [],
   "n_flags": 12,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   2.429774215794446,
+   2.429774215794447
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -107,11 +113,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 0.5,
-  "geometry": 63.3,
-  "constraints": 0.4,
-  "dims": 0.4,
-  "robust": 0.4
+  "file": 1.2,
+  "geometry": 62.6,
+  "constraints": 0.9,
+  "dims": 0.8,
+  "robust": 8.6
  },
  "stage_failures": {},
  "raw": {
@@ -175,7 +181,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.5
+   "_time_s": 1.2
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -270,8 +276,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 62.8,
-   "_time_s": 63.3
+   "sample_time_s": 61.5,
+   "_time_s": 62.6
   },
   "constraints": {
    "sketches": [
@@ -363,7 +369,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.4
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -403,24 +409,31 @@
     "shaft_d=6 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.4
+   "_time_s": 0.8
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "Pad2TopZ",
+    "TotalHeight"
+   ],
+   "crashed": null,
+   "n_tasks": 24,
+   "n_done": 24,
    "truncated": false,
-   "n_ok": 0,
-   "robust_ratio": null,
+   "n_ok": 24,
+   "robust_ratio": 1.0,
    "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.4
+   "inert_aliases": [
+    "Overcut"
+   ],
+   "dead_aliases": [
+    "Overcut"
+   ],
+   "_time_s": 8.6
   }
  },
  "name": "33_knob_flats",
- "checker_wall_s": 65.1,
+ "checker_wall_s": 74.2,
  "tool_run": {
   "name": "33_knob_flats",
   "band": "D",

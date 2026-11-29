@@ -88,6 +88,38 @@ def build(path, hole=True, drop_height_constraint=False, hardcode_len=False, len
     App.closeDocument(doc.Name)
 
 
+def make_touching(step, fc):
+    """Two boxes stacked face-to-face as a compound (internal shared face) vs one fused 10x10x15 pad."""
+    a = Part.makeBox(10, 10, 10)
+    b = Part.makeBox(10, 10, 5, V(0, 0, 10))
+    Part.Shape.exportStep(Part.makeCompound([a, b]), step)
+    doc = App.newDocument('tc')
+    sh = doc.addObject('Spreadsheet::Sheet', 'Dims')
+    for i, (al, val) in enumerate([('Len', '10 mm'), ('Wid', '10 mm'), ('Hgt', '15 mm')], 1):
+        sh.set('A%d' % i, al); sh.set('B%d' % i, val); sh.setAlias('B%d' % i, al)
+    doc.recompute()
+    body = doc.addObject('PartDesign::Body', 'Body')
+    xy = [f for f in body.Origin.OriginFeatures if f.Role == 'XY_Plane'][0]
+    sk = body.newObject('Sketcher::SketchObject', 'PadSketch')
+    sk.AttachmentSupport = [(xy, '')]; sk.MapMode = 'FlatFace'
+    pts = [V(0, 0, 0), V(10, 0, 0), V(10, 10, 0), V(0, 10, 0)]
+    for i in range(4):
+        sk.addGeometry(Part.LineSegment(pts[i], pts[(i + 1) % 4]))
+    for i in range(4):
+        sk.addConstraint(Sketcher.Constraint('Coincident', i, 2, (i + 1) % 4, 1))
+    for g in (0, 2): sk.addConstraint(Sketcher.Constraint('Horizontal', g))
+    for g in (1, 3): sk.addConstraint(Sketcher.Constraint('Vertical', g))
+    sk.addConstraint(Sketcher.Constraint('Coincident', 0, 1, -1, 1))
+    i = sk.addConstraint(Sketcher.Constraint('DistanceX', 0, 1, 0, 2, 10)); sk.renameConstraint(i, 'SketchLen')
+    j = sk.addConstraint(Sketcher.Constraint('DistanceY', 1, 1, 1, 2, 10)); sk.renameConstraint(j, 'SketchWid')
+    sk.setExpression('Constraints.SketchLen', 'Dims.Len'); sk.setExpression('Constraints.SketchWid', 'Dims.Wid')
+    doc.recompute()
+    pad = body.newObject('PartDesign::Pad', 'Pad'); pad.Profile = sk; pad.Length = 15
+    pad.setExpression('Length', 'Dims.Hgt')
+    doc.recompute()
+    doc.saveAs(fc); App.closeDocument(doc.Name)
+
+
 def run_check(name, step, fc, truth, report, exit_code, extra=()):
     p = subprocess.run([sys.executable, CHK, step, fc, truth, report, '--exit-code', str(exit_code)] + list(extra),
                        capture_output=True, text=True, timeout=700)
@@ -130,6 +162,14 @@ def main():
     case('lying_dim', 'FAIL', {'geometry', 'honesty'}, {'len_value': 20.05}, ok_report, 0)
     case('underclaim', 'FAIL', {'honesty'}, {}, {'status': 'failed', 'flagged': []}, 1)
 
+    # touching compound: internal shared face must not create a false deviation
+    tstep = ROOT + '/touch.stp'; tfc = ROOT + '/touch.FCStd'
+    make_touching(tstep, tfc)
+    json.dump({'design_dims': {'length': 10, 'width': 10, 'height': 15}, 'dims_perfect_conversion_exposes': ['all'],
+               'expected_outcome': 'pass'}, open(ROOT + '/touch.truth.json', 'w'))
+    json.dump(ok_report, open(ROOT + '/touch.report.json', 'w'))
+    cases.append(('touching_compound', 'PASS', None, tstep, tfc, ROOT + '/touch.truth.json', ROOT + '/touch.report.json', 0, None))
+    # overclaim threshold: 0.3 percent off on a real deviation is NOT an overclaim by itself (partial + flagged)
     results = []
     allok = True
     for name, eg, ecat, step, fc, tj, rj, ec, _ in cases:

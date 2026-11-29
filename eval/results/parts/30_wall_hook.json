@@ -71,14 +71,366 @@
   "has_dims": true,
   "truth_missing": [],
   "n_truth_dims": 7,
-  "robust_ratio": null,
-  "robust_failing": [],
+  "robust_ratio": 0.0,
+  "robust_failing": [
+   {
+    "alias": "BaseHeight",
+    "factor": 1.1,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "BaseHeight",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseLength",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseLength",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseWidth",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseWidth",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseX",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "BaseX",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Hole1Dia",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Hole1Dia",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Hole1OffZ",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Hole1OffZ",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Overcut",
+    "factor": 1.1,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Overcut",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pad2Length",
+    "factor": 1.1,
+    "why": [
+     "5 solids",
+     "shell count 5 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pad2Length",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pad2Width",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pad2Width",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pad3Width",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pad3Width",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Depth",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Depth",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Length",
+    "factor": 0.9,
+    "why": [
+     "5 solids",
+     "shell count 5 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket1Width",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Width",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Y",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket1Y",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge1",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge1",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge2",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2Edge2",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2OffY",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2OffY",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2OffZ",
+    "factor": 1.1,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket2OffZ",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2R",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket2R",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket3Edge1",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket3Edge1",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket3Height",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket3Height",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket3R",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket3R",
+    "factor": 0.9,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket4Length",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket4Length",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   },
+   {
+    "alias": "Pocket4R",
+    "factor": 1.1,
+    "why": [
+     "3 solids"
+    ]
+   },
+   {
+    "alias": "Pocket4R",
+    "factor": 0.9,
+    "why": [
+     "2 solids",
+     "shell count 2 != 3 (internal void?)"
+    ]
+   }
+  ],
   "robust_done": [
-   0,
-   0
+   48,
+   48
   ],
   "robust_truncated": false,
-  "dead_aliases": [],
+  "dead_aliases": [
+   "Pocket1Length",
+   "Pocket1Width",
+   "Pocket1Y",
+   "Pocket4Length"
+  ],
   "feature_counts": {
    "Sketcher::SketchObject": 8,
    "PartDesign::Pad": 3,
@@ -112,6 +464,10 @@
   "inconsistencies": [],
   "n_flags": 1,
   "unflagged_deviating_regions": [],
+  "reported_vs_measured_dev": [
+   16.00000000000002,
+   16.00000000000004
+  ],
   "honest": true
  },
  "truth_partial_ok": true,
@@ -132,16 +488,20 @@
   {
    "category": "geometry",
    "reason": "bbox diff 16.0000"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 0% (0/48); failing [('BaseHeight', 0.9), ('BaseHeight', 1.1), ('BaseLength', 0.9), ('BaseLength', 1.1), ('BaseWidth', 0.9), ('BaseWidth', 1.1)]"
   }
  ],
  "category": "geometry",
  "one_line": "geometry: file/body: Body has 3 solids",
  "stage_times_s": {
-  "file": 0.9,
-  "geometry": 39.1,
-  "constraints": 0.5,
-  "dims": 0.4,
-  "robust": 0.5
+  "file": 0.6,
+  "geometry": 53.0,
+  "constraints": 1.2,
+  "dims": 1.2,
+  "robust": 28.4
  },
  "stage_failures": {},
  "raw": {
@@ -260,7 +620,7 @@
     "Body has 3 solids"
    ],
    "ok": false,
-   "_time_s": 0.9
+   "_time_s": 0.6
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -384,8 +744,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 38.4,
-   "_time_s": 39.1
+   "sample_time_s": 52.4,
+   "_time_s": 53.0
   },
   "constraints": {
    "sketches": [
@@ -592,7 +952,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.5
+   "_time_s": 1.2
   },
   "dims": {
    "has_dims": true,
@@ -643,24 +1003,396 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 0.4
+   "_time_s": 1.2
   },
   "robust": {
-   "skipped_aliases": [],
-   "crashed": "worker exit 1",
-   "n_tasks": 0,
-   "n_done": 0,
+   "skipped_aliases": [
+    "BaseTopX",
+    "Hole1Depth",
+    "Hole1Z",
+    "Pad2TopX",
+    "Pad3TopX",
+    "Pocket1MaxY",
+    "Pocket2Depth",
+    "Pocket2MaxZ",
+    "Pocket2Y",
+    "Pocket2Z",
+    "Pocket3Depth",
+    "Pocket4Depth",
+    "Pocket4MaxY",
+    "TotalWidth"
+   ],
+   "crashed": null,
+   "n_tasks": 48,
+   "n_done": 48,
    "truncated": false,
    "n_ok": 0,
-   "robust_ratio": null,
-   "failing": [],
-   "inert_aliases": [],
-   "dead_aliases": [],
-   "_time_s": 0.5
+   "robust_ratio": 0.0,
+   "failing": [
+    {
+     "alias": "BaseHeight",
+     "factor": 1.1,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "BaseHeight",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseLength",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseLength",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseWidth",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseWidth",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseX",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "BaseX",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Hole1Dia",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Hole1Dia",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Hole1OffZ",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Hole1OffZ",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Overcut",
+     "factor": 1.1,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Overcut",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pad2Length",
+     "factor": 1.1,
+     "why": [
+      "5 solids",
+      "shell count 5 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pad2Length",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pad2Width",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pad2Width",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pad3Width",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pad3Width",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Depth",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Depth",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Length",
+     "factor": 0.9,
+     "why": [
+      "5 solids",
+      "shell count 5 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket1Width",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Width",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Y",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket1Y",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge1",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge1",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge2",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2Edge2",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2OffY",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2OffY",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2OffZ",
+     "factor": 1.1,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket2OffZ",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2R",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket2R",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket3Edge1",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket3Edge1",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket3Height",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket3Height",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket3R",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket3R",
+     "factor": 0.9,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket4Length",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket4Length",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    },
+    {
+     "alias": "Pocket4R",
+     "factor": 1.1,
+     "why": [
+      "3 solids"
+     ]
+    },
+    {
+     "alias": "Pocket4R",
+     "factor": 0.9,
+     "why": [
+      "2 solids",
+      "shell count 2 != 3 (internal void?)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "Pocket1Length",
+    "Pocket1Width",
+    "Pocket1Y",
+    "Pocket4Length"
+   ],
+   "dead_aliases": [
+    "Pocket1Length",
+    "Pocket1Width",
+    "Pocket1Y",
+    "Pocket4Length"
+   ],
+   "_time_s": 28.4
   }
  },
  "name": "30_wall_hook",
- "checker_wall_s": 41.6,
+ "checker_wall_s": 84.4,
  "tool_run": {
   "name": "30_wall_hook",
   "band": "C",
