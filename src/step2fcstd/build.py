@@ -483,6 +483,131 @@ class Builder:
         self.log(f"  {name}: {f} dofs={sk.DoF} cons={sk.ConstraintCount} delta={delta:.4f}")
         return True
 
+    def add_angled_hole(self, sol, T):
+        """A leftover cut that is a cylindrical through hole on an axis inclined in one origin plane:
+        a circle sketch on the origin plane closest to square to it, attached with a rotation
+        driven by an angle alias (``<Hole>Angle``) and cut through all. Returns True if it was
+        built and covers the leftover."""
+        import math
+        import Sketcher
+        from .frame import ALIGN
+        Cn = Sketcher.Constraint
+        if self.current is None:
+            return False
+        sb_ = sol.BoundBox
+        world = {"X": V(1, 0, 0), "Y": V(0, 1, 0), "Z": V(0, 0, 1)}
+        cand = []
+        for f in T.Faces:
+            s = f.Surface
+            if s.__class__.__name__ != "Cylinder":
+                continue
+            a = V(s.Axis)
+            a.normalize()
+            if any(abs(a.dot(e)) > ALIGN for e in world.values()):
+                continue
+            fb = f.BoundBox
+            if not fb.intersect(sb_):
+                continue
+            cand.append((f, a, V(s.Center), s.Radius))
+        if not cand:
+            return False
+        # one axis line and radius for the whole hole (its wall may be split into several faces)
+        f0, a, c, r = max(cand, key=lambda t: t[0].Area)
+        faces = []
+        for f, a2, c2, r2 in cand:
+            d = c2 - c
+            off = (d - a * d.dot(a)).Length
+            if abs(abs(a2.dot(a)) - 1) < 1e-9 and off < 1e-6 and abs(r2 - r) < 1e-6:
+                faces.append(f)
+        span = sum(abs(f.ParameterRange[1] - f.ParameterRange[0]) for f in faces)
+        if span < math.pi:
+            return False
+        ts = []
+        for f in faces:
+            for e in f.Edges:
+                for q in e.discretize(24):
+                    ts.append((q - c).dot(a))
+        t0, t1 = min(ts), max(ts)
+        mid = c + a * (0.5 * (t0 + t1))
+        if T.isInside(mid, 1e-7, True):
+            return False            # material on the axis: a boss, not a hole
+        if T.isInside(c + a * (t0 - 0.5), 1e-7, True) or T.isInside(c + a * (t1 + 0.5), 1e-7, True):
+            return False            # blind: not handled (stays flagged)
+        w = max(world, key=lambda k: abs(a.dot(world[k])))
+        _, u_v, v_v, n_v = FRAMES[w]
+        if a.dot(n_v) < 0:
+            a = a * -1
+        au, av, an = a.dot(u_v), a.dot(v_v), a.dot(n_v)
+        if abs(av) < 1e-9:
+            ang = math.degrees(math.atan2(au, an))
+            rax = V(0, 1, 0) if ang >= 0 else V(0, -1, 0)
+        elif abs(au) < 1e-9:
+            ang = math.degrees(math.atan2(-av, an))
+            rax = V(1, 0, 0) if ang >= 0 else V(-1, 0, 0)
+        else:
+            return False            # compound angle: not handled
+        ang = abs(ang)
+        # entry point: where the axis crosses the part's top level along w
+        bbT = T.BoundBox
+        lvl = {"X": bbT.XMax, "Y": bbT.YMax, "Z": bbT.ZMax}[w]
+        cw = {"X": c.x, "Y": c.y, "Z": c.z}[w]
+        aw = {"X": a.x, "Y": a.y, "Z": a.z}[w]
+        p = c + a * ((lvl - cw) / aw)
+        name = self.next_name("hole")
+        s_ = frame_sign(w)
+        ua, va = FRAME_UV_AXES[w]
+        new_objs = []
+        sk = self.body.newObject("Sketcher::SketchObject", "Sk" + name)
+        new_objs.append(sk)
+        sk.AttachmentSupport = [(self.planes[FRAMES[w][0]], "")]
+        sk.MapMode = "FlatFace"
+        sk.AttachmentOffset = App.Placement(V(p.dot(u_v), p.dot(v_v), s_ * lvl), App.Rotation(rax, ang))
+        g = sk.addGeometry(Part.Circle(V(0, 0, 0), V(0, 0, 1), r))
+        sk.addConstraint(Cn("Coincident", g, 3, -1, 1))
+        ci = sk.addConstraint(Cn("Diameter", g, 2 * r))
+        e_expr, _ = self.level_expr(w, lvl, f"{name}{w}", f"{name} entry plane ({w})")
+        a_dia = self.dims.add(f"{name}Dia", 2 * r, f"{name} diameter")
+        a_ang = self.dims.add(f"{name}Angle", ang, f"{name} inclination from the {w} axis", unit="deg")
+        a_u = self.dims.add(f"{name}{ua}", p.dot(u_v), f"{name} entry point along {ua}")
+        a_v = self.dims.add(f"{name}{va}", p.dot(v_v), f"{name} entry point along {va}")
+        self.flush_dims()
+        sk.renameConstraint(ci, a_dia)
+        sk.setExpression(f"Constraints.{a_dia}", f"Dims.{a_dia}")
+        sk.setExpression(".AttachmentOffset.Base.x", f"Dims.{a_u}")
+        sk.setExpression(".AttachmentOffset.Base.y", f"Dims.{a_v}")
+        if e_expr != "0":
+            sk.setExpression(".AttachmentOffset.Base.z", e_expr if s_ > 0 else _neg(e_expr))
+        sk.setExpression(".AttachmentOffset.Rotation.Angle", f"Dims.{a_ang}")
+        self.doc.recompute()
+        sk_info = sketch_health(sk, [])
+        feat = self.body.newObject("PartDesign::Pocket", name)
+        new_objs.append(feat)
+        feat.Profile = sk
+        feat.Type = "ThroughAll"
+        feat.SideType = "Symmetric"
+        self.doc.recompute()
+        big = 2 * bbT.DiagonalLength + 10
+        # the tool spans the whole axis range whichever way `a` was flipped
+        tool = Part.makeCylinder(r, 4 * big, c - a * (2 * big), a)
+        exp_shape = self.current.cut(tool)
+        exp_delta = exp_shape.Volume - self.current.Volume
+        ok, delta = self._check(feat, self.prev_vol, exp_delta)
+        try:
+            covers = sol.cut(tool).Volume <= max(1e-6, 1e-3 * sol.Volume)
+        except Exception:
+            covers = False
+        if not ok or not covers or not sk_info["fully_constrained"]:
+            self._remove(new_objs)
+            self.res.warnings.append(f"{name}: angled hole could not be built (volume ok={ok}, covers={covers})")
+            return False
+        self.current = exp_shape
+        self.prev_vol = feat.Shape.Volume
+        self.res.sketches.append(sk_info)
+        self.res.features.append(FeatureRecord(name, "Pocket", sk.Name, delta, exp_delta, True,
+                                               note=f"through hole inclined {ang:.6g} deg"))
+        self.log(f"  {name}: angled through hole d={2 * r:.6g} at {ang:.6g} deg delta={delta:.4f}")
+        return True
+
     def _check(self, feat, v_before, exp_delta):
         try:
             st = feat.State
@@ -490,6 +615,11 @@ class Builder:
                 return False, None
             shp = feat.Shape
             if shp.isNull() or not shp.isValid():
+                return False, None
+            # a feature must never split the body into several solids (review: 30_wall_hook)
+            base = getattr(feat, "BaseFeature", None)
+            n_before = len(base.Shape.Solids) if base is not None and not base.Shape.isNull() else 0
+            if len(shp.Solids) > max(1, n_before):
                 return False, None
             delta = shp.Volume - v_before
         except Exception:

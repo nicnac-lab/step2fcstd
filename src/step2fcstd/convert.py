@@ -100,6 +100,20 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
         sols = sorted(T.Solids, key=lambda x: -x.Volume)
         T, extras = sols[0], sols[1:]
         rep["warnings"].append(f"{len(extras)} further disjoint solid(s) not built; kept as reference and flagged")
+    frame_pl = None
+    try:
+        from .frame import detect_frame, to_frame, describe
+        frame_pl = detect_frame(T)
+        if frame_pl is not None:
+            T = to_frame(T, frame_pl)
+            extras = [to_frame(x, frame_pl) for x in extras]
+            if full_ref is not None:
+                full_ref = to_frame(full_ref, frame_pl)
+            rep["frame"] = describe(frame_pl)
+            log(f"part frame rotated from world: {rep['frame']}")
+    except Exception as e:
+        rep["warnings"].append(f"frame detection failed: {e!r}")
+        frame_pl = None
     t0 = time.time()
     from . import decompose as _dc
     _dc.DEADLINE = t_start + 0.6 * opts.time_limit if opts.time_limit else None
@@ -185,6 +199,8 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
         _close(res)
         rep["timings_s"]["total"] = round(time.time() - t_start, 3)
         return rep, 1
+    if frame_pl is not None:
+        _place_in_world(res, rep, frame_pl)
     try:
         if os.path.exists(out_path):
             os.remove(out_path)
@@ -203,6 +219,30 @@ def convert_shape(T: "Part.Shape", out_path: str, opts: "Options", rep: Optional
     _close(res)
     rep["timings_s"]["total"] = round(time.time() - t_start, 3)
     return rep, (0 if good else 2)
+
+
+def _place_in_world(res, rep, pl):
+    """The model was built square in the part frame: put the Body (and the reference objects)
+    back where the part is, and report flagged regions in world coordinates."""
+    from .frame import bbox_to_world
+    doc = res.doc
+    res.body.Placement = pl
+    in_body = set(o.Name for o in res.body.OutList) | set(o.Name for o in res.body.Group)
+    for o in doc.Objects:
+        if o.TypeId == "Part::Feature" and o.Name not in in_body and o is not res.body:
+            o.Placement = pl.multiply(o.Placement)
+    doc.recompute()
+    for f in rep.get("flagged", []):
+        if f.get("bbox") and len(f["bbox"]) == 6:
+            f["bbox"] = [round(v, 6) for v in bbox_to_world(f["bbox"], pl)]
+        ap = f.get("approximation")
+        if isinstance(ap, dict) and ap.get("bbox") and len(ap["bbox"]) == 6:
+            ap["bbox"] = [round(v, 6) for v in bbox_to_world(ap["bbox"], pl)]
+    for w in (rep.get("verification") or {}).get("worst", []) or []:
+        at = w.get("at")
+        if isinstance(at, (list, tuple)) and len(at) == 3:
+            p = pl.multVec(App.Vector(*at))
+            w["at"] = [p.x, p.y, p.z]
 
 
 def deviation_records(faces, tol):
@@ -268,6 +308,19 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
             b.prev_vol = target.Volume
         except Exception as e:
             log(f"BaseFeature fallback failed: {e!r}")
+    # holes on axes no sketch plane is square to (drilled at an angle): sketched on an origin plane
+    # with an angled attachment, cut through all
+    leftover = []
+    for sol, kind, note in best.leftover:
+        done = False
+        if kind == "cut":
+            try:
+                done = b.add_angled_hole(sol, target)
+            except Exception as e:
+                b.res.warnings.append(f"angled hole raised {e!r}")
+                log(traceback.format_exc())
+        if not done:
+            leftover.append((sol, kind, note))
     for g in groups:
         g.applied = False
         try:
@@ -284,7 +337,7 @@ def _build_verify(T, target, groups, best, opts, snap, out_path, log, approx=(),
                             "area": round(sum(f.Area for f in g.faces), 4),
                             "bbox": [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax],
                             "note": f"{g.kind} {g.size:.6g} could not be re-applied: {g.note}"})
-    for sol, kind, note in best.leftover:
+    for sol, kind, note in leftover:
         rec, faces = flag_record(target, sol, kind, note, tol)
         for a in approx:
             if a.solid is sol and a.accepted:

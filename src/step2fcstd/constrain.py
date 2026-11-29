@@ -203,6 +203,107 @@ class SketchBuilder:
                 if cr < (1e-4 if (f1 or f2) else 1e-7):
                     self.try_add(C("Parallel", g, h))
 
+    def _centre_on_lines(self):
+        """An arc whose centre lies on the line it joins (a semicircular groove or notch in a wall)
+        keeps its centre on that line: the groove stays centred on the wall under edits."""
+        for ids in self.geo:
+            n = len(ids)
+            for i, (s, g, sp, ep) in enumerate(ids):
+                if s.kind != "arc" or n < 2:
+                    continue
+                for t, h, _, _ in (ids[i - 1], ids[(i + 1) % n]):
+                    if t.kind != "line" or h == g:
+                        continue
+                    d = (t.p1[0] - t.p0[0], t.p1[1] - t.p0[1])
+                    L = math.hypot(*d)
+                    if L < 1e-9:
+                        continue
+                    off = abs((s.c[0] - t.p0[0]) * d[1] - (s.c[1] - t.p0[1]) * d[0]) / L
+                    if off < 1e-7 * max(1.0, s.r):
+                        self.try_add(C("PointOnObject", g, 3, h))
+                        break
+
+    def _linear_patterns(self):
+        """Rows of identical features at equal spacing (ribs, teeth, slots, holes): equal sizes and
+        one shared pitch alias (``<F>Pitch``), so the row stays a row under edits."""
+        p = self.prefix
+        items = []      # (kind key, geo, ref point pos, ref point xy)
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if s.kind == "line":
+                    dx, dy = s.p1[0] - s.p0[0], s.p1[1] - s.p0[1]
+                    L = math.hypot(dx, dy)
+                    if L < 1e-9:
+                        continue
+                    key = ("line", round(dx / L, 6) + 0.0, round(dy / L, 6) + 0.0, round(L, 6))
+                    items.append((key, g, sp, s.p0))
+                elif s.kind == "circle":
+                    items.append((("circle", round(s.r, 6)), g, 3, s.c))
+        by = {}
+        for it in items:
+            by.setdefault(it[0], []).append(it)
+        self.pitch_named = getattr(self, "pitch_named", {})
+        self.pattern_geos = set()
+        for key, grp in by.items():
+            if len(grp) < 3:
+                continue
+            for i in (0, 1):            # pattern along local u (i = 0) or v (i = 1)
+                rows = {}
+                for it in grp:
+                    rows.setdefault(round(it[3][1 - i], 6), []).append(it)
+                for row in rows.values():
+                    if len(row) < 3:
+                        continue
+                    row.sort(key=lambda t: t[3][i])
+                    d = [row[k + 1][3][i] - row[k][3][i] for k in range(len(row) - 1)]
+                    if min(d) < 1e-6 or max(d) - min(d) > 1e-6 * max(1.0, max(d)):
+                        continue
+                    pitch = sum(d) / len(d)
+                    self.pattern_geos.update(it[1] for it in row)
+                    for it in row[1:]:
+                        if key[0] == "line":
+                            self.try_add(C("Equal", row[0][1], it[1]))
+                        else:
+                            self.try_add(C("Horizontal" if i == 0 else "Vertical", row[0][1], 3, it[1], 3))
+                    pk = (i, round(pitch, 6))
+                    cname = "DistanceX" if i == 0 else "DistanceY"
+                    for a, b in zip(row[:-1], row[1:]):
+                        c = C(cname, a[1], a[2], b[1], b[2], pitch)
+                        ax = self.ua if i == 0 else self.va
+                        if pk in self.pitch_named:
+                            self.add_dim(c, f"{p}Pitch{ax}", pitch, f"pattern pitch along {ax}",
+                                         tmpl=("PITCH", self.pitch_named[pk]))
+                        elif self.add_dim(c, f"{p}Pitch{ax}", pitch, f"pattern pitch along {ax}") is not None:
+                            self.pitch_named[pk] = len(self.named) - 1
+
+    def _staircase_levels(self):
+        """A profile whose top runs up (or down) in three or more terraces: each terrace height
+        from the base line, the way a stepped part is drawn (not the rise of every step)."""
+        if not self.geo:
+            return
+        p = self.prefix
+        ids = self.geo[0]
+        hl = [(s, g, sp) for s, g, sp, ep in ids if s.kind == "line" and abs(s.p1[1] - s.p0[1]) < 1e-9
+              and abs(s.p1[0] - s.p0[0]) > 1e-9]
+        if len(hl) < 4:
+            return
+        y0 = min(s.p0[1] for s, g, sp in hl)
+        base = [t for t in hl if abs(t[0].p0[1] - y0) < 1e-9]
+        treads = sorted([t for t in hl if abs(t[0].p0[1] - y0) >= 1e-9], key=lambda t: t[0].mid()[0])
+        lv = [t[0].p0[1] for t in treads]
+        if len(set(round(v, 9) for v in lv)) < 3 or len(set(round(v, 9) for v in lv)) != len(lv):
+            return
+        inc = all(b > a for a, b in zip(lv, lv[1:]))
+        dec = all(b < a for a, b in zip(lv, lv[1:]))
+        if not (inc or dec):
+            return
+        bs, bg, bsp = base[0]
+        for n, (s, g, sp) in enumerate(treads, start=1):
+            if self.dof == 0:
+                return
+            h = s.p0[1] - y0
+            self.add_dim(C("DistanceY", bg, bsp, g, sp, h), f"{p}Step{n}Height", h, "terrace height from the base")
+
     def _equal(self):
         rs = []
         for ids in self.geo:
@@ -312,20 +413,73 @@ class SketchBuilder:
                         pitch_alias_tmpl = ("PITCH", len(self.named) - 1)
             self.pitch_links = getattr(self, "pitch_links", []) + ([pitch_alias_tmpl] if pitch_alias_tmpl else [])
 
+    def _tangent_ends(self, g):
+        for ids in self.geo:
+            n = len(ids)
+            for i, (s, gg, sp, ep) in enumerate(ids):
+                if gg != g:
+                    continue
+                prev, nxt = ids[i - 1][0], ids[(i + 1) % n][0]
+                ok = True
+                for a, b in ((prev.tangent_at("end"), s.tangent_at("start")),
+                             (s.tangent_at("end"), nxt.tangent_at("start"))):
+                    ok = ok and abs(a[0] * b[1] - a[1] * b[0]) < 1e-6 and a[0] * b[0] + a[1] * b[1] > 0
+                return ok
+        return False
+
+    def _half_or_more(self, grp):
+        """Do the arcs of this equal-radius group cover at least half of one circle (arcs that
+        share a centre count together: a ring split by the part it is fused to)?"""
+        segs = {g: s for ids in self.geo for s, g, sp, ep in ids}
+        by_c = []
+        for r, g, k in grp:
+            if k != "arc":
+                continue
+            sg = segs[g]
+            for e in by_c:
+                if math.hypot(e[0][0] - sg.c[0], e[0][1] - sg.c[1]) < 1e-6 * max(1.0, sg.r):
+                    e[1] += sg.sweep()
+                    break
+            else:
+                by_c.append([sg.c, sg.sweep()])
+        if any(sw > math.pi + 1e-6 for c, sw in by_c):
+            return True
+        # exactly half a circle: a diameter only for a rounded end (tangent at both ends, so the
+        # diameter is the slot / stadium width); a half-annulus hook keeps its radius
+        for r, g, k in grp:
+            if k == "arc" and abs(segs[g].sweep() - math.pi) <= 1e-6 and self._tangent_ends(g):
+                return True
+        # concentric with a diameter-sized arc or circle: the other wall of a ring / tube
+        return any(math.hypot(c[0] - d[0], c[1] - d[1]) < 1e-6 * max(1.0, abs(c[0]) + abs(c[1]))
+                   for c, sw in by_c for d in getattr(self, "dia_centres", ()))
+
     def _dims(self, groups):
         p = self.prefix
         # radii / diameters
         nr = 0
+        self.rad_named = {}     # geo id -> (named index, 'dia' | 'r') of the constraint sizing it
+        segs = {g: s for ids in self.geo for s, g, sp, ep in ids}
+        self.dia_centres = []
+        for grp in groups:
+            if grp[0][2] == "circle" or self._half_or_more(grp):
+                self.dia_centres += [segs[g].c for r, g, k in grp]
         for grp in groups:
             r, g, k = grp[0]
             if self.dof == 0:
                 return
             nr += 1
             suf = "" if len(groups) == 1 else str(nr)
-            if k == "circle":
-                self.add_dim(C("Diameter", g, 2 * r), f"{p}Dia{suf}", 2 * r, "diameter")
+            if k == "circle" or self._half_or_more(grp):
+                # full circles and arcs of 180 deg or more (bores with a flat or keyway, rings,
+                # knuckles, stadium ends): designers size these by their diameter
+                nm = f"{p}ArcDia{suf}" if (self.revolve_axis and k == "arc") else f"{p}Dia{suf}"
+                if self.add_dim(C("Diameter", g, 2 * r), nm, 2 * r, "diameter") is not None:
+                    for _, g2, _ in grp:
+                        self.rad_named[g2] = (len(self.named) - 1, "dia")
             else:
-                self.add_dim(C("Radius", g, r), f"{p}R{suf}", r, "corner/arc radius")
+                if self.add_dim(C("Radius", g, r), f"{p}R{suf}", r, "corner/arc radius") is not None:
+                    for _, g2, _ in grp:
+                        self.rad_named[g2] = (len(self.named) - 1, "r")
         self._polar(groups)
         for grp in groups:
             for r, g, k in grp[1:]:
@@ -350,6 +504,13 @@ class SketchBuilder:
                 lo_b, hi_b = (bb[0], bb[2]) if dim_i == 0 else (bb[1], bb[3])
                 extreme = abs(a[2][dim_i] - lo_b) < 1e-6 and abs(b[2][dim_i] - hi_b) < 1e-6
                 tied = self._on_level(dim_i, a[2][dim_i]) and self._on_level(dim_i, b[2][dim_i])
+                # an extreme reached only by a patterned row (rib tops, teeth): the designer sizes
+                # the repeated feature, the overall size is the sum
+                pat = getattr(self, "pattern_geos", set())
+                for ext in (lo_b, hi_b):
+                    at = [q for q in verts if abs(q[2][dim_i] - ext) < 1e-6]
+                    if at and all(q[0] in pat for q in at):
+                        tied = True
                 if val > 1e-6 and extreme and not tied:
                     self.add_dim(C(cname, a[0], a[1], b[0], b[1], val), f"{p}{AXIS_EXTENT[ax]}", val,
                                  f"overall {AXIS_EXTENT[ax].lower()} ({ax})")
@@ -383,13 +544,19 @@ class SketchBuilder:
                     nc += 1
                     if dx < 0:
                         g1, p1, g2, p2, dx = g2, p2, g1, p1, -dx
-                    self.add_dim(C("DistanceX", g1, p1, g2, p2, dx), f"{p}CentreDist{nc}", dx, "centre distance")
+                    if not self._overall_by_arcs(0, g1, g2, dx, C("DistanceX", g1, p1, g2, p2, dx)):
+                        self.add_dim(C("DistanceX", g1, p1, g2, p2, dx), f"{p}CentreDist{nc}", dx, "centre distance")
                 elif abs(dx) < 1e-7:
                     self.try_add(C("Vertical", g1, p1, g2, p2))
                     nc += 1
                     if dy < 0:
                         g1, p1, g2, p2, dy = g2, p2, g1, p1, -dy
-                    self.add_dim(C("DistanceY", g1, p1, g2, p2, dy), f"{p}CentreDist{nc}", dy, "centre distance")
+                    if not self._overall_by_arcs(1, g1, g2, dy, C("DistanceY", g1, p1, g2, p2, dy)):
+                        self.add_dim(C("DistanceY", g1, p1, g2, p2, dy), f"{p}CentreDist{nc}", dy, "centre distance")
+        if not self.revolve_axis:
+            self._staircase_levels()
+            if self.dof == 0:
+                return
         # line lengths (shortest first: thicknesses are what designers dimension)
         def spans_axis(s):
             # an edge bisected by a symmetry axis of the sketch is a natural width / height
@@ -459,28 +626,81 @@ class SketchBuilder:
         if self.dof and self.dof > 0:
             self._fallback()
 
+    def _overall_by_arcs(self, i, g1, g2, d, c):
+        """Centres of the two arcs that bound the profile along local axis i (stadium / obround
+        ends, rounded-end links): the designer's dimension is the overall length, so the centre
+        distance is driven as ``Length - (r1 + r2)``."""
+        segs = {g: s for ids in self.geo for s, g, sp, ep in ids}
+        a, b = segs.get(g1), segs.get(g2)
+        if a is None or b is None or a.kind != "arc" or b.kind != "arc":
+            return False
+        if g1 not in self.rad_named or g2 not in self.rad_named:
+            return False
+        bb = self.bbox
+        lo, hi = (bb[0], bb[2]) if i == 0 else (bb[1], bb[3])
+        if abs(a.c[i] - a.r - lo) > 1e-6 or abs(b.c[i] + b.r - hi) > 1e-6:
+            return False
+        # the arcs must actually reach the extremes (arc sweeps through the extreme direction)
+        if not any(abs(q[i] - lo) < 1e-6 for q in a.extreme_points()) or \
+                not any(abs(q[i] - hi) < 1e-6 for q in b.extreme_points()):
+            return False
+        if d < 0.5 * (a.r + b.r):
+            return False     # very short: Length - radii could invert under an edit
+        terms, refs = [], []
+        for g in (g1, g2):
+            k, kind = self.rad_named[g]
+            if k not in refs:
+                refs.append(k)
+            terms.append((refs.index(k), kind))
+        if terms[0] == terms[1]:
+            j, kind = terms[0]
+            sub = f"Dims.{{{j}}}" if kind == "dia" else f"2 * Dims.{{{j}}}"
+        else:
+            sub = " + ".join(f"Dims.{{{j}}}" + (" / 2" if kind == "dia" else "") for j, kind in terms)
+        ax = self.ua if i == 0 else self.va
+        L = d + a.r + b.r
+        return self.add_dim(c, f"{self.prefix}{AXIS_EXTENT[ax]}", L, f"overall {AXIS_EXTENT[ax].lower()} ({ax}) over the rounded ends",
+                            tmpl=("EXPR", "Dims.{alias} - (" + sub + ")", refs)) is not None
+
     def _turned_dims(self):
-        """Half-profile of a turned part: radius of every axis-parallel line, then the step lengths."""
+        """Half-profile of a turned part: the diameter of every axis-parallel line, then the step
+        lengths shoulder to shoulder, chamfer legs and the centres of spherical caps / grooves.
+
+        Designers size turned parts by diameters and step lengths, so the radius constraints are
+        driven by a diameter alias (``Dia / 2``) and every shoulder after the first is placed
+        relative to the previous one: a +-10 % edit of one length can never move a shoulder past
+        its neighbour (which absolute positions can)."""
         p = self.prefix
         k = 1 if self.revolve_axis == "H_Axis" else 0      # coordinate measuring the radius
+        ax_id = H_AXIS if self.revolve_axis == "H_Axis" else V_AXIS
         lines = [(s, g) for ids in self.geo for s, g, sp, ep in ids if s.kind == "line"]
         par = [(s, g) for s, g in lines if abs(s.p1[k] - s.p0[k]) <= 1e-7 * max(1.0, s.length())]
         par.sort(key=lambda t: -abs(t[0].p0[k]))
+        same_r = "Vertical" if k == 0 else "Horizontal"     # point alignment: equal radius coordinate
+        same_a = "Horizontal" if k == 0 else "Vertical"     # point alignment: equal axial coordinate
         n = 0
+        done_r = []
         for s, g in par:
             if self.dof == 0:
                 return
             r = s.p0[k]
             if abs(r) < 1e-9:
                 # the profile edge on the revolution axis stays on it under every edit
-                ax_id = H_AXIS if self.revolve_axis == "H_Axis" else V_AXIS
                 self.try_add(C("PointOnObject", g, 1, ax_id))
                 self.try_add(C("PointOnObject", g, 2, ax_id))
                 continue
-            n += 1
+            twin = next((g0 for r0, g0 in done_r if abs(r0 - r) < 1e-9), None)
+            if twin is not None:
+                # one cylinder split by a groove / cross hole: one diameter, not two that can disagree
+                if self.try_add(C(same_r, twin, 1, g, 1)) is not None:
+                    continue
             cname = "DistanceY" if k == 1 else "DistanceX"
-            self.add_dim(C(cname, ROOT, 1, g, 1, r), f"{p}Radius{n}", r, "turned radius (distance from axis)")
-        # axial positions of the shoulders (lines perpendicular to the axis)
+            n += 1
+            tm = "Dims.{alias} / 2" if r > 0 else "-Dims.{alias} / 2"
+            if self.add_dim(C(cname, ROOT, 1, g, 1, r), f"{p}Dia{n}", 2 * abs(r), "turned diameter", tmpl=tm) is None:
+                n -= 1
+            done_r.append((r, g))
+        # axial steps: lines perpendicular to the axis, sorted along it
         perp = [(s, g) for s, g in lines if abs(s.p1[1 - k] - s.p0[1 - k]) <= 1e-7 * max(1.0, s.length())]
         perp.sort(key=lambda t: t[0].p0[1 - k])
         n = 0
@@ -494,10 +714,14 @@ class SketchBuilder:
                     return abs(s2.p0[k])
             return None
         xs = [t[0].p0[1 - k] for t in perp]
+        prev = None
         for idx, (s, g) in enumerate(perp):
             if self.dof == 0:
                 return
             x = s.p0[1 - k]
+            if prev is not None and abs(x - prev[0]) < 1e-9:
+                self.try_add(C(same_a, prev[1], 1, g, 1))
+                continue
             if 0 < idx < len(perp) - 1 and idx >= 2:
                 r_in = rad_between(xs[idx - 1], x)
                 r_l = rad_between(xs[idx - 2], xs[idx - 1], need_lo=False)
@@ -507,14 +731,21 @@ class SketchBuilder:
                     s0, g0 = perp[idx - 1]
                     w = x - xs[idx - 1]
                     if self.add_dim(C(cname, g0, 1, g, 1, w), f"{p}GrooveWidth", w, "groove width") is not None:
+                        prev = (x, g)
                         continue
             if abs(x) < 1e-9:
                 self.try_add(C("PointOnObject", g, 1, axis_id))
-                continue
-            n += 1
-            if self.add_dim(C(cname, ROOT, 1, g, 1, x), f"{p}Shoulder{n}", x,
-                            "axial position of a shoulder") is None:
-                n -= 1
+            elif prev is None:
+                n += 1
+                if self.add_dim(C(cname, ROOT, 1, g, 1, x), f"{p}Shoulder{n}", x,
+                                "axial position of the first shoulder") is None:
+                    n -= 1
+            else:
+                n += 1
+                if self.add_dim(C(cname, prev[1], 1, g, 1, x - prev[0]), f"{p}Length{n}", x - prev[0],
+                                "axial length of a step (shoulder to shoulder)") is None:
+                    n -= 1
+            prev = (x, g)     # placed (or already fixed by earlier constraints)
         # chamfers / tapers: their axial leg
         n = 0
         for s, g in lines:
@@ -535,6 +766,34 @@ class SketchBuilder:
                 tm = ("PITCH", k_ax) if abs(da - dr) < 1e-7 else None
                 self.add_dim(C(rname, g, ra, g, rb, dr), f"{p}{'Chamfer' if tm else 'Taper'}{n}Radial", dr,
                              "radial length of a chamfer / taper", tmpl=tm)
+        # spherical caps (arc centred on the axis) by their centre; grooves / beads by their centre
+        n_s = n_g = 0
+        for ids in self.geo:
+            for s, g, sp, ep in ids:
+                if s.kind != "arc" or self.dof == 0:
+                    continue
+                c = s.c
+                if abs(c[k]) < 1e-9:
+                    self.try_add(C("PointOnObject", g, 3, ax_id))
+                    if abs(c[1 - k]) < 1e-9:
+                        self.try_add(C("PointOnObject", g, 3, axis_id))
+                        continue
+                    n_s += 1
+                    if self.add_dim(C(cname, ROOT, 1, g, 3, c[1 - k]), f"{p}SphereCentre{n_s}", c[1 - k],
+                                    "axial position of the sphere centre") is None:
+                        n_s -= 1
+                    continue
+                below = [(x, g2) for x, (s2, g2) in zip(xs, perp) if x <= c[1 - k] + 1e-9]
+                n_g += 1
+                if below:
+                    x0, g0 = below[-1]
+                    ok = self.add_dim(C(cname, g0, 1, g, 3, c[1 - k] - x0), f"{p}ArcPos{n_g}", c[1 - k] - x0,
+                                      "axial position of a groove / bead centre from the shoulder below")
+                else:
+                    ok = self.add_dim(C(cname, ROOT, 1, g, 3, c[1 - k]), f"{p}ArcPos{n_g}", c[1 - k],
+                                      "axial position of a groove / bead centre")
+                if ok is None:
+                    n_g -= 1
 
     def _positions(self, cand):
         p = self.prefix
@@ -614,7 +873,10 @@ class SketchBuilder:
         self._symmetry()
         self._orientation()
         self._perp_parallel()
+        self._centre_on_lines()
         groups = self._equal()
+        if not self.revolve_axis:
+            self._linear_patterns()
         self._dims(groups)
         sk = self.sk
         # name constraints and bind them to Dims
@@ -623,6 +885,11 @@ class SketchBuilder:
         for k, (idx, base, value, unit, desc, tmpl) in enumerate(self.named):
             if isinstance(tmpl, tuple) and tmpl[0] == "PITCH":
                 tmpl = f"Dims.{named_alias[tmpl[1]]}"
+            elif isinstance(tmpl, tuple) and tmpl[0] == "EXPR":
+                t = tmpl[1]
+                for j, ref in enumerate(tmpl[2]):
+                    t = t.replace("{%d}" % j, named_alias[ref])
+                tmpl = t
             if tmpl is not None and "{alias}" not in tmpl:
                 nref += 1
                 name = f"{self.prefix}Ref{nref}"

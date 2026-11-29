@@ -104,13 +104,64 @@ def one_way(A, B, budget, tol=0.01, max_dense=6):
                     "bbox": f.BoundBox, "_f": f})
     bad = sorted([x for x in out if x["dev"] > 0.5 * tol], key=lambda x: -x["dev"])[:max_dense]
     for x in bad:
-        for p in sample_face(x["_f"], 250):
+        f = x["_f"]
+        pts = sample_face(f, 400)
+        # the boundary (edges and vertices) is where the largest distance usually is
+        for e in f.Edges:
+            try:
+                pts += e.discretize(max(16, min(200, int(e.Length / max(tol, 0.05)))))
+            except Exception:
+                pass
+        for p in pts:
             d = nb.dist(p)
             if d != float("inf") and d > x["dev"]:
                 x["dev"], x["at"] = d, p
+    # report conservatively where it matters: climb from the worst point of faces over tolerance
+    for x in sorted([x for x in out if x["dev"] > tol], key=lambda x: -x["dev"])[:max_dense]:
+        _climb(x, nb)
     for x in out:
         x.pop("_f", None)
     return out
+
+
+def _climb(x, nb, iters=24):
+    """Local maximisation of the distance over the face's UV domain, starting at the worst sample
+    (sampling alone underestimates a maximum; the report must never claim less than is true)."""
+    f = x["_f"]
+    p = x["at"]
+    if p is None:
+        return
+    try:
+        S = f.Surface
+        u0, u1, v0, v1 = f.ParameterRange
+        u, v = S.parameter(p)
+    except Exception:
+        return
+    du, dv = (u1 - u0) / 16.0, (v1 - v0) / 16.0
+    best = x["dev"]
+    for _ in range(iters):
+        moved = False
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                if a == 0 and b == 0:
+                    continue
+                uu = min(max(u + a * du, u0), u1)
+                vv = min(max(v + b * dv, v0), v1)
+                try:
+                    if not f.isPartOfDomain(uu, vv):
+                        continue
+                    q = f.valueAt(uu, vv)
+                except Exception:
+                    continue
+                d = nb.dist(q)
+                if d != float("inf") and d > best:
+                    best, u, v, p, moved = d, uu, vv, q, True
+        if not moved:
+            du *= 0.5
+            dv *= 0.5
+            if du < 1e-6 * max(1.0, abs(u1 - u0)) and dv < 1e-6 * max(1.0, abs(v1 - v0)):
+                break
+    x["dev"], x["at"] = best, p
 
 
 def _in_boxes(p, boxes, pad):

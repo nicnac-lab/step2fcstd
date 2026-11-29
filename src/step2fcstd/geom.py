@@ -153,7 +153,30 @@ def _section_faces(shape, axis, c):
             faces = [x for x in com.Faces if x.Area > 1e-9]
         except Exception:
             faces = []
+        # the common of a solid with a plane it does not reach can come back as (a piece of) the
+        # covering plane itself; such a face would be taken for a region of the residual and cut
+        # away material of the part (30_wall_hook). Keep only faces inside the shape.
+        faces = [x for x in faces if _face_in_shape(x, shape, bb)]
     return faces
+
+
+def _face_in_shape(face, shape, bb):
+    fb = face.BoundBox
+    eps = 1e-6 * max(1.0, bb.DiagonalLength)
+    if fb.XMin < bb.XMin - eps or fb.YMin < bb.YMin - eps or fb.ZMin < bb.ZMin - eps or \
+            fb.XMax > bb.XMax + eps or fb.YMax > bb.YMax + eps or fb.ZMax > bb.ZMax + eps:
+        return False
+    try:
+        u0, u1, v0, v1 = face.ParameterRange
+        for k in range(1, 8):
+            for m in range(1, 8):
+                u = u0 + (u1 - u0) * k / 8.0
+                v = v0 + (v1 - v0) * m / 8.0
+                if face.isPartOfDomain(u, v):
+                    return shape.isInside(face.valueAt(u, v), 1e-7, True)
+    except Exception:
+        return False
+    return False
 
 
 def plane_face_covering(bb, axis, c, margin):
