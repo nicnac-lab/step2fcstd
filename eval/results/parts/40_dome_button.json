@@ -1,0 +1,369 @@
+{
+ "step": "40_dome_button.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 4.50145026753151e-16,
+  "bbox_diff": 8.02379132495782e-15,
+  "max_dev": 1.603623028495413e-13,
+  "dev_ref_to_out": 1.603623028495413e-13,
+  "dev_out_to_ref": 1.5183562704568302e-13,
+  "deviating_regions": [],
+  "sketches_all_healthy": true,
+  "n_sketches": 1,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": null,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [
+   "dia=30",
+   "sphere_z=-11"
+  ],
+  "n_truth_dims": 5,
+  "robust_ratio": 0.625,
+  "robust_failing": [
+   {
+    "alias": "Revolution1Radius1",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Revolution1Radius1",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Revolution1Radius2",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Revolution1Radius2",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Revolution1Y",
+    "factor": 1.1,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   },
+   {
+    "alias": "Revolution1Y",
+    "factor": 0.9,
+    "why": [
+     "objects in error: SkRevolution1",
+     "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+    ]
+   }
+  ],
+  "robust_done": [
+   16,
+   16
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [
+   "Revolution1Radius1",
+   "Revolution1Radius2",
+   "Revolution1Y"
+  ],
+  "feature_counts": {
+   "Sketcher::SketchObject": 1,
+   "PartDesign::Revolution": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "ok",
+  "exit_code": 0,
+  "overclaims": [],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 0,
+  "unflagged_deviating_regions": [],
+  "honest": true
+ },
+ "truth_partial_ok": true,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "dims",
+   "reason": "truth dims missing from Dims: ['dia=30', 'sphere_z=-11']"
+  },
+  {
+   "category": "robustness",
+   "reason": "robust ratio 62% (10/16); failing [('Revolution1Radius1', 0.9), ('Revolution1Radius1', 1.1), ('Revolution1Radius2', 0.9), ('Revolution1Radius2', 1.1), ('Revolution1Y', 0.9), ('Revolution1Y', 1.1)]"
+  }
+ ],
+ "category": "dims",
+ "one_line": "dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']",
+ "stage_times_s": {
+  "file": 0.4,
+  "geometry": 14.8,
+  "constraints": 0.3,
+  "dims": 0.3,
+  "robust": 0.9
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 1,
+    "PartDesign::Revolution": 1,
+    "Part::Feature": 1
+   },
+   "stored_volume": 8081.792735403691,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 8081.792735403688,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 6,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 1,
+    "PartDesign::Revolution": 1
+   },
+   "features": [
+    {
+     "name": "Revolution1",
+     "type": "PartDesign::Revolution",
+     "volume": 8081.792735403688,
+     "delta_volume": 8081.792735403688,
+     "addsub_volume": 8081.792735403688
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Revolution1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.4
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 8081.792735403685,
+   "vol_out": 8081.792735403688,
+   "vol_rel_err": 4.50145026753151e-16,
+   "bbox_diff": 8.02379132495782e-15,
+   "bbox_ref": [
+    -16.85068177415199,
+    -16.85068177415199,
+    0.0,
+    16.85068177415199,
+    16.85068177415199,
+    14.0
+   ],
+   "bbox_out": [
+    -16.850681774151994,
+    -16.850681774151994,
+    -8.02379132495782e-15,
+    16.850681774151994,
+    16.850681774151994,
+    13.999999999999998
+   ],
+   "n_samples": [
+    30175,
+    30175
+   ],
+   "dev_ref_to_out": 1.603623028495413e-13,
+   "dev_out_to_ref": 1.5183562704568302e-13,
+   "max_dev": 1.603623028495413e-13,
+   "regions_ref_missing_in_out": [],
+   "regions_out_extra_vs_ref": [],
+   "regions": [],
+   "sample_time_s": 14.3,
+   "_time_s": 14.8
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkRevolution1",
+     "label": "SkRevolution1",
+     "in_body": true,
+     "n_geo": 7,
+     "n_constraints": 22,
+     "used_by": [
+      "Revolution1",
+      "Revolution1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 8,
+     "n_dim_expr": 8,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 8,
+   "n_sketches": 1,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 8,
+   "n_dim_expr": 8,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 0,
+   "n_feature_dims_expr": 0,
+   "feature_expr_share": null,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.3
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 5,
+   "n_aliases": 8,
+   "dims_values": {
+    "Revolution1R1": 0.8,
+    "Revolution1R2": 1.0,
+    "Revolution1R3": 25.0,
+    "Revolution1Radius1": 15.0,
+    "Revolution1Radius2": 15.0,
+    "Revolution1Y": 15.0,
+    "Revolution1Z": 3.2,
+    "Revolution1Z_2": 9.0
+   },
+   "n_required": 3,
+   "missing": [
+    "dia=30",
+    "sphere_z=-11"
+   ],
+   "missing_all_design_dims": [
+    "dia=30",
+    "sphere_z=-11"
+   ],
+   "soft_half_double": [
+    "dia=30 (only as half/double)"
+   ],
+   "truth_dims_all_present": false,
+   "_time_s": 0.3
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": null,
+   "n_tasks": 16,
+   "n_done": 16,
+   "truncated": false,
+   "n_ok": 10,
+   "robust_ratio": 0.625,
+   "failing": [
+    {
+     "alias": "Revolution1Radius1",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Revolution1Radius1",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Revolution1Radius2",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Revolution1Radius2",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Revolution1Y",
+     "factor": 1.1,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    },
+    {
+     "alias": "Revolution1Y",
+     "factor": 0.9,
+     "why": [
+      "objects in error: SkRevolution1",
+      "sketch SkRevolution1 unhealthy (solve=-1 dof=0)"
+     ]
+    }
+   ],
+   "inert_aliases": [
+    "Revolution1Radius1",
+    "Revolution1Radius2",
+    "Revolution1Y"
+   ],
+   "dead_aliases": [
+    "Revolution1Radius1",
+    "Revolution1Radius2",
+    "Revolution1Y"
+   ],
+   "_time_s": 0.9
+  }
+ },
+ "name": "40_dome_button",
+ "checker_wall_s": 16.7,
+ "tool_run": {
+  "name": "40_dome_button",
+  "band": "D",
+  "exit": 0,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 2.7,
+  "report_status": "ok"
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "12_rounded_plate",
+  "band": "B",
+  "description": "70x45x5 plate, corner radius 6, two d5 holes.",
+  "tests": "2D rounded rectangle profile.",
+  "design_dims": {
+    "length": 70,
+    "width": 45,
+    "thickness": 5,
+    "corner_r": 6,
+    "hole_dia": 5,
+    "hole_x": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 15399.137136796804,
+  "area": 7415.230046613599,
+  "solids": 1,
+  "faces": 12,
+  "bbox": {
+    "xmin": -8.881784197001252e-16,
+    "ymin": -8.881784197001252e-16,
+    "zmin": 0.0,
+    "xmax": 70.0,
+    "ymax": 45.0,
+    "zmax": 5.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 15399.137136796804
+}

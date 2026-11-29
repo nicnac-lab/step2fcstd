@@ -1,0 +1,142 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/19_spacer_stepped.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/19_spacer_stepped.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 2513.274122871834,
+  "volume_out": 2513.274122871836,
+  "volume_rel_error": 7.237528875152537e-16,
+  "max_deviation_mm": 8.881784197001252e-15,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkRevolution1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 18
+    }
+  ],
+  "features": [
+    {
+      "name": "Revolution1",
+      "type": "Revolution",
+      "sketch": "SkRevolution1",
+      "volume_delta": 2513.274123,
+      "expected_volume_delta": 2513.274123
+    }
+  ],
+  "dims": {
+    "Revolution1Radius1": 10.0,
+    "Revolution1Radius2": 6.0,
+    "Revolution1Radius3": 2.0,
+    "Revolution1Shoulder1": 5.0,
+    "Revolution1Shoulder2": 15.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.008,
+    "recognise": 0.429,
+    "build": 0.112,
+    "verify": 1.123,
+    "total": 1.728
+  },
+  "warnings": [],
+  "primary_axis": "RZ",
+  "dims_table": [
+    {
+      "alias": "Revolution1Radius1",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Radius2",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Radius3",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Shoulder1",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "axial position of a shoulder"
+    },
+    {
+      "alias": "Revolution1Shoulder2",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "axial position of a shoulder"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 8.881784197001252e-15,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -4.188,
+          -9.081,
+          3.333
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          9.556,
+          2.948,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -5.406,
+          2.603,
+          14.643
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -5.733,
+          1.769,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -5.909,
+          1.042,
+          15.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

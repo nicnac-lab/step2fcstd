@@ -1,0 +1,33 @@
+{
+  "name": "40_dome_button",
+  "band": "D",
+  "description": "Button: d30 cylinder capped by R25 sphere (cap top z=14), bottom edge r1, shallow toroidal groove.",
+  "tests": "Spherical and toroidal faces.",
+  "design_dims": {
+    "dia": 30,
+    "sphere_R": 25,
+    "sphere_z": -11,
+    "bottom_r": 1,
+    "groove_r": 0.8
+  },
+  "dims_perfect_conversion_exposes": [
+    "dia",
+    "sphere radius/height"
+  ],
+  "expected_outcome": "partial_acceptable",
+  "volume": 8081.79273540368,
+  "area": 2377.621788345675,
+  "solids": 1,
+  "faces": 6,
+  "bbox": {
+    "xmin": -16.85068177415199,
+    "ymin": -16.85068177415199,
+    "zmin": 0.0,
+    "xmax": 16.85068177415199,
+    "ymax": 16.85068177415199,
+    "zmax": 14.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 8081.792735403685
+}

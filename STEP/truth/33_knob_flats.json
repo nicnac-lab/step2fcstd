@@ -1,0 +1,38 @@
+{
+  "name": "33_knob_flats",
+  "band": "D",
+  "description": "Revolved knob d40 skirt h10, cone to d34 top at h18, ten shallow knurl-like flats (chord depth ~1.2), d6 blind D-hole 12 deep.",
+  "tests": "Revolve + polar pattern of flats + D-hole.",
+  "design_dims": {
+    "dia": 40,
+    "skirt_h": 10,
+    "top_h": 18,
+    "top_dia": 34,
+    "flats": 10,
+    "flat_inset": 1.2,
+    "shaft_d": 6,
+    "d_flat": 1.5,
+    "hole_depth": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "dia",
+    "heights",
+    "shaft_d"
+  ],
+  "expected_outcome": "partial_acceptable: flats and D cut",
+  "volume": 19746.625174541743,
+  "area": 4535.756821606486,
+  "solids": 1,
+  "faces": 26,
+  "bbox": {
+    "xmin": -19.76748981516821,
+    "ymin": -19.767489815679426,
+    "zmin": 0.0,
+    "xmax": 19.76748981516821,
+    "ymax": 19.76748981567943,
+    "zmax": 18.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 19746.625174676654
+}

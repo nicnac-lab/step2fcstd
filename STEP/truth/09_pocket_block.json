@@ -1,0 +1,34 @@
+{
+  "name": "09_pocket_block",
+  "band": "B",
+  "description": "50x40x20 block with blind 30x20 rectangular pocket 12 deep, sharp corners.",
+  "tests": "Blind pocket from top.",
+  "design_dims": {
+    "length": 50,
+    "width": 40,
+    "height": 20,
+    "pocket_l": 30,
+    "pocket_w": 20,
+    "pocket_depth": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "all six",
+    "pocket offsets"
+  ],
+  "expected_outcome": "pass",
+  "volume": 32799.99999999999,
+  "area": 8800.0,
+  "solids": 1,
+  "faces": 11,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 50.0,
+    "ymax": 40.0,
+    "zmax": 20.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 32799.99999999999
+}

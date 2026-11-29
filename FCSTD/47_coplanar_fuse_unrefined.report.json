@@ -1,0 +1,187 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/47_coplanar_fuse_unrefined.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/47_coplanar_fuse_unrefined.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 18251.32741228718,
+  "volume_out": 18251.327412287184,
+  "volume_rel_error": 1.9932680647888374e-16,
+  "max_deviation_mm": 1.4210854715202004e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 18000.0,
+      "expected_volume_delta": 18000.0
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 251.327412,
+      "expected_volume_delta": 251.327412
+    }
+  ],
+  "dims": {
+    "BaseWidth": 90.0,
+    "BaseLength": 20.0,
+    "BaseHeight": 10.0,
+    "Pad2Dia": 8.0,
+    "Pad2X": 15.0,
+    "Pad2Y": 10.0,
+    "Pad2Height": 5.0,
+    "Pad2TopZ": 15.0,
+    "TotalHeight": 15.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.016,
+    "recognise": 0.266,
+    "build": 0.247,
+    "verify": 1.635,
+    "total": 2.349
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 90.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Pad2Dia",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Pad2X",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Pad2Y",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Pad2Height",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pad2 pad length along Z"
+    },
+    {
+      "alias": "Pad2TopZ",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": "BaseHeight + Pad2Height",
+      "description": "Pad2 top level along Z"
+    },
+    {
+      "alias": "TotalHeight",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": "BaseHeight + Pad2Height",
+      "description": "overall stock size along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.4210854715202004e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          11.0,
+          10.0,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          11.0,
+          10.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          11.0,
+          10.0,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          11.0,
+          10.0,
+          10.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          12.0,
+          9.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

@@ -1,0 +1,109 @@
+# step2fcstd independent check report
+
+Generated 2026-11-29 16:32 by eval/checker (own code; no use of src/, tests/ or docs/). 52 parts checked.
+
+## Summary by band
+
+| Band | PASS | ACCEPTABLE-PARTIAL | FAIL | total |
+|---|---|---|---|---|
+| A | 5 | 0 | 3 | 8 |
+| B | 7 | 0 | 4 | 11 |
+| C | 5 | 0 | 6 | 11 |
+| D | 1 | 5 | 6 | 12 |
+| E | 5 | 3 | 2 | 10 |
+| **all** | **23** | **8** | **21** | 52 |
+
+## Per-part results
+
+| Part | Band | Grade | Tool status/exit | max dev mm | vol err | sketches OK | expr share (sk/feat) | truth dims missing | robust | honesty | category / reason |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01_block | A | PASS | ok/0 | 3.553e-15 | 0 | True | 1.00/1.00 | 0 | 100% (6/6) | ok |  |
+| 02_plate_4holes | A | PASS | ok/0 | 7.119e-15 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+| 03_cylinder | A | FAIL | ok/0 | 1.713e-14 | 5.1e-16 | True | 1.00/- | 1 | 100% (4/4) | ok | dims: truth dims missing from Dims: ['diameter=30'] |
+| 04_tube | A | FAIL | ok/0 | 1.734e-14 | 7.4e-16 | True | 1.00/- | 2 | 100% (6/6) | ok | dims: truth dims missing from Dims: ['od=30', 'id=20'] |
+| 05_block_center_hole | A | PASS | ok/0 | 2.487e-14 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+| 06_negative_coords_block | A | PASS | ok/0 | 3.662e-15 | 2.6e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 07_hex_prism | A | PASS | ok/0 | 2.1e-10 | 1.8e-11 | True | 1.00/1.00 | 0 | 100% (8/8) | ok |  |
+| 08_washer | A | FAIL | ok/0 | 1.716e-13 | 9.7e-16 | True | 1.00/- | 2 | 100% (6/6) | ok | dims: truth dims missing from Dims: ['od=24', 'id=10'] |
+| 09_pocket_block | B | PASS | ok/0 | 3.553e-15 | 2.2e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 10_slot_plate | B | PASS | ok/0 | 2.309e-14 | 1.7e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 11_counterbore_plate | B | PASS | ok/0 | 7.944e-15 | 1.6e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 12_rounded_plate | B | PASS | ok/0 | 7.589e-15 | 1.2e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 13_boss_plate | B | PASS | ok/0 | 2.487e-14 | 1.6e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 14_ribbed_plate | B | FAIL | ok/0 | 1.465e-14 | 0 | True | 1.00/1.00 | 1 | 100% (30/30) | ok | dims: truth dims missing from Dims: ['rib_pitch=15'] |
+| 15_stepped_block | B | FAIL | ok/0 | 7.944e-15 | 0 | True | 1.00/1.00 | 1 | 100% (14/14) | ok | dims: truth dims missing from Dims: ['h2=10'] |
+| 16_chamfer_block | B | PASS | ok/0 | 1.541e-14 | 2.1e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 17_fillet_top_block | B | PASS | ok/0 | 6.1e-06 | 3.4e-10 | True | 1.00/1.00 | 0 | - | ok |  |
+| 18_shelf_peg | B | FAIL | ok/0 | 4.991e-13 | 2e-14 | True | 1.00/- | 3 | 100% (10/10) | ok | dims: truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30'] |
+| 19_spacer_stepped | B | FAIL | ok/0 | 9.642e-15 | 7.2e-16 | True | 1.00/- | 3 | 100% (10/10) | ok | dims: truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4'] |
+| 20_enclosure_base | C | PASS | ok/0 | 7.324e-15 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+| 21_enclosure_lid | C | PASS | ok/0 | 1.465e-14 | 1.7e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 22_l_bracket | C | PASS | ok/0 | 1.776e-14 | 1.7e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 23_u_bracket | C | PASS | ok/0 | 1.776e-14 | 2.7e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 24_phone_stand | C | FAIL | ok/0 | 2.405e-11 | 2.9e-13 | True | 1.00/1.00 | 2 | - | ok | dims: truth dims missing from Dims: ['slot_w=5', 'slot_angle=20'] |
+| 25_hinge_leaf | C | FAIL | ok/0 | 1.137e-14 | 1.9e-16 | True | 1.00/1.00 | 1 | - | ok | dims: truth dims missing from Dims: ['knuckle_d=8'] |
+| 26_hexnut_trap | C | FAIL | ok/0 | 4.626e-10 | 2e-13 | True | 1.00/1.00 | 1 | - | ok | dims: truth dims missing from Dims: ['nut_af=5.6'] |
+| 27_nameplate | C | PASS | ok/0 | 7.105e-15 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+| 28_organiser_tray | C | FAIL | ok/0 | 9.237e-14 | 1.3e-15 | True | 1.00/1.00 | 1 | - | ok | dims: truth dims missing from Dims: ['floor=2'] |
+| 29_cable_clip | C | FAIL | ok/0 | 2.124e-09 | 2.7e-11 | True | 1.00/1.00 | 2 | - | ok | dims: truth dims missing from Dims: ['ring_od=14', 'ring_id=10'] |
+| 30_wall_hook | C | FAIL | partial/2 | 16 | 0.36 | True | 1.00/1.00 | 0 | - | ok | geometry: file/body: Body has 3 solids; geometry: volume rel err 0.357; geometry: max deviation 16.0000 mm in 3 region(s), first [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0]; geometry: bbox diff 16.0000 |
+| 31_angled_hole | D | FAIL | partial/2 | 9.987 | 0.017 | True | 1.00/1.00 | 2 | - | OVERCLAIM | geometry: volume rel err 0.017; geometry: max deviation 9.9870 mm in 3 region(s), first [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952]; geometry: bbox diff 3.0205; dims: truth dims missing from Dims: ['hole_dia=6', 'hole_angle=3 |
+| 32_tapered_loft | D | ACCEPTABLE-PARTIAL | partial/2 | 2.967 | 0.082 | True | 1.00/1.00 | 1 | - | ok | geometry: volume rel err 0.082; geometry: max deviation 2.9668 mm in 4 region(s), first [-19.929, -14.395, 0.476]..[-17.071, 14.395, 19.524]; dims: truth dims missing from Dims: ['top_l=34'] |
+| 33_knob_flats | D | ACCEPTABLE-PARTIAL | partial/2 | 2.43 | 0.054 | True | 1.00/1.00 | 3 | - | ok | geometry: volume rel err 0.0535; geometry: max deviation 2.4298 mm in 2 region(s), first [-19.624, -19.611, 11.0]..[19.625, 19.611, 17.72]; geometry: bbox diff 0.1725; dims: truth dims missing from Dims: ['dia=40', 'top_dia=34', ' |
+| 34_gear_polygon | D | FAIL | ok/0 | 5.376e-10 | 1.1e-12 | True | 1.00/1.00 | 1 | - | ok | dims: truth dims missing from Dims: ['bore_d=8'] |
+| 35_shell_wall | D | PASS | ok/0 | 1.066e-14 | 1.1e-15 | True | 1.00/1.00 | 0 | - | ok |  |
+| 36_chamfer_fillet_mix | D | ACCEPTABLE-PARTIAL | partial/2 | 1.036 | 0.00063 | True | 1.00/1.00 | 0 | - | ok | geometry: volume rel err 0.000629; geometry: max deviation 1.0355 mm in 8 region(s), first [0.312, 25.343, 18.286]..[4.657, 29.688, 19.714] |
+| 37_rot_z_plate | D | FAIL | ok/0 | 8.701e-10 | 1.4e-12 | True | 1.00/1.00 | 2 | - | ok | dims: truth dims missing from Dims: ['length=60', 'pocket[0]=20'] |
+| 38_tilted_part | D | FAIL | partial/2 | 25.03 | 0.79 | False | 1.00/1.00 | 6 | - | ok | geometry: file/body: 1 objects in error state; Body has 3 solids; geometry: volume rel err 0.79; geometry: max deviation 25.0280 mm in 3 region(s), first [0.441, -4.759, -14.832]..[49.559, 34.759, 22.833]; geometry: bbox diff 5.00 |
+| 39_ramp_slot | D | FAIL | ok/0 | 5.801e-10 | 3.4e-13 | True | 1.00/1.00 | 2 | - | ok | dims: truth dims missing from Dims: ['ramp_run=30', 'ramp_rise=12'] |
+| 40_dome_button | D | FAIL | ok/0 | 1.604e-13 | 4.5e-16 | True | 1.00/- | 2 | 62% (16/16) | ok | dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']; robustness: robust ratio 62% (10/16); failing [('Revolution1Radius1', 0.9), ('Revolution1Radius1', 1.1), ('Revolution1Radius2', 0.9), ('Revolution1Radius2', 1.1), ('R |
+| 41_drawer_pull | D | ACCEPTABLE-PARTIAL | partial/2 | 0.3635 | 0.0023 | True | 1.00/1.00 | 4 | - | ok | geometry: volume rel err 0.00228; geometry: max deviation 0.3635 mm in 8 region(s), first [-26.382, -1.706, 0.373]..[-26.011, 1.706, 20.3]; dims: truth dims missing from Dims: ['bar_d=10', 'post_d=8', 'height=25', 'junction_r=2'] |
+| 42_countersink_plate | D | ACCEPTABLE-PARTIAL | partial/2 | 1.591 | 0.014 | True | 1.00/1.00 | 2 | - | ok | geometry: volume rel err 0.0138; geometry: max deviation 1.5910 mm in 8 region(s), first [5.821, 5.831, 3.955]..[14.295, 14.169, 5.795]; dims: truth dims missing from Dims: ['head_d=9', 'angle=90'] |
+| 43_compound_touching | E | FAIL | ok/0 | 4.8 | 1.4e-16 | True | 1.00/1.00 | 1 | - | OVERCLAIM | geometry: max deviation 4.8000 mm in 2 region(s), first [30.0, 0.408, 0.4]..[30.0, 19.592, 9.6]; dims: truth dims missing from Dims: ['block[0]=30']; honesty: status ok/exit 0 but measured max deviation 4.8000 mm > 0.01 (regions:  |
+| 44_unrounded_values | E | PASS | ok/0 | 3e-10 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+| 45_sliver_faces | E | PASS | ok/0 | 1.341e-13 | 3.6e-15 | True | 1.00/1.00 | 0 | - | ok |  |
+| 46_tangent_stadium | E | FAIL | ok/0 | 1.701e-13 | 2.5e-15 | True | 1.00/1.00 | 2 | - | ok | dims: truth dims missing from Dims: ['length=60', 'width=20'] |
+| 47_coplanar_fuse_unrefined | E | PASS | ok/0 | 7.105e-15 | 2e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 48_bspline_extrude | E | ACCEPTABLE-PARTIAL | partial/2 | 7.002 | 0.12 | True | 1.00/1.00 | 0 | - | ok | geometry: volume rel err 0.125; geometry: max deviation 7.0022 mm in 2 region(s), first [0.503, 0.0, 9.999]..[59.499, 40.0, 19.011]; geometry: bbox diff 2.7213 |
+| 49_bspline_loft | E | ACCEPTABLE-PARTIAL | partial/2 | 10.76 | 0.35 | True | 1.00/1.00 | 0 | - | ok | geometry: volume rel err 0.347; geometry: max deviation 10.7582 mm in 2 region(s), first [0.441, 0.476, 10.125]..[49.546, 39.524, 20.992]; geometry: bbox diff 5.1266 |
+| 50_far_from_origin | E | PASS | ok/0 | 1.819e-12 | 1.6e-16 | True | 1.00/1.00 | 0 | - | ok |  |
+| 51_separate_compound | E | ACCEPTABLE-PARTIAL | partial/2 | 70.26 | 0.41 | True | 1.00/1.00 | 0 | - | ok | geometry: volume rel err 0.409; geometry: max deviation 70.2567 mm in 2 region(s), first [100.0, 5.0, 0.0]..[110.0, 15.0, 10.0]; geometry: bbox diff 70.0000 |
+| 52_micro_holes | E | PASS | ok/0 | 3.553e-15 | 0 | True | 1.00/1.00 | 0 | - | ok |  |
+
+## Failure categories (ranked by number of parts)
+
+| Category | parts affected (any failing reason) | parts where it is the first reason |
+|---|---|---|
+| dims | 20 | 17 |
+| geometry | 4 | 4 |
+| honesty | 2 | 0 |
+| constraints | 1 | 0 |
+| robustness | 1 | 0 |
+
+## Overclaims (tool said ok/verified but measurement disagrees)
+
+- **31_angled_hole**: report max_deviation_mm=9.95537 but measured 9.98702
+- **43_compound_touching**: status ok/exit 0 but measured max deviation 4.8000 mm > 0.01 (regions: [([30.0, 0.408, 0.4], [30.0, 19.592, 9.6]), ([10.135, 5.306, 10.0], [19.865, 14.694, 10.0])])
+- **43_compound_touching**: report max_deviation_mm=0.00000 but measured 4.80000
+
+## Top 10 issues for the developer
+
+1. [honesty] 31_angled_hole (FAIL): OVERCLAIM - report max_deviation_mm=9.95537 but measured 9.98702 [measured: bidirectional sampled surface distance, report vs my own sampling]
+2. [honesty] 43_compound_touching (FAIL): OVERCLAIM - status ok/exit 0 but measured max deviation 4.8000 mm > 0.01 (regions: [([30.0, 0.408, 0.4], [30.0, 19.592, 9.6]), ([10.135, 5.306, 10.0], [19.865, 14.694, 10.0])]) [measured: bidirectional sampled surface distance, report vs my own sampling]
+3. [honesty] 43_compound_touching (FAIL): OVERCLAIM - report max_deviation_mm=0.00000 but measured 4.80000 [measured: bidirectional sampled surface distance, report vs my own sampling]
+4. [geometry] 30_wall_hook (FAIL): file/body: Body has 3 solids regions(bbox, max dev mm, side): [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0] dev 16.000 ref_not_in_out; [-4.655, 7.353, 16.0]..[4.655, 30.647, 16.0] dev 3.359 out_not_in_ref
+5. [geometry] 30_wall_hook (FAIL): volume rel err 0.357 regions(bbox, max dev mm, side): [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0] dev 16.000 ref_not_in_out; [-4.655, 7.353, 16.0]..[4.655, 30.647, 16.0] dev 3.359 out_not_in_ref
+6. [geometry] 30_wall_hook (FAIL): max deviation 16.0000 mm in 3 region(s), first [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0] regions(bbox, max dev mm, side): [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0] dev 16.000 ref_not_in_out; [-4.655, 7.353, 16.0]..[4.655, 30.647, 16.0] dev 3.359 out_not_in_ref
+7. [geometry] 30_wall_hook (FAIL): bbox diff 16.0000 regions(bbox, max dev mm, side): [-10.0, 0.0, 0.0]..[10.0, 30.941, 16.0] dev 16.000 ref_not_in_out; [-4.655, 7.353, 16.0]..[4.655, 30.647, 16.0] dev 3.359 out_not_in_ref
+8. [geometry] 31_angled_hole (FAIL): volume rel err 0.017 regions(bbox, max dev mm, side): [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952] dev 9.987 ref_not_in_out; [9.794, 17.143, 0.0]..[15.979, 22.857, 0.0] dev 2.740 out_not_in_ref
+9. [geometry] 31_angled_hole (FAIL): max deviation 9.9870 mm in 3 region(s), first [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952] regions(bbox, max dev mm, side): [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952] dev 9.987 ref_not_in_out; [9.794, 17.143, 0.0]..[15.979, 22.857, 0.0] dev 2.740 out_not_in_ref
+10. [geometry] 31_angled_hole (FAIL): bbox diff 3.0205 regions(bbox, max dev mm, side): [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952] dev 9.987 ref_not_in_out; [9.794, 17.143, 0.0]..[15.979, 22.857, 0.0] dev 2.740 out_not_in_ref
+
+Remaining issues (51 more) are in verdicts.json under fail_reasons.
+
+## Method notes
+
+- Geometry: two-way point sampling of every face (UV grid filtered by isPartOfDomain, >=25 pts/face, ~0.3 mm spacing on small faces, <=30k face points per shape) plus edge discretisation; distance is to the other shape's *faces* (surface, not solid), nearest-face search with bbox pruning.
+- Sketches: recompute (all objects touched), then solve()==0, DoF==0, no conflicting/redundant/partially-redundant/malformed constraints, non-empty, used by a feature; `FullyConstrained` property is compared but not trusted.
+- Robustness: for every numeric non-formula Dims alias, x1.1 and x0.9 on a freshly opened copy; valid single solid, same shell count, no object errors, all sketches still healthy.
+- Required truth dims = design_dims selected through dims_perfect_conversion_exposes (counts and orientation angles excluded), matched within 0.01 mm / 0.1 deg against Dims cell values.

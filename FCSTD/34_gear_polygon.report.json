@@ -1,0 +1,363 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/34_gear_polygon.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/34_gear_polygon.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 5865.372145067105,
+  "volume_out": 5865.3721450736375,
+  "volume_rel_error": 1.1138083451924262e-12,
+  "max_deviation_mm": 5.372382412468251e-10,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 108
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 11
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 6195.690056,
+      "expected_volume_delta": 6195.690056
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -330.317911,
+      "expected_volume_delta": -330.317911
+    }
+  ],
+  "dims": {
+    "BaseWidth": 39.847787924,
+    "BaseLength": 39.847787924,
+    "BaseEdge1": 3.48622971,
+    "BaseEdge2": 3.48622971,
+    "BaseX": 2.581168673,
+    "BaseX_2": -5.913071167,
+    "BaseX_3": -8.452365235,
+    "BaseX_4": -10.383786452,
+    "BaseX_5": -11.471528727,
+    "BaseX_6": -12.822908364,
+    "BaseX_7": -15.404077037,
+    "BaseX_8": -16.29685762,
+    "BaseX_9": -16.383040886,
+    "BaseX_10": -18.126155741,
+    "BaseY": -2.581168673,
+    "BaseY_2": 5.913071167,
+    "BaseY_3": 8.452365235,
+    "BaseY_4": -10.383786452,
+    "BaseY_5": -11.471528727,
+    "BaseY_6": 12.822908364,
+    "BaseY_7": -15.404077037,
+    "BaseY_8": -16.29685762,
+    "BaseY_9": -16.383040886,
+    "BaseY_10": -18.126155741,
+    "BaseHeight": 6.0,
+    "Overcut": 1.0,
+    "Pocket1R": 4.0,
+    "Pocket1Edge1": 3.0,
+    "Pocket1OffX": -0.413071167,
+    "Pocket1X": 5.5,
+    "Pocket1Depth": 6.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.053,
+    "recognise": 0.812,
+    "build": 4.973,
+    "verify": 7.08,
+    "total": 12.994
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 39.847787924,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 39.847787924,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 3.48622971,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "BaseEdge2",
+      "value": 3.48622971,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseX",
+      "value": 2.581168673,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_2",
+      "value": -5.913071167,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_3",
+      "value": -8.452365235,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_4",
+      "value": -10.383786452,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_5",
+      "value": -11.471528727,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_6",
+      "value": -12.822908364,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_7",
+      "value": -15.404077037,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_8",
+      "value": -16.29685762,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_9",
+      "value": -16.383040886,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_10",
+      "value": -18.126155741,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseY",
+      "value": -2.581168673,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_2",
+      "value": 5.913071167,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_3",
+      "value": 8.452365235,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_4",
+      "value": -10.383786452,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_5",
+      "value": -11.471528727,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_6",
+      "value": 12.822908364,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_7",
+      "value": -15.404077037,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_8",
+      "value": -16.29685762,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_9",
+      "value": -16.383040886,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_10",
+      "value": -18.126155741,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1R",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket1Edge1",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "Pocket1OffX",
+      "value": -0.413071167,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1X",
+      "value": 5.5,
+      "unit": "mm",
+      "formula": "-(BaseX_2) + Pocket1OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": "BaseHeight",
+      "description": "Pocket1 depth along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 5.372382412468251e-10,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          15.404,
+          -5.913,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -5.913,
+          15.404,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -5.913,
+          15.404,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          15.404,
+          -5.913,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          15.404,
+          5.913,
+          0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

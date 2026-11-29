@@ -1,0 +1,32 @@
+{
+  "name": "08_washer",
+  "band": "A",
+  "description": "Thin washer od24 id10 t2.5.",
+  "tests": "Thin aspect ratio.",
+  "design_dims": {
+    "od": 24,
+    "id": 10,
+    "thickness": 2.5
+  },
+  "dims_perfect_conversion_exposes": [
+    "od",
+    "id",
+    "thickness"
+  ],
+  "expected_outcome": "pass",
+  "volume": 934.6238144429633,
+  "area": 1014.7344271095034,
+  "solids": 1,
+  "faces": 4,
+  "bbox": {
+    "xmin": -12.0,
+    "ymin": -12.0,
+    "zmin": 0.0,
+    "xmax": 12.0,
+    "ymax": 12.0,
+    "zmax": 2.5
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 934.6238144429633
+}

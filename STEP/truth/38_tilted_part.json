@@ -1,0 +1,39 @@
+{
+  "name": "38_tilted_part",
+  "band": "D",
+  "description": "50x30x8 plate with d6 hole and pocket, rotated 33 deg about oblique axis (1,2,0.5).",
+  "tests": "General rotation, no axis alignment.",
+  "design_dims": {
+    "length": 50,
+    "width": 30,
+    "thickness": 8,
+    "hole_d": 6,
+    "pocket": [
+      14,
+      10,
+      4
+    ],
+    "rotation": 33
+  },
+  "dims_perfect_conversion_exposes": [
+    "plate dims",
+    "hole_d",
+    "pocket"
+  ],
+  "expected_outcome": "partial_acceptable: arbitrary orientation",
+  "volume": 11213.805328941535,
+  "area": 4566.247779607694,
+  "solids": 1,
+  "faces": 12,
+  "bbox": {
+    "xmin": 0.44107463225720434,
+    "ymin": -4.759425954220139,
+    "zmin": -14.912732777433725,
+    "xmax": 49.5589253677428,
+    "ymax": 34.75942595422014,
+    "zmax": 22.912732777433725
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 11213.805328940844
+}

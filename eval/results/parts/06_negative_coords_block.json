@@ -1,0 +1,282 @@
+{
+ "step": "06_negative_coords_block.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 2.611846653453904e-16,
+  "bbox_diff": 0.0,
+  "max_dev": 3.66205343881779e-15,
+  "dev_ref_to_out": 3.66205343881779e-15,
+  "dev_out_to_ref": 3.552713678800501e-15,
+  "deviating_regions": [],
+  "sketches_all_healthy": true,
+  "n_sketches": 2,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": 1.0,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [],
+  "n_truth_dims": 7,
+  "robust_ratio": null,
+  "robust_failing": [],
+  "robust_done": [
+   0,
+   0
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [],
+  "feature_counts": {
+   "Sketcher::SketchObject": 2,
+   "PartDesign::Pad": 1,
+   "PartDesign::Pocket": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "ok",
+  "exit_code": 0,
+  "overclaims": [],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 0,
+  "unflagged_deviating_regions": [],
+  "honest": true
+ },
+ "truth_partial_ok": false,
+ "grade": "PASS",
+ "fail_reasons": [],
+ "category": null,
+ "one_line": null,
+ "stage_times_s": {
+  "file": 0.3,
+  "geometry": 23.5,
+  "constraints": 0.3,
+  "dims": 0.4,
+  "robust": 0.4
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1,
+    "Part::Feature": 1
+   },
+   "stored_volume": 6964.380550980766,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 6964.380550980766,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 7,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1
+   },
+   "features": [
+    {
+     "name": "Base",
+     "type": "PartDesign::Pad",
+     "volume": 7200.0,
+     "delta_volume": 7200.0,
+     "addsub_volume": 7200.0
+    },
+    {
+     "name": "Hole1",
+     "type": "PartDesign::Pocket",
+     "volume": 6964.380550980766,
+     "delta_volume": -235.6194490192338,
+     "addsub_volume": 274.88935718910693
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Hole1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.3
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 6964.380550980764,
+   "vol_out": 6964.380550980766,
+   "vol_rel_err": 2.611846653453904e-16,
+   "bbox_diff": 0.0,
+   "bbox_ref": [
+    -50.0,
+    -30.0,
+    -5.0,
+    -20.0,
+    -10.0,
+    7.0
+   ],
+   "bbox_out": [
+    -50.0,
+    -30.0,
+    -5.0,
+    -20.0,
+    -10.0,
+    7.0
+   ],
+   "n_samples": [
+    30325,
+    30325
+   ],
+   "dev_ref_to_out": 3.66205343881779e-15,
+   "dev_out_to_ref": 3.552713678800501e-15,
+   "max_dev": 3.66205343881779e-15,
+   "regions_ref_missing_in_out": [],
+   "regions_out_extra_vs_ref": [],
+   "regions": [],
+   "sample_time_s": 23.2,
+   "_time_s": 23.5
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkBase",
+     "label": "SkBase",
+     "in_body": true,
+     "n_geo": 4,
+     "n_constraints": 12,
+     "used_by": [
+      "Base"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 4,
+     "n_dim_expr": 4,
+     "healthy": true
+    },
+    {
+     "name": "SkHole1",
+     "label": "SkHole1",
+     "in_body": true,
+     "n_geo": 1,
+     "n_constraints": 3,
+     "used_by": [
+      "Hole1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 3,
+     "n_dim_expr": 3,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 14,
+   "n_sketches": 2,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 7,
+   "n_dim_expr": 7,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 3,
+   "n_feature_dims_expr": 3,
+   "feature_expr_share": 1.0,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.3
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 7,
+   "n_aliases": 14,
+   "dims_values": {
+    "BaseZ": -5.0,
+    "BaseWidth": 30.0,
+    "BaseLength": 20.0,
+    "BaseX": -20.0,
+    "BaseY": -10.0,
+    "BaseHeight": 12.0,
+    "BaseTopZ": 7.0,
+    "Overcut": 1.0,
+    "Hole1Dia": 5.0,
+    "Hole1OffX": -15.0,
+    "Hole1OffY": -10.0,
+    "Hole1X": -35.0,
+    "Hole1Y": -20.0,
+    "Hole1Depth": 12.0
+   },
+   "n_required": 4,
+   "missing": [],
+   "missing_all_design_dims": [
+    "x0=-50",
+    "y0=-30"
+   ],
+   "soft_half_double": [
+    "y0=-30 (only as half/double)"
+   ],
+   "truth_dims_all_present": true,
+   "_time_s": 0.4
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": "worker exit 1",
+   "n_tasks": 0,
+   "n_done": 0,
+   "truncated": false,
+   "n_ok": 0,
+   "robust_ratio": null,
+   "failing": [],
+   "inert_aliases": [],
+   "dead_aliases": [],
+   "_time_s": 0.4
+  }
+ },
+ "name": "06_negative_coords_block",
+ "checker_wall_s": 25.0,
+ "tool_run": {
+  "name": "06_negative_coords_block",
+  "band": "A",
+  "exit": 0,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 1.8,
+  "report_status": "ok"
+ }
+}

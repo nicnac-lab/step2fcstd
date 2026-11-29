@@ -1,0 +1,37 @@
+{
+  "name": "06_negative_coords_block",
+  "band": "A",
+  "description": "30x20x12 block in negative XYZ with d5 hole at its centre.",
+  "tests": "Part not at positive octant; sign handling.",
+  "design_dims": {
+    "length": 30,
+    "width": 20,
+    "height": 12,
+    "hole_dia": 5,
+    "x0": -50,
+    "y0": -30,
+    "z0": -5
+  },
+  "dims_perfect_conversion_exposes": [
+    "length",
+    "width",
+    "height",
+    "hole_dia"
+  ],
+  "expected_outcome": "pass",
+  "volume": 6964.380550980764,
+  "area": 2549.225651045515,
+  "solids": 1,
+  "faces": 7,
+  "bbox": {
+    "xmin": -50.0,
+    "ymin": -30.0,
+    "zmin": -5.0,
+    "xmax": -20.0,
+    "ymax": -10.0,
+    "zmax": 7.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 6964.380550980764
+}

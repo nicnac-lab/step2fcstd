@@ -1,0 +1,35 @@
+{
+  "name": "39_ramp_slot",
+  "band": "D",
+  "description": "50x40x20 block with a 30 deg ramp (XZ wedge cut, run 30 rise 12) and an inclined 6 wide groove cut into it.",
+  "tests": "Inclined plane + inclined cut.",
+  "design_dims": {
+    "length": 50,
+    "width": 40,
+    "height": 20,
+    "ramp_run": 30,
+    "ramp_rise": 12,
+    "groove_w": 6
+  },
+  "dims_perfect_conversion_exposes": [
+    "block",
+    "ramp",
+    "groove width"
+  ],
+  "expected_outcome": "partial_acceptable",
+  "volume": 32442.845021220317,
+  "area": 7040.86764321341,
+  "solids": 1,
+  "faces": 12,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 50.0,
+    "ymax": 40.0,
+    "zmax": 20.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 32442.84502122045
+}

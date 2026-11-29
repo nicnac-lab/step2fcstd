@@ -1,0 +1,32 @@
+{
+  "name": "35_shell_wall",
+  "band": "D",
+  "description": "Open-top box 60x40x30, r5 vertical corners, uniform 2 mm wall via makeThickness.",
+  "tests": "Uniform-wall shell.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "height": 30,
+    "corner_r": 5,
+    "wall": 2
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass or partial; offset surfaces (inner r3)",
+  "volume": 15124.513141487709,
+  "area": 15507.34499455951,
+  "solids": 1,
+  "faces": 19,
+  "bbox": {
+    "xmin": -8.881784197001252e-16,
+    "ymin": -8.881784197001252e-16,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 40.0,
+    "zmax": 30.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 15124.513141487709
+}

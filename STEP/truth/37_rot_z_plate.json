@@ -1,0 +1,39 @@
+{
+  "name": "37_rot_z_plate",
+  "band": "D",
+  "description": "60x30x6 plate with pocket 20x10x3 and two d5 holes, whole part rotated 30 deg about Z.",
+  "tests": "Orientation recovery.",
+  "design_dims": {
+    "length": 60,
+    "width": 30,
+    "thickness": 6,
+    "pocket": [
+      20,
+      10,
+      3
+    ],
+    "hole_d": 5,
+    "rotation_z": 30
+  },
+  "dims_perfect_conversion_exposes": [
+    "plate dims",
+    "pocket dims",
+    "hole_d"
+  ],
+  "expected_outcome": "pass preferred (README: whole part rotated about one axis)",
+  "volume": 9964.380550980768,
+  "area": 4969.9557428756425,
+  "solids": 1,
+  "faces": 13,
+  "bbox": {
+    "xmin": -14.999999999999998,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 51.96152422706632,
+    "ymax": 55.98076211353316,
+    "zmax": 6.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 9964.380550980632
+}

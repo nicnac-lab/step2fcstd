@@ -1,0 +1,229 @@
+#!/opt/fc/bin/python
+"""Run check_part.py on every STEP/*.stp that has an FCSTD/ output (2 jobs).
+Writes eval/results/verdicts.json and eval/results/REPORT.md.
+Usage: run_all.py [--force] [--only 01,05] [--jobs 2] [--no-robust] [--report-only]
+"""
+import os, sys, json, glob, subprocess, time, argparse, collections
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = '/home/claude/step2fcstd'
+STEP = ROOT + '/STEP'
+FCSTD = ROOT + '/FCSTD'
+RES = ROOT + '/eval/results'
+PARTS = RES + '/parts'
+CHK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check_part.py')
+PART_TIMEOUT = 1350
+
+
+def jload(p):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return None
+
+
+def run_one(name, args, runlog):
+    step = '%s/%s.stp' % (STEP, name)
+    fc = '%s/%s.FCStd' % (FCSTD, name)
+    truth = '%s/truth/%s.json' % (STEP, name)
+    rep = '%s/%s.report.json' % (FCSTD, name)
+    rl = runlog.get(name, {})
+    out = '%s/%s.json' % (PARTS, name)
+    if not args.force and os.path.exists(out) and os.path.exists(fc) and os.path.getmtime(out) > os.path.getmtime(fc):
+        v = jload(out)
+        if v:
+            return name, v
+    cmd = [sys.executable, CHK, step, fc, truth, rep]
+    if rl.get('exit') is not None:
+        cmd += ['--exit-code', str(rl['exit'])]
+    if args.no_robust:
+        cmd.append('--no-robust')
+    t0 = time.time()
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=PART_TIMEOUT)
+        try:
+            v = json.loads(p.stdout)
+        except Exception:
+            v = {'grade': 'FAIL', 'category': 'crash', 'one_line': 'crash: checker produced no verdict: ' + (p.stderr or '')[-200:],
+                 'fail_reasons': [{'category': 'crash', 'reason': 'checker crash rc=%s' % p.returncode}], 'measured': {}, 'honesty': {}}
+    except subprocess.TimeoutExpired:
+        v = {'grade': 'FAIL', 'category': 'timeout', 'one_line': 'timeout: checker exceeded %ds' % PART_TIMEOUT,
+             'fail_reasons': [{'category': 'timeout', 'reason': 'checker timeout'}], 'measured': {}, 'honesty': {}}
+    v['name'] = name
+    v['checker_wall_s'] = round(time.time() - t0, 1)
+    v['tool_run'] = rl
+    # tool-level crash / timeout recorded by the test author's run log
+    if rl.get('timeout') or rl.get('crash'):
+        v.setdefault('fail_reasons', []).insert(0, {'category': 'timeout' if rl.get('timeout') else 'crash',
+                                                    'reason': 'tool run: timeout=%s crash=%s' % (rl.get('timeout'), rl.get('crash'))})
+        if v['grade'] != 'FAIL':
+            v['grade'] = 'FAIL'
+        v['category'] = v['fail_reasons'][0]['category']
+        v['one_line'] = '%s: tool run %s' % (v['category'], rl.get('crash') or 'timed out')
+    json.dump(v, open(out, 'w'), indent=1, default=str)
+    return name, v
+
+
+def fmt(x, f='%.4g'):
+    return '-' if x is None else (f % x)
+
+
+def band_of(name, truth):
+    return (truth or {}).get('band') or '?'
+
+
+def issue_groups(vs):
+    """Concrete, reproducible issues, ranked.  Each: (score, text)."""
+    issues = []
+    for name, v in vs.items():
+        if v.get('grade') == 'PASS':
+            continue
+        m = v.get('measured') or {}
+        h = v.get('honesty') or {}
+        base = '%s (%s): ' % (name, v.get('grade'))
+        for o in h.get('overclaims', []):
+            issues.append((100, 'honesty', base + 'OVERCLAIM - ' + o + ' [measured: bidirectional sampled surface distance, report vs my own sampling]'))
+        for u in h.get('underclaims', []):
+            issues.append((40, 'honesty', base + 'UNDERCLAIM - ' + u))
+        for i in h.get('inconsistencies', []):
+            issues.append((30, 'honesty', base + 'inconsistency - ' + i))
+        for r in v.get('fail_reasons', []):
+            c, t = r['category'], r['reason']
+            if c == 'honesty':
+                continue
+            sc = {'crash': 90, 'timeout': 85, 'geometry': 80, 'constraints': 70, 'robustness': 60, 'dims': 50}.get(c, 10)
+            extra = ''
+            if c == 'geometry' and m.get('deviating_regions'):
+                rg = m['deviating_regions'][:2]
+                extra = ' regions(bbox, max dev mm, side): ' + '; '.join('%s..%s dev %.3f %s' % (r['min'], r['max'], r['max_dev'], r.get('side')) for r in rg)
+            if c == 'robustness' and m.get('robust_failing'):
+                extra = ' failing edits: ' + ', '.join('%s x%.1f -> %s' % (e['alias'], e['factor'], '|'.join(e['why'])[:90]) for e in m['robust_failing'][:4])
+            if c == 'constraints' and m.get('unhealthy_sketches'):
+                extra = ' sketches: ' + str([(s['name'], 'solve=%s' % s['solve'], 'dof=%s' % s['dof'], 'conflict=%s' % s['conflicting'], 'redundant=%s' % s['redundant']) for s in m['unhealthy_sketches'][:3]])
+            if c == 'dims' and m.get('hardcoded'):
+                extra = ' hard-coded: ' + str(m['hardcoded'][:3])
+            issues.append((sc, c, base + t + extra))
+    issues.sort(key=lambda x: -x[0])
+    return issues
+
+
+def write_report(vs, truths):
+    L = []
+    names = sorted(vs)
+    grades = ['PASS', 'ACCEPTABLE-PARTIAL', 'FAIL']
+    L.append('# step2fcstd independent check report\n')
+    L.append('Generated %s by eval/checker (own code; no use of src/, tests/ or docs/). %d parts checked.\n' % (time.strftime('%Y-%m-%d %H:%M'), len(names)))
+    bands = sorted({band_of(n, truths.get(n)) for n in names})
+    L.append('## Summary by band\n')
+    L.append('| Band | ' + ' | '.join(grades) + ' | total |')
+    L.append('|---|' + '---|' * (len(grades) + 1))
+    tot = collections.Counter()
+    for b in bands:
+        row = collections.Counter(vs[n]['grade'] for n in names if band_of(n, truths.get(n)) == b)
+        L.append('| %s | %s | %d |' % (b, ' | '.join(str(row[g]) for g in grades), sum(row.values())))
+        tot.update(row)
+    L.append('| **all** | %s | %d |' % (' | '.join('**%d**' % tot[g] for g in grades), sum(tot.values())))
+    L.append('')
+    L.append('## Per-part results\n')
+    L.append('| Part | Band | Grade | Tool status/exit | max dev mm | vol err | sketches OK | expr share (sk/feat) | truth dims missing | robust | honesty | category / reason |')
+    L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
+    for n in names:
+        v = vs[n]
+        m = v.get('measured') or {}
+        h = v.get('honesty') or {}
+        rd = m.get('robust_done') or (None, None)
+        rb = '-' if m.get('robust_ratio') is None else '%.0f%% (%s/%s)' % (100 * m['robust_ratio'], rd[0], rd[1])
+        hon = 'ok' if h.get('honest') else ('OVERCLAIM' if h.get('overclaims') else ('underclaim' if h.get('underclaims') else 'inconsistent'))
+        why = ''
+        if v['grade'] != 'PASS':
+            why = '; '.join('%s: %s' % (r['category'], r['reason']) for r in v.get('fail_reasons', []))[:230].replace('|', '/')
+        L.append('| %s | %s | %s | %s/%s | %s | %s | %s | %s/%s | %s | %s | %s | %s |' % (
+            n, band_of(n, truths.get(n)), v['grade'], h.get('report_status'), h.get('exit_code'),
+            fmt(m.get('max_dev')), fmt(m.get('vol_rel_err'), '%.2g'), m.get('sketches_all_healthy'),
+            fmt(m.get('sketch_expr_share'), '%.2f'), fmt(m.get('feature_expr_share'), '%.2f'),
+            len(m.get('truth_missing') or []) if m.get('truth_missing') is not None else '-', rb, hon, why))
+    L.append('')
+    L.append('## Failure categories (ranked by number of parts)\n')
+    cc = collections.Counter()
+    for n in names:
+        v = vs[n]
+        if v['grade'] == 'FAIL' or (v['grade'] == 'ACCEPTABLE-PARTIAL' and False):
+            for c in {r['category'] for r in v.get('fail_reasons', [])}:
+                cc[c] += 1
+    L.append('| Category | parts affected (any failing reason) | parts where it is the first reason |')
+    L.append('|---|---|---|')
+    first = collections.Counter(vs[n].get('category') for n in names if vs[n]['grade'] == 'FAIL')
+    for c, k in cc.most_common():
+        L.append('| %s | %d | %d |' % (c, k, first[c]))
+    if not cc:
+        L.append('| (none) | 0 | 0 |')
+    L.append('')
+    ov = [(n, o) for n in names for o in (vs[n].get('honesty') or {}).get('overclaims', [])]
+    L.append('## Overclaims (tool said ok/verified but measurement disagrees)\n')
+    if ov:
+        for n, o in ov:
+            L.append('- **%s**: %s' % (n, o))
+    else:
+        L.append('- none found')
+    L.append('')
+    L.append('## Top 10 issues for the developer\n')
+    iss = issue_groups(vs)
+    for i, (sc, c, t) in enumerate(iss[:10], 1):
+        L.append('%d. [%s] %s' % (i, c, t))
+    if not iss:
+        L.append('(no issues)')
+    L.append('')
+    L.append('Remaining issues (%d more) are in verdicts.json under fail_reasons.\n' % max(0, len(iss) - 10))
+    L.append('## Method notes\n')
+    L.append('- Geometry: two-way point sampling of every face (UV grid filtered by isPartOfDomain, >=25 pts/face, ~0.3 mm spacing on small faces, <=30k face points per shape) plus edge discretisation; distance is to the other shape\'s *faces* (surface, not solid), nearest-face search with bbox pruning.')
+    L.append('- Sketches: recompute (all objects touched), then solve()==0, DoF==0, no conflicting/redundant/partially-redundant/malformed constraints, non-empty, used by a feature; `FullyConstrained` property is compared but not trusted.')
+    L.append('- Robustness: for every numeric non-formula Dims alias, x1.1 and x0.9 on a freshly opened copy; valid single solid, same shell count, no object errors, all sketches still healthy.')
+    L.append('- Required truth dims = design_dims selected through dims_perfect_conversion_exposes (counts and orientation angles excluded), matched within 0.01 mm / 0.1 deg against Dims cell values.')
+    open(RES + '/REPORT.md', 'w').write('\n'.join(L) + '\n')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--only', default='')
+    ap.add_argument('--jobs', type=int, default=2)
+    ap.add_argument('--no-robust', action='store_true')
+    ap.add_argument('--report-only', action='store_true')
+    a = ap.parse_args()
+    os.makedirs(PARTS, exist_ok=True)
+    rlraw = jload(FCSTD + '/run_log.json') or []
+    runlog = {}
+    if isinstance(rlraw, list):
+        runlog = {e.get('name'): e for e in rlraw}
+    elif isinstance(rlraw, dict):
+        runlog = rlraw
+    names = []
+    for s in sorted(glob.glob(STEP + '/*.stp')):
+        n = os.path.basename(s)[:-4]
+        if os.path.exists('%s/%s.FCStd' % (FCSTD, n)) or os.path.exists('%s/%s.report.json' % (FCSTD, n)) or n in runlog:
+            names.append(n)
+    if a.only:
+        sel = a.only.split(',')
+        names = [n for n in names if any(n.startswith(x) for x in sel)]
+    vs = {}
+    if a.report_only:
+        for n in names:
+            v = jload('%s/%s.json' % (PARTS, n))
+            if v:
+                vs[n] = v
+    else:
+        with ThreadPoolExecutor(a.jobs) as ex:
+            futs = [ex.submit(run_one, n, a, runlog) for n in names]
+            for f in futs:
+                n, v = f.result()
+                vs[n] = v
+                print('%-28s %-18s %s' % (n, v.get('grade'), (v.get('one_line') or '')[:150]), flush=True)
+                json.dump(vs, open(RES + '/verdicts.json', 'w'), indent=1, default=str)
+    truths = {n: jload('%s/truth/%s.json' % (STEP, n)) for n in vs}
+    json.dump(vs, open(RES + '/verdicts.json', 'w'), indent=1, default=str)
+    write_report(vs, truths)
+    print('wrote', RES + '/verdicts.json', RES + '/REPORT.md')
+
+
+if __name__ == '__main__':
+    main()

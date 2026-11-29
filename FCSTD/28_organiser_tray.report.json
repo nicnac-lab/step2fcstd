@@ -1,0 +1,348 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/28_organiser_tray.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/28_organiser_tray.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 66769.56285624707,
+  "volume_out": 66769.56285624698,
+  "volume_rel_error": 1.3076540812193158e-15,
+  "max_deviation_mm": 8.53806982001633e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 20
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 20
+    },
+    {
+      "name": "SkPocket2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 20
+    },
+    {
+      "name": "SkPocket3",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 20
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 239463.495408,
+      "expected_volume_delta": 239463.495408
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -82622.309679,
+      "expected_volume_delta": -82622.309679
+    },
+    {
+      "name": "Pocket2",
+      "type": "Pocket",
+      "sketch": "SkPocket2",
+      "volume_delta": -45178.309679,
+      "expected_volume_delta": -45178.309679
+    },
+    {
+      "name": "Pocket3",
+      "type": "Pocket",
+      "sketch": "SkPocket3",
+      "volume_delta": -45178.309679,
+      "expected_volume_delta": -45178.309679
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "sketch": null,
+      "volume_delta": 284.996486,
+      "expected_volume_delta": 284.996486
+    }
+  ],
+  "dims": {
+    "BaseR": 5.0,
+    "BaseWidth": 120.0,
+    "BaseLength": 80.0,
+    "BaseHeight": 25.0,
+    "Overcut": 1.0,
+    "Pocket1R": 3.0,
+    "Pocket1Width": 50.0,
+    "Pocket1Length": 72.0,
+    "Pocket1Depth": 23.0,
+    "Pocket1MinX": 4.0,
+    "Pocket1MaxX": 54.0,
+    "Pocket1MaxY": 76.0,
+    "Pocket2R": 3.0,
+    "Pocket2Width": 58.0,
+    "Pocket2Length": 34.0,
+    "Pocket2Depth": 23.0,
+    "Pocket2MaxX": 116.0,
+    "Pocket2MinY": 42.0,
+    "Pocket3R": 3.0,
+    "Pocket3Length": 34.0,
+    "Pocket3CentreDist2": 52.0,
+    "Pocket3Depth": 23.0,
+    "Pocket3MaxY": 38.0,
+    "Fillet1R": 1.5
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.078,
+    "recognise": 1.483,
+    "build": 1.908,
+    "verify": 2.406,
+    "total": 5.959
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseR",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "BaseWidth",
+      "value": 120.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 80.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 25.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1R",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket1Width",
+      "value": 50.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket1Length",
+      "value": 72.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 23.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "Pocket1MinX",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": "BaseR - Overcut",
+      "description": "derived min X of Pocket1"
+    },
+    {
+      "alias": "Pocket1MaxX",
+      "value": 54.0,
+      "unit": "mm",
+      "formula": "BaseR - Overcut + Pocket1Width",
+      "description": "derived max X of Pocket1"
+    },
+    {
+      "alias": "Pocket1MaxY",
+      "value": 76.0,
+      "unit": "mm",
+      "formula": "BaseR - Overcut + Pocket1Length",
+      "description": "derived max Y of Pocket1"
+    },
+    {
+      "alias": "Pocket2R",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket2Width",
+      "value": 58.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket2Length",
+      "value": 34.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket2Depth",
+      "value": 23.0,
+      "unit": "mm",
+      "formula": "BaseHeight - (BaseHeight - Pocket1Depth)",
+      "description": "Pocket2 depth along Z"
+    },
+    {
+      "alias": "Pocket2MaxX",
+      "value": 116.0,
+      "unit": "mm",
+      "formula": "BaseWidth + -(BaseR) + Overcut",
+      "description": "derived max X of Pocket2"
+    },
+    {
+      "alias": "Pocket2MinY",
+      "value": 42.0,
+      "unit": "mm",
+      "formula": "BaseR - Overcut + Pocket1Length + -(Pocket1R) - (-(Pocket2R)) - (Pocket2Length)",
+      "description": "derived min Y of Pocket2"
+    },
+    {
+      "alias": "Pocket3R",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket3Length",
+      "value": 34.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket3CentreDist2",
+      "value": 52.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Pocket3Depth",
+      "value": 23.0,
+      "unit": "mm",
+      "formula": "BaseHeight - (BaseHeight - Pocket1Depth)",
+      "description": "Pocket3 depth along Z"
+    },
+    {
+      "alias": "Pocket3MaxY",
+      "value": 38.0,
+      "unit": "mm",
+      "formula": "BaseR - Overcut + Pocket1R - (Pocket3R) + Pocket3Length",
+      "description": "derived max Y of Pocket3"
+    },
+    {
+      "alias": "Fillet1R",
+      "value": 1.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "fillet radius"
+    }
+  ],
+  "blends": [
+    {
+      "kind": "fillet",
+      "size": 1.5,
+      "faces": 24,
+      "feature": "Fillet1",
+      "applied": true
+    }
+  ],
+  "unsupported_input_faces": 12,
+  "verification": {
+    "max_deviation_unflagged_mm": 8.53806982001633e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          61.0,
+          75.561,
+          2.439
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Toroid",
+        "at": [
+          61.0,
+          75.271,
+          2.213
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          113.0,
+          76.0,
+          3.5
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          113.0,
+          76.0,
+          3.5
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          61.0,
+          76.0,
+          3.5
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

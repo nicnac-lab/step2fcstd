@@ -1,0 +1,333 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/45_sliver_faces.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/45_sliver_faces.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 12001.75,
+  "volume_out": 12001.750000000024,
+  "volume_rel_error": 1.9702845206820784e-15,
+  "max_deviation_mm": 1.1143365519035965e-13,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 15
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 27
+    },
+    {
+      "name": "SkPad3",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 15
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 2999.9875,
+      "expected_volume_delta": 2999.9875
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 6008.975,
+      "expected_volume_delta": 6008.975
+    },
+    {
+      "name": "Pad3",
+      "type": "Pad",
+      "sketch": "SkPad3",
+      "volume_delta": 2999.9875,
+      "expected_volume_delta": 2999.9875
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -7.2,
+      "expected_volume_delta": -7.2
+    }
+  ],
+  "dims": {
+    "BaseLength": 30.0,
+    "BaseHeight": 10.0,
+    "BaseEdge1": 9.95,
+    "BaseEdge2": 29.95,
+    "BaseWidth": 10.0,
+    "Pad2Height": 10.03,
+    "Pad2Edge1": 0.03,
+    "Pad2Edge2": 0.03,
+    "Pad2Edge3": 7.5,
+    "Pad2Edge4": 7.5,
+    "Pad2Edge5": 15.0,
+    "Pad2Width": 20.0,
+    "Pad2TopX": 30.0,
+    "Pad3Width": 10.0,
+    "Pad3TopX": 40.0,
+    "Overcut": 1.0,
+    "Pocket1Width": 0.08,
+    "Pocket1Height": 4.0,
+    "Pocket1OffZ": 0.97,
+    "Pocket1Z": 11.0,
+    "Pocket1Depth": 30.0,
+    "Pocket1MaxX": 30.08,
+    "Pocket1MinZ": 7.0,
+    "TotalWidth": 40.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.039,
+    "recognise": 1.273,
+    "build": 1.333,
+    "verify": 2.579,
+    "total": 5.388
+  },
+  "warnings": [],
+  "primary_axis": "X",
+  "dims_table": [
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 9.95,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge2",
+      "value": 29.95,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "BaseWidth",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along X"
+    },
+    {
+      "alias": "Pad2Height",
+      "value": 10.03,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "Pad2Edge1",
+      "value": 0.03,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "Pad2Edge2",
+      "value": 0.03,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "Pad2Edge3",
+      "value": 7.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "Pad2Edge4",
+      "value": 7.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "Pad2Edge5",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "Pad2Width",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pad2 pad length along X"
+    },
+    {
+      "alias": "Pad2TopX",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": "BaseWidth + Pad2Width",
+      "description": "Pad2 top level along X"
+    },
+    {
+      "alias": "Pad3Width",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pad3 pad length along X"
+    },
+    {
+      "alias": "Pad3TopX",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": "Pad2TopX + Pad3Width",
+      "description": "Pad3 top level along X"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1Width",
+      "value": 0.08,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket1Height",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "Pocket1OffZ",
+      "value": 0.97,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Z from a related edge"
+    },
+    {
+      "alias": "Pocket1Z",
+      "value": 11.0,
+      "unit": "mm",
+      "formula": "Pad2Height + Pocket1OffZ",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": "BaseLength",
+      "description": "Pocket1 depth along Y"
+    },
+    {
+      "alias": "Pocket1MaxX",
+      "value": 30.08,
+      "unit": "mm",
+      "formula": "Pad2TopX + Pocket1Width",
+      "description": "derived max X of Pocket1"
+    },
+    {
+      "alias": "Pocket1MinZ",
+      "value": 7.0,
+      "unit": "mm",
+      "formula": "Pad2Height + Pocket1OffZ - (Pocket1Height)",
+      "description": "derived min Z of Pocket1"
+    },
+    {
+      "alias": "TotalWidth",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": "BaseWidth + Pad2Width + Pad3Width",
+      "description": "overall stock size along X"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.1143365519035965e-13,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -0.0,
+          30.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -0.0,
+          30.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          40.0,
+          -0.0,
+          0.05
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

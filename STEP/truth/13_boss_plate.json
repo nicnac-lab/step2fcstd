@@ -1,0 +1,34 @@
+{
+  "name": "13_boss_plate",
+  "band": "B",
+  "description": "60x40x4 plate with centred boss d16 h10 above it and d6 blind hole (12 deep from boss top).",
+  "tests": "Pad on pad, blind hole into boss and plate.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "plate_t": 4,
+    "boss_dia": 16,
+    "boss_h": 10,
+    "hole_dia": 6,
+    "hole_depth": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 11271.32729170977,
+  "area": 6328.849495632833,
+  "solids": 1,
+  "faces": 10,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 40.0,
+    "zmax": 14.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 11271.32729170977
+}

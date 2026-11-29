@@ -1,0 +1,36 @@
+{
+  "name": "32_tapered_loft",
+  "band": "D",
+  "description": "Drafted block: ruled loft 40x30 at z0 to 34x24 at z20 (about 8.5 deg draft) with d8 through hole.",
+  "tests": "Slanted planar faces (draft).",
+  "design_dims": {
+    "base_l": 40,
+    "base_w": 30,
+    "top_l": 34,
+    "top_w": 24,
+    "height": 20,
+    "hole_d": 8
+  },
+  "dims_perfect_conversion_exposes": [
+    "base size",
+    "height",
+    "draft angle or top size",
+    "hole_d"
+  ],
+  "expected_outcome": "partial_acceptable: tapered faces are not axis aligned",
+  "volume": 19034.690350851266,
+  "area": 5006.763656927549,
+  "solids": 1,
+  "faces": 7,
+  "bbox": {
+    "xmin": -20.0,
+    "ymin": -15.0,
+    "zmin": 0.0,
+    "xmax": 20.0,
+    "ymax": 15.0,
+    "zmax": 20.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 19034.690350851266
+}

@@ -1,0 +1,33 @@
+{
+  "name": "36_chamfer_fillet_mix",
+  "band": "D",
+  "description": "50x30x20 block: vertical r5, top loop chamfer 2, bottom loop fillet 1.5.",
+  "tests": "Blends meeting at corners.",
+  "design_dims": {
+    "length": 50,
+    "width": 30,
+    "height": 20,
+    "vert_r": 5,
+    "top_chamfer": 2,
+    "bottom_fillet": 1.5
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "partial_acceptable (blend order)",
+  "volume": 29204.24674954995,
+  "area": 5704.314942581131,
+  "solids": 1,
+  "faces": 26,
+  "bbox": {
+    "xmin": -0.4119610014619708,
+    "ymin": -0.4119610014619708,
+    "zmin": -2.220446049250313e-16,
+    "xmax": 50.41196100146197,
+    "ymax": 30.411961001461968,
+    "zmax": 20.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 29204.24674955013
+}

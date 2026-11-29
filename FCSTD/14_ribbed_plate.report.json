@@ -1,0 +1,222 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/14_ribbed_plate.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/14_ribbed_plate.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 9599.999999999996,
+  "volume_out": 9600.000000000005,
+  "volume_rel_error": 9.473903143468006e-16,
+  "max_deviation_mm": 1.820224107610997e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 48
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 9600.0,
+      "expected_volume_delta": 9600.0
+    }
+  ],
+  "dims": {
+    "BaseWidth": 60.0,
+    "BaseHeight": 13.0,
+    "BaseEdge1": 2.0,
+    "BaseEdge2": 2.0,
+    "BaseEdge3": 2.0,
+    "BaseEdge4": 3.0,
+    "BaseEdge5": 3.0,
+    "BaseEdge6": 10.0,
+    "BaseEdge7": 10.0,
+    "BaseEdge8": 10.0,
+    "BaseEdge9": 10.0,
+    "BaseEdge10": 13.0,
+    "BaseEdge11": 13.0,
+    "BaseEdge12": 14.0,
+    "BaseLength": 40.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.019,
+    "recognise": 0.404,
+    "build": 0.242,
+    "verify": 1.045,
+    "total": 1.776
+  },
+  "warnings": [],
+  "primary_axis": "Y",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 60.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 13.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge2",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge3",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge4",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge5",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge6",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge7",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge8",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge9",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge10",
+      "value": 13.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge11",
+      "value": 13.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge12",
+      "value": 14.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Y"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.820224107610997e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          40.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          40.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          40.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          40.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          40.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

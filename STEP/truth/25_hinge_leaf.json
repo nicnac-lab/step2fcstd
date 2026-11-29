@@ -1,0 +1,34 @@
+{
+  "name": "25_hinge_leaf",
+  "band": "C",
+  "description": "Hinge leaf 45x30x3 with d8 knuckle (axis along Y) split by a 10 mm gap, d3.2 pin hole, two d3.5 screw holes.",
+  "tests": "Cylinder fused tangent to plate, cross hole through gap.",
+  "design_dims": {
+    "leaf_l": 45,
+    "leaf_w": 30,
+    "leaf_t": 3,
+    "knuckle_d": 8,
+    "pin_d": 3.2,
+    "gap_w": 10,
+    "screw_d": 3.5
+  },
+  "dims_perfect_conversion_exposes": [
+    "all main"
+  ],
+  "expected_outcome": "partial_acceptable: knuckle tangent geometry",
+  "volume": 4845.405927988039,
+  "area": 3950.1685225789824,
+  "solids": 1,
+  "faces": 16,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 53.0,
+    "ymax": 30.0,
+    "zmax": 8.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 4845.405927988039
+}

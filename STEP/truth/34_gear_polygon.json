@@ -1,0 +1,36 @@
+{
+  "name": "34_gear_polygon",
+  "band": "D",
+  "description": "Gear-like polygon: 12 trapezoid teeth (root r16.5, tip r20), 6 thick, d8 bore with keyway 3 x 2.5.",
+  "tests": "Large number of planar faces on a polar pattern.",
+  "design_dims": {
+    "teeth": 12,
+    "root_r": 16.5,
+    "tip_r": 20,
+    "thickness": 6,
+    "bore_d": 8,
+    "key_w": 3
+  },
+  "dims_perfect_conversion_exposes": [
+    "teeth count",
+    "radii",
+    "thickness",
+    "bore"
+  ],
+  "expected_outcome": "partial_acceptable: 48 side planes",
+  "volume": 5865.37214506796,
+  "area": 3162.3943646004227,
+  "solids": 1,
+  "faces": 54,
+  "bbox": {
+    "xmin": -19.92389396183491,
+    "ymin": -19.92389396183491,
+    "zmin": 0.0,
+    "xmax": 19.92389396183491,
+    "ymax": 19.92389396183491,
+    "zmax": 6.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 5865.372145067105
+}

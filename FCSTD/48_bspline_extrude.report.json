@@ -1,0 +1,264 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/48_bspline_extrude.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/48_bspline_extrude.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 35979.31310137199,
+  "volume_out": 40468.206394064444,
+  "volume_rel_error": 0.12476317377280001,
+  "max_deviation_mm": 7.000840465000133,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 40802.017116,
+      "expected_volume_delta": 40802.017116
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -333.810722,
+      "expected_volume_delta": -333.808009
+    }
+  ],
+  "dims": {
+    "BaseLength": 40.0,
+    "BaseHeight": 17.000840465,
+    "BaseWidth": 60.0,
+    "Hole1Z": 17.479720099,
+    "Overcut": 1.0,
+    "Hole1Dia": 5.0,
+    "Hole1X": 30.0,
+    "Hole1Y": 20.0,
+    "Hole1Depth": 17.479720099
+  },
+  "flagged": [
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 4542.0184,
+      "bbox": [
+        5.814459,
+        -0.0,
+        16.810472,
+        15.188308,
+        40.0,
+        18.174587
+      ],
+      "volume": 235.8476,
+      "note": "material not reproduced; surfaces: extrusion, plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 4542.0184,
+      "bbox": [
+        42.787206,
+        -0.0,
+        16.707599,
+        55.493242,
+        40.0,
+        19.282159
+      ],
+      "volume": 647.0062,
+      "note": "material not reproduced; surfaces: extrusion, plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 4,
+      "area": 4702.3773,
+      "bbox": [
+        14.51906,
+        -0.0,
+        9.52112,
+        43.559328,
+        40.0,
+        17.47972
+      ],
+      "volume": 4433.9778,
+      "note": "material not removed; surfaces: cylinder, extrusion, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 4,
+      "area": 5022.0184,
+      "bbox": [
+        0.0,
+        -0.0,
+        11.895841,
+        6.108987,
+        40.0,
+        17.105
+      ],
+      "volume": 509.8623,
+      "note": "material not removed; surfaces: extrusion, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 4,
+      "area": 5022.0184,
+      "bbox": [
+        55.125866,
+        -0.0,
+        11.925866,
+        60.0,
+        40.0,
+        17.074975
+      ],
+      "volume": 428.9628,
+      "note": "material not removed; surfaces: extrusion, plane; extra material left in model"
+    }
+  ],
+  "timings_s": {
+    "load": 0.038,
+    "recognise": 14.185,
+    "build": 1.323,
+    "verify": 6.644,
+    "total": 32.379,
+    "approximate": 10.007
+  },
+  "warnings": [],
+  "primary_axis": "X",
+  "dims_table": [
+    {
+      "alias": "BaseLength",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 17.000840465,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "BaseWidth",
+      "value": 60.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along X"
+    },
+    {
+      "alias": "Hole1Z",
+      "value": 17.479720099,
+      "unit": "mm",
+      "formula": null,
+      "description": "Hole1 sketch plane (Z)"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Hole1Dia",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Hole1X",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Hole1Y",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Hole1Depth",
+      "value": 17.479720099,
+      "unit": "mm",
+      "formula": "Hole1Z",
+      "description": "Hole1 depth along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 3.300631621538849e-14,
+    "ref_faces_over_tol": 3,
+    "ref_faces_over_tol_area": 4542.018441911236,
+    "worst": [
+      {
+        "dev": 7.00084,
+        "surface": "SurfaceOfExtrusion",
+        "at": [
+          30.0,
+          10.0,
+          10.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 6.99287,
+        "surface": "Plane",
+        "at": [
+          29.881,
+          17.503,
+          17.001
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 6.99119,
+        "surface": "Cylinder",
+        "at": [
+          29.689,
+          17.519,
+          17.001
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 6.41394,
+        "surface": "Plane",
+        "at": [
+          30.0,
+          -0.0,
+          16.434
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 6.41394,
+        "surface": "Plane",
+        "at": [
+          30.0,
+          40.0,
+          16.434
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  },
+  "body_valid": true
+}

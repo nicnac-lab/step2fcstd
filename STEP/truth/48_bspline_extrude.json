@@ -1,0 +1,32 @@
+{
+  "name": "48_bspline_extrude",
+  "band": "E",
+  "description": "Block 60x40 with a wavy BSpline-profile top (z 10..18) extruded along Y, d5 hole bottom-up blind 20 high.",
+  "tests": "Freeform extrusion.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "side_h": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "length",
+    "width",
+    "hole"
+  ],
+  "expected_outcome": "partial_acceptable: freeform flagged honestly (expected), rest of body should still be parametric",
+  "volume": 35979.30949837701,
+  "area": 8042.741598237681,
+  "solids": 1,
+  "faces": 7,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 40.0,
+    "zmax": 19.72211312199651
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 35979.31310137199
+}

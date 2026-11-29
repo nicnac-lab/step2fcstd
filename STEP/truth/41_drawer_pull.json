@@ -1,0 +1,34 @@
+{
+  "name": "41_drawer_pull",
+  "band": "D",
+  "description": "Drawer pull: d10x80 bar on two d8 posts (spacing 60, height 25), post/bar junction fillets r2, M4 tapped holes d3.3x12.",
+  "tests": "Intersecting cylinders with fillets.",
+  "design_dims": {
+    "bar_d": 10,
+    "bar_len": 80,
+    "post_d": 8,
+    "post_pitch": 60,
+    "height": 25,
+    "hole_d": 3.3,
+    "junction_r": 2
+  },
+  "dims_perfect_conversion_exposes": [
+    "all main"
+  ],
+  "expected_outcome": "partial_acceptable: cylinder-cylinder intersection curves",
+  "volume": 8132.86718831612,
+  "area": 3960.5100669885665,
+  "solids": 1,
+  "faces": 11,
+  "bbox": {
+    "xmin": -40.0,
+    "ymin": -5.0,
+    "zmin": 0.0,
+    "xmax": 40.0,
+    "ymax": 5.0,
+    "zmax": 30.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 8132.86721906772
+}

@@ -1,0 +1,33 @@
+{
+  "name": "50_far_from_origin",
+  "band": "E",
+  "description": "Boss plate (60x40x4, boss d16 h10, d6 hole, two d4 holes) translated to (12345.678, -8765.4, 2500.1).",
+  "tests": "Large coordinates; precision and snapping.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "plate_t": 4,
+    "boss_dia": 16,
+    "boss_h": 10,
+    "hole_dia": 6
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 11170.796326794889,
+  "area": 6379.11497809027,
+  "solids": 1,
+  "faces": 12,
+  "bbox": {
+    "xmin": 12345.678,
+    "ymin": -8765.4,
+    "zmin": 2500.1,
+    "xmax": 12405.678,
+    "ymax": -8725.4,
+    "zmax": 2514.1
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 11170.796326794889
+}

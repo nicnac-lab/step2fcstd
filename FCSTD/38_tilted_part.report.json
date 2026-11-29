@@ -1,0 +1,1047 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/38_tilted_part.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/38_tilted_part.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 11213.805328940844,
+  "volume_out": 20073.585862698703,
+  "volume_rel_error": 0.7900779685279836,
+  "max_deviation_mm": 25.02798250668048,
+  "all_sketches_fully_constrained": false,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": false,
+      "dof": 1,
+      "constraints": 48,
+      "problems": [
+        "solve() returned -2",
+        "redundant=[30] conflicting=[] partially_redundant=[] malformed=[]"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 20073.585863,
+      "expected_volume_delta": 20073.578836
+    }
+  ],
+  "dims": {
+    "BaseZ": -14.912732777,
+    "BaseWidth": 45.304989487,
+    "BaseLength": 32.946596177,
+    "BaseX": 2.612519359,
+    "BaseX_2": 5.014169152,
+    "BaseX_3": 10.085964156,
+    "BaseX_4": 18.328099483,
+    "BaseX_5": 31.18811144,
+    "BaseX_6": 31.825145304,
+    "BaseX_7": 35.050092849,
+    "BaseX_8": 35.687126713,
+    "BaseX_9": 39.549108123,
+    "BaseX_10": 39.914035844,
+    "BaseX_11": 40.660539805,
+    "BaseX_12": 44.985830848,
+    "BaseY": 0.248931427,
+    "BaseY_2": 1.246961975,
+    "BaseY_3": 4.725736838,
+    "BaseY_4": 13.2481191,
+    "BaseHeight": 37.825465555,
+    "BaseTopZ": 22.912732778,
+    "Overcut": 1.0,
+    "Pocket1Width": 31.489984674,
+    "Pocket1Length": 35.1461167,
+    "Pocket1OffX": 0.059577689,
+    "Pocket1OffX_2": 0.059577689,
+    "Pocket1OffX_3": 0.059577689,
+    "Pocket1OffX_4": -0.059577689,
+    "Pocket1OffX_5": 0.109462854,
+    "Pocket1OffX_6": 0.921411748,
+    "Pocket1OffX_7": 0.979163563,
+    "Pocket1OffX_8": 2.010038165,
+    "Pocket1OffY": 0.055566401,
+    "Pocket1OffY_2": -1.33317749,
+    "Pocket1OffY_3": -1.826180701,
+    "Pocket1X": 18.387677172,
+    "Pocket1X_2": 35.746704402,
+    "Pocket1X_3": 35.109670538,
+    "Pocket1X_4": 31.765567615,
+    "Pocket1X_5": 40.770002659,
+    "Pocket1X_6": 48.838920594,
+    "Pocket1X_7": 48.896672409000004,
+    "Pocket1X_8": 42.67057797,
+    "Pocket1Y": 33.251094005000006,
+    "Pocket1Y_2": 11.91494161,
+    "Pocket1Y_3": 31.369346903000007,
+    "Pocket1Depth": 13.925101768,
+    "Pocket2Width": 31.489984674,
+    "Pocket2Length": 35.1461167,
+    "Pocket2Edge1": 3.992740348,
+    "Pocket2Edge2": 4.371236319,
+    "Pocket2OffX": -0.861834059,
+    "Pocket2Y": -0.360704558,
+    "Pocket2OffY": 7.8375632,
+    "Pocket2X": 17.466265424,
+    "Pocket2Y_2": 21.085682300000002,
+    "Pocket2Depth": 4.995720597,
+    "Pocket2MaxX": 47.917508846000004,
+    "Pocket3Width": 8.512186049,
+    "Pocket3Length": 13.227440914,
+    "Pocket3OffX": -0.059577689,
+    "Pocket3OffX_2": -0.059577689,
+    "Pocket3OffX_3": -0.979163563,
+    "Pocket3OffX_4": -0.979163563,
+    "Pocket3OffY": -0.20307318,
+    "Pocket3X": 2.55294167,
+    "Pocket3X_2": 10.026386467,
+    "Pocket3X_3": 4.035005589,
+    "Pocket3X_4": 1.6333557960000002,
+    "Pocket3Y": 13.04504592,
+    "Pocket3Depth": 25.347106716,
+    "Pocket3MinX": 1.573778106999999,
+    "Pocket3MaxY": 26.272486834,
+    "Pocket4Width": 8.512186049,
+    "Pocket4Length": 13.227440914,
+    "Pocket4OffX": 0.059577689,
+    "Pocket4OffX_2": 0.449135359,
+    "Pocket4OffX_3": -0.470450516,
+    "Pocket4OffX_4": 0.979163563,
+    "Pocket4OffY": -0.349107605,
+    "Pocket4X": 39.973613533,
+    "Pocket4X_2": 48.36664420500001,
+    "Pocket4X_3": 47.447058330000004,
+    "Pocket4X_4": 45.964994411,
+    "Pocket4Y": 4.376629233,
+    "Pocket4Depth": 25.347106716,
+    "Pocket4MaxX": 48.426221893
+  },
+  "flagged": [
+    {
+      "kind": "boolean_failure",
+      "faces": 26,
+      "area": 2939.5996,
+      "bbox": [
+        18.328099483443673,
+        -0.7492922443941787,
+        8.987631009515216,
+        49.81808415714875,
+        34.3968244558497,
+        22.91273277744296
+      ],
+      "note": "Pocket1 (Pocket along Z) could not be built: feature volume check failed (expected delta -6169.8652, got None)"
+    },
+    {
+      "kind": "boolean_failure",
+      "faces": 24,
+      "area": 1721.8527,
+      "bbox": [
+        17.406687735282667,
+        -0.749292244403009,
+        -14.912732777435961,
+        48.8966724089293,
+        34.3968244558497,
+        -9.917012179985
+      ],
+      "note": "Pocket2 (Pocket along Z) could not be built: feature volume check failed (expected delta -2213.4792, got None)"
+    },
+    {
+      "kind": "boolean_failure",
+      "faces": 9,
+      "area": 1049.971,
+      "bbox": [
+        1.5737781066936405,
+        13.045045920042604,
+        -14.91273277743596,
+        10.085964156127481,
+        26.272486834167424,
+        10.434373938306873
+      ],
+      "note": "Pocket3 (Pocket along Z) could not be built: feature volume check failed (expected delta -1110.3869, got None)"
+    },
+    {
+      "kind": "boolean_failure",
+      "faces": 9,
+      "area": 1049.971,
+      "bbox": [
+        39.914035843862756,
+        3.7275131658362946,
+        -2.4343739382816123,
+        48.426221893308956,
+        16.954954079963386,
+        22.91273277744296
+      ],
+      "note": "Pocket4 (Pocket along Z) could not be built: feature volume check failed (expected delta -1110.3869, got None)"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 6,
+      "area": 3994.2478,
+      "bbox": [
+        0.441075,
+        -4.759426,
+        -0.464691,
+        35.050093,
+        32.25287,
+        19.886696
+      ],
+      "volume": 5310.3274,
+      "note": "material not reproduced; surfaces: cylinder, plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 8,
+      "area": 3735.4513,
+      "bbox": [
+        31.188111,
+        1.246962,
+        -11.886696,
+        49.558925,
+        31.757935,
+        -0.464691
+      ],
+      "volume": 1312.754,
+      "note": "material not reproduced; surfaces: plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 1971.7257,
+      "bbox": [
+        47.61936,
+        31.757935,
+        -0.464691,
+        47.917509,
+        33.195528,
+        0.011816
+      ],
+      "volume": 0.0227,
+      "note": "material not reproduced; surfaces: plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 4,
+      "area": 1567.7257,
+      "bbox": [
+        35.116363,
+        20.730523,
+        -0.464691,
+        40.760037,
+        22.380738,
+        4.26147
+      ],
+      "volume": 8.1638,
+      "note": "material not reproduced; surfaces: plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 2111.7257,
+      "bbox": [
+        31.825145,
+        32.25287,
+        -7.356431,
+        47.61936,
+        34.759426,
+        -0.464691
+      ],
+      "volume": 32.3868,
+      "note": "material not reproduced; surfaces: plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 5,
+      "area": 3843.4513,
+      "bbox": [
+        18.328099,
+        0.248931,
+        -9.916912,
+        47.917509,
+        33.195528,
+        -0.464691
+      ],
+      "volume": 2406.625,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 10,
+      "area": 4175.4513,
+      "bbox": [
+        18.328276,
+        0.248942,
+        -0.464691,
+        47.917509,
+        33.195528,
+        8.987531
+      ],
+      "volume": 2211.461,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 236.0,
+      "bbox": [
+        35.687127,
+        22.083906,
+        -2.634819,
+        40.66054,
+        22.873191,
+        -0.464691
+      ],
+      "volume": 1.0112,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 2111.7257,
+      "bbox": [
+        39.914036,
+        4.725737,
+        -14.912733,
+        47.387481,
+        16.751881,
+        -11.886696
+      ],
+      "volume": 88.3749,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 1331.7257,
+      "bbox": [
+        39.914213,
+        4.725747,
+        -6.658835,
+        47.387481,
+        16.751607,
+        -2.434474
+      ],
+      "volume": 61.6829,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 1971.7257,
+      "bbox": [
+        2.612519,
+        13.248119,
+        19.886696,
+        10.085964,
+        25.274263,
+        22.912733
+      ],
+      "volume": 88.3749,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 1471.7257,
+      "bbox": [
+        2.612519,
+        13.248393,
+        10.434474,
+        10.085787,
+        25.274253,
+        14.658835
+      ],
+      "volume": 61.6829,
+      "note": "material not removed; surfaces: plane; extra material left in model"
+    }
+  ],
+  "timings_s": {
+    "load": 0.024,
+    "recognise": 8.998,
+    "build": 5.769,
+    "verify": 4.679,
+    "total": 42.067,
+    "approximate": 22.436
+  },
+  "warnings": [
+    "Pocket1: feature volume check failed (expected delta -6169.8652, got None)",
+    "Pocket2: feature volume check failed (expected delta -2213.4792, got None)",
+    "Pocket3: feature volume check failed (expected delta -1110.3869, got None)",
+    "Pocket4: feature volume check failed (expected delta -1110.3869, got None)",
+    "body has 3 solids",
+    "not all sketches are fully constrained"
+  ],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseZ",
+      "value": -14.912732777,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base sketch plane (Z)"
+    },
+    {
+      "alias": "BaseWidth",
+      "value": 45.304989487,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 32.946596177,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseX",
+      "value": 2.612519359,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_2",
+      "value": 5.014169152,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_3",
+      "value": 10.085964156,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_4",
+      "value": 18.328099483,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_5",
+      "value": 31.18811144,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_6",
+      "value": 31.825145304,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_7",
+      "value": 35.050092849,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_8",
+      "value": 35.687126713,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_9",
+      "value": 39.549108123,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_10",
+      "value": 39.914035844,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_11",
+      "value": 40.660539805,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseX_12",
+      "value": 44.985830848,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseY",
+      "value": 0.248931427,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_2",
+      "value": 1.246961975,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_3",
+      "value": 4.725736838,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseY_4",
+      "value": 13.2481191,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 37.825465555,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "BaseTopZ",
+      "value": 22.912732778,
+      "unit": "mm",
+      "formula": "BaseZ + BaseHeight",
+      "description": "Base top level along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1Width",
+      "value": 31.489984674,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket1Length",
+      "value": 35.1461167,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket1OffX",
+      "value": 0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_2",
+      "value": 0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_3",
+      "value": 0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_4",
+      "value": -0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_5",
+      "value": 0.109462854,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_6",
+      "value": 0.921411748,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_7",
+      "value": 0.979163563,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffX_8",
+      "value": 2.010038165,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket1OffY",
+      "value": 0.055566401,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket1OffY_2",
+      "value": -1.33317749,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket1OffY_3",
+      "value": -1.826180701,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket1X",
+      "value": 18.387677172,
+      "unit": "mm",
+      "formula": "BaseX_4 + Pocket1OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_2",
+      "value": 35.746704402,
+      "unit": "mm",
+      "formula": "BaseX_8 + Pocket1OffX_2",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_3",
+      "value": 35.109670538,
+      "unit": "mm",
+      "formula": "BaseX_7 + Pocket1OffX_3",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_4",
+      "value": 31.765567615,
+      "unit": "mm",
+      "formula": "BaseX_6 + Pocket1OffX_4",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_5",
+      "value": 40.770002659,
+      "unit": "mm",
+      "formula": "BaseX_11 + Pocket1OffX_5",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_6",
+      "value": 48.838920594,
+      "unit": "mm",
+      "formula": "BaseX + BaseWidth + Pocket1OffX_6",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_7",
+      "value": 48.896672409000004,
+      "unit": "mm",
+      "formula": "BaseX + BaseWidth + Pocket1OffX_7",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1X_8",
+      "value": 42.67057797,
+      "unit": "mm",
+      "formula": "BaseX_11 + Pocket1OffX_8",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Y",
+      "value": 33.251094005000006,
+      "unit": "mm",
+      "formula": "BaseY + BaseLength + Pocket1OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Y_2",
+      "value": 11.91494161,
+      "unit": "mm",
+      "formula": "BaseY_4 + Pocket1OffY_2",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Y_3",
+      "value": 31.369346903000007,
+      "unit": "mm",
+      "formula": "BaseY + BaseLength + Pocket1OffY_3",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 13.925101768,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "Pocket2Width",
+      "value": 31.489984674,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket2Length",
+      "value": 35.1461167,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket2Edge1",
+      "value": 3.992740348,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length"
+    },
+    {
+      "alias": "Pocket2Edge2",
+      "value": 4.371236319,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length"
+    },
+    {
+      "alias": "Pocket2OffX",
+      "value": -0.861834059,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket2Y",
+      "value": -0.360704558,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Pocket2OffY",
+      "value": 7.8375632,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket2X",
+      "value": 17.466265424,
+      "unit": "mm",
+      "formula": "BaseX_4 + Pocket2OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket2Y_2",
+      "value": 21.085682300000002,
+      "unit": "mm",
+      "formula": "BaseY_4 + Pocket2OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket2Depth",
+      "value": 4.995720597,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket2 depth along Z"
+    },
+    {
+      "alias": "Pocket2MaxX",
+      "value": 47.917508846000004,
+      "unit": "mm",
+      "formula": "BaseX + BaseWidth",
+      "description": "derived max X of Pocket2"
+    },
+    {
+      "alias": "Pocket3Width",
+      "value": 8.512186049,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket3Length",
+      "value": 13.227440914,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket3OffX",
+      "value": -0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket3OffX_2",
+      "value": -0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket3OffX_3",
+      "value": -0.979163563,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket3OffX_4",
+      "value": -0.979163563,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket3OffY",
+      "value": -0.20307318,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket3X",
+      "value": 2.55294167,
+      "unit": "mm",
+      "formula": "BaseX + Pocket3OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket3X_2",
+      "value": 10.026386467,
+      "unit": "mm",
+      "formula": "BaseX_3 + Pocket3OffX_2",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket3X_3",
+      "value": 4.035005589,
+      "unit": "mm",
+      "formula": "BaseX_2 + Pocket3OffX_3",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket3X_4",
+      "value": 1.6333557960000002,
+      "unit": "mm",
+      "formula": "BaseX + Pocket3OffX_4",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket3Y",
+      "value": 13.04504592,
+      "unit": "mm",
+      "formula": "BaseY_4 + Pocket3OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket3Depth",
+      "value": 25.347106716,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket3 depth along Z"
+    },
+    {
+      "alias": "Pocket3MinX",
+      "value": 1.573778106999999,
+      "unit": "mm",
+      "formula": "BaseX_3 - (Pocket3Width)",
+      "description": "derived min X of Pocket3"
+    },
+    {
+      "alias": "Pocket3MaxY",
+      "value": 26.272486834,
+      "unit": "mm",
+      "formula": "BaseY_4 + Pocket3OffY + Pocket3Length",
+      "description": "derived max Y of Pocket3"
+    },
+    {
+      "alias": "Pocket4Width",
+      "value": 8.512186049,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket4Length",
+      "value": 13.227440914,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket4OffX",
+      "value": 0.059577689,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket4OffX_2",
+      "value": 0.449135359,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket4OffX_3",
+      "value": -0.470450516,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket4OffX_4",
+      "value": 0.979163563,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Pocket4OffY",
+      "value": -0.349107605,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Pocket4X",
+      "value": 39.973613533,
+      "unit": "mm",
+      "formula": "BaseX_10 + Pocket4OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket4X_2",
+      "value": 48.36664420500001,
+      "unit": "mm",
+      "formula": "BaseX + BaseWidth + Pocket4OffX_2",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket4X_3",
+      "value": 47.447058330000004,
+      "unit": "mm",
+      "formula": "BaseX + BaseWidth + Pocket4OffX_3",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket4X_4",
+      "value": 45.964994411,
+      "unit": "mm",
+      "formula": "BaseX_12 + Pocket4OffX_4",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket4Y",
+      "value": 4.376629233,
+      "unit": "mm",
+      "formula": "BaseY_3 + Pocket4OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Pocket4Depth",
+      "value": 25.347106716,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket4 depth along Z"
+    },
+    {
+      "alias": "Pocket4MaxX",
+      "value": 48.426221893,
+      "unit": "mm",
+      "formula": "BaseX_10 + Pocket4Width",
+      "description": "derived max X of Pocket4"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 12,
+  "verification": {
+    "max_deviation_unflagged_mm": 0.0,
+    "ref_faces_over_tol": 12,
+    "ref_faces_over_tol_area": 4566.247779607582,
+    "worst": [
+      {
+        "dev": 25.02798,
+        "surface": "Plane",
+        "at": [
+          2.613,
+          24.828,
+          -14.913
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 25.02798,
+        "surface": "Plane",
+        "at": [
+          2.613,
+          24.828,
+          -14.913
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 25.02798,
+        "surface": "Plane",
+        "at": [
+          2.613,
+          24.828,
+          -14.913
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 25.02798,
+        "surface": "Plane",
+        "at": [
+          47.387,
+          5.172,
+          22.913
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 25.02798,
+        "surface": "Plane",
+        "at": [
+          47.387,
+          5.172,
+          22.913
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  },
+  "body_valid": false
+}

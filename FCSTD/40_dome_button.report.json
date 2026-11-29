@@ -1,0 +1,166 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/40_dome_button.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/40_dome_button.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 8081.792735403685,
+  "volume_out": 8081.792735403688,
+  "volume_rel_error": 4.50145026753151e-16,
+  "max_deviation_mm": 8.816125517174507e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkRevolution1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 22
+    }
+  ],
+  "features": [
+    {
+      "name": "Revolution1",
+      "type": "Revolution",
+      "sketch": "SkRevolution1",
+      "volume_delta": 8081.792735,
+      "expected_volume_delta": 8081.792735
+    }
+  ],
+  "dims": {
+    "Revolution1R1": 0.8,
+    "Revolution1R2": 1.0,
+    "Revolution1R3": 25.0,
+    "Revolution1Radius1": 15.0,
+    "Revolution1Radius2": 15.0,
+    "Revolution1Y": 15.0,
+    "Revolution1Z": 3.2,
+    "Revolution1Z_2": 9.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.007,
+    "recognise": 1.019,
+    "build": 0.273,
+    "verify": 0.998,
+    "total": 2.377
+  },
+  "warnings": [],
+  "primary_axis": "RZ",
+  "dims_table": [
+    {
+      "alias": "Revolution1R1",
+      "value": 0.8,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Revolution1R2",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Revolution1R3",
+      "value": 25.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Revolution1Radius1",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Radius2",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Y",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Revolution1Z",
+      "value": 3.2,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Z"
+    },
+    {
+      "alias": "Revolution1Z_2",
+      "value": 9.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 3,
+  "verification": {
+    "max_deviation_unflagged_mm": 8.816125517174507e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Sphere",
+        "at": [
+          0.56,
+          -0.128,
+          13.993
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Sphere",
+        "at": [
+          -0.518,
+          -0.249,
+          13.993
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          0.0,
+          15.0,
+          8.85
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -13.348,
+          6.843,
+          9.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -14.958,
+          1.121,
+          3.2
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

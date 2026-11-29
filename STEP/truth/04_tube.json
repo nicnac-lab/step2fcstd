@@ -1,0 +1,32 @@
+{
+  "name": "04_tube",
+  "band": "A",
+  "description": "Tube od30 id20 length 25.",
+  "tests": "Concentric circles pad or revolve.",
+  "design_dims": {
+    "od": 30,
+    "id": 20,
+    "length": 25
+  },
+  "dims_perfect_conversion_exposes": [
+    "od",
+    "id",
+    "length"
+  ],
+  "expected_outcome": "pass",
+  "volume": 9817.477042468105,
+  "area": 4712.3889803846905,
+  "solids": 1,
+  "faces": 4,
+  "bbox": {
+    "xmin": -15.0,
+    "ymin": -15.0,
+    "zmin": 0.0,
+    "xmax": 15.0,
+    "ymax": 15.0,
+    "zmax": 25.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 9817.477042468105
+}

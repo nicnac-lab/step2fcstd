@@ -1,0 +1,32 @@
+{
+  "name": "01_block",
+  "band": "A",
+  "description": "Plain rectangular block, one corner at origin.",
+  "tests": "Single pad, three dimensions.",
+  "design_dims": {
+    "length": 40,
+    "width": 25,
+    "height": 10
+  },
+  "dims_perfect_conversion_exposes": [
+    "length",
+    "width",
+    "height"
+  ],
+  "expected_outcome": "pass",
+  "volume": 9999.999999999998,
+  "area": 3299.999999999999,
+  "solids": 1,
+  "faces": 6,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 40.0,
+    "ymax": 25.0,
+    "zmax": 10.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 9999.999999999998
+}

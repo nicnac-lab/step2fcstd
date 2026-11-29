@@ -1,0 +1,292 @@
+{
+ "step": "24_phone_stand.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 2.903983281901631e-13,
+  "bbox_diff": 1.5617729332007002e-11,
+  "max_dev": 2.405444932075595e-11,
+  "dev_ref_to_out": 2.403838876774964e-11,
+  "dev_out_to_ref": 2.405444932075595e-11,
+  "deviating_regions": [],
+  "sketches_all_healthy": true,
+  "n_sketches": 2,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": 1.0,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [
+   "slot_w=5",
+   "slot_angle=20"
+  ],
+  "n_truth_dims": 8,
+  "robust_ratio": null,
+  "robust_failing": [],
+  "robust_done": [
+   0,
+   0
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [],
+  "feature_counts": {
+   "Sketcher::SketchObject": 2,
+   "PartDesign::Pad": 1,
+   "PartDesign::Pocket": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "ok",
+  "exit_code": 0,
+  "overclaims": [],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 0,
+  "unflagged_deviating_regions": [],
+  "honest": true
+ },
+ "truth_partial_ok": true,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "dims",
+   "reason": "truth dims missing from Dims: ['slot_w=5', 'slot_angle=20']"
+  }
+ ],
+ "category": "dims",
+ "one_line": "dims: truth dims missing from Dims: ['slot_w=5', 'slot_angle=20']",
+ "stage_times_s": {
+  "file": 0.4,
+  "geometry": 24.0,
+  "constraints": 0.3,
+  "dims": 0.3,
+  "robust": 0.4
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1,
+    "Part::Feature": 1
+   },
+   "stored_volume": 164962.74351974824,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 164962.7435197484,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 10,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1
+   },
+   "features": [
+    {
+     "name": "Base",
+     "type": "PartDesign::Pad",
+     "volume": 166810.0000000588,
+     "delta_volume": 166810.0000000588,
+     "addsub_volume": 166810.0000000588
+    },
+    {
+     "name": "Hole1",
+     "type": "PartDesign::Pocket",
+     "volume": 164962.7435197481,
+     "delta_volume": -1847.2564803106943,
+     "addsub_volume": 2155.1325603625987
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Hole1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.4
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 164962.74351970048,
+   "vol_out": 164962.7435197484,
+   "vol_rel_err": 2.903983281901631e-13,
+   "bbox_diff": 1.5617729332007002e-11,
+   "bbox_ref": [
+    0.0,
+    0.0,
+    0.0,
+    70.0,
+    80.0,
+    70.00000000003135
+   ],
+   "bbox_out": [
+    -9.10382880192884e-14,
+    -4.662936703425656e-14,
+    -1.5631940186722204e-13,
+    70.0000000000001,
+    80.00000000000011,
+    70.00000000001573
+   ],
+   "n_samples": [
+    28886,
+    28884
+   ],
+   "dev_ref_to_out": 2.403838876774964e-11,
+   "dev_out_to_ref": 2.405444932075595e-11,
+   "max_dev": 2.405444932075595e-11,
+   "regions_ref_missing_in_out": [],
+   "regions_out_extra_vs_ref": [],
+   "regions": [],
+   "sample_time_s": 23.6,
+   "_time_s": 24.0
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkBase",
+     "label": "SkBase",
+     "in_body": true,
+     "n_geo": 7,
+     "n_constraints": 21,
+     "used_by": [
+      "Base"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 8,
+     "n_dim_expr": 8,
+     "healthy": true
+    },
+    {
+     "name": "SkHole1",
+     "label": "SkHole1",
+     "in_body": true,
+     "n_geo": 1,
+     "n_constraints": 3,
+     "used_by": [
+      "Hole1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 3,
+     "n_dim_expr": 3,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 15,
+   "n_sketches": 2,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 11,
+   "n_dim_expr": 11,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 3,
+   "n_feature_dims_expr": 3,
+   "feature_expr_share": 1.0,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.3
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 8,
+   "n_aliases": 15,
+   "dims_values": {
+    "BaseLength": 80.0,
+    "BaseHeight": 70.0,
+    "BaseEdge1": 12.0,
+    "BaseEdge2": 12.0,
+    "BaseEdge3": 45.0,
+    "BaseY": 18.0,
+    "BaseY_2": 30.0,
+    "BaseZ": 62.0,
+    "BaseWidth": 70.0,
+    "Overcut": 1.0,
+    "Hole1Dia": 14.0,
+    "Hole1X": 35.0,
+    "Hole1OffY": -6.0,
+    "Hole1Y": 12.0,
+    "Hole1Depth": 12.0
+   },
+   "n_required": 3,
+   "missing": [
+    "slot_w=5",
+    "slot_angle=20"
+   ],
+   "missing_all_design_dims": [
+    "slot_w=5",
+    "slot_angle=20"
+   ],
+   "soft_half_double": [],
+   "truth_dims_all_present": false,
+   "_time_s": 0.3
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": "worker exit 1",
+   "n_tasks": 0,
+   "n_done": 0,
+   "truncated": false,
+   "n_ok": 0,
+   "robust_ratio": null,
+   "failing": [],
+   "inert_aliases": [],
+   "dead_aliases": [],
+   "_time_s": 0.4
+  }
+ },
+ "name": "24_phone_stand",
+ "checker_wall_s": 25.4,
+ "tool_run": {
+  "name": "24_phone_stand",
+  "band": "C",
+  "exit": 0,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 2.2,
+  "report_status": "ok"
+ }
+}

@@ -1,0 +1,328 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/52_micro_holes.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/52_micro_holes.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 4762.36592985178,
+  "volume_out": 4762.36592985178,
+  "volume_rel_error": 0.0,
+  "max_deviation_mm": 1.7763568394002505e-15,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 38
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 4800.0,
+      "expected_volume_delta": 4800.0
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -30.0,
+      "expected_volume_delta": -30.0
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -7.63407,
+      "expected_volume_delta": -7.63407
+    }
+  ],
+  "dims": {
+    "BaseWidth": 40.0,
+    "BaseLength": 40.0,
+    "BaseHeight": 3.0,
+    "Overcut": 1.0,
+    "Pocket1Width": 0.5,
+    "Pocket1Length": 30.0,
+    "Pocket1X": 4.0,
+    "Pocket1Y": 5.0,
+    "Pocket1Depth": 2.0,
+    "Pocket1MaxX": 4.5,
+    "Pocket1MaxY": 35.0,
+    "Hole1Dia": 0.6,
+    "Hole1PCD": 11.313708499,
+    "Hole1PCDStart": 45.0,
+    "Hole1PCDPitch": 90.0,
+    "Hole1CentreDist3": 8.0,
+    "Hole1CentreDist5": 8.0,
+    "Hole1CentreDist6": 8.0,
+    "Hole1CentreDist8": 8.0,
+    "Hole1CentreDist11": 8.0,
+    "Hole1OffX": 7.5,
+    "Hole1OffY": 7.0,
+    "Hole1X": 12.0,
+    "Hole1Y": 12.0,
+    "Hole1Depth": 3.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.02,
+    "recognise": 0.805,
+    "build": 0.418,
+    "verify": 1.93,
+    "total": 3.233
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1Width",
+      "value": 0.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "Pocket1Length",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket1X",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Pocket1Y",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "Pocket1MaxX",
+      "value": 4.5,
+      "unit": "mm",
+      "formula": "Pocket1X + Pocket1Width",
+      "description": "derived max X of Pocket1"
+    },
+    {
+      "alias": "Pocket1MaxY",
+      "value": 35.0,
+      "unit": "mm",
+      "formula": "Pocket1Y + Pocket1Length",
+      "description": "derived max Y of Pocket1"
+    },
+    {
+      "alias": "Hole1Dia",
+      "value": 0.6,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Hole1PCD",
+      "value": 11.313708499,
+      "unit": "mm",
+      "formula": null,
+      "description": "pitch circle diameter"
+    },
+    {
+      "alias": "Hole1PCDStart",
+      "value": 45.0,
+      "unit": "deg",
+      "formula": null,
+      "description": "angle of the first hole"
+    },
+    {
+      "alias": "Hole1PCDPitch",
+      "value": 90.0,
+      "unit": "deg",
+      "formula": null,
+      "description": "pitch angle"
+    },
+    {
+      "alias": "Hole1CentreDist3",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole1CentreDist5",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole1CentreDist6",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole1CentreDist8",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole1CentreDist11",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole1OffX",
+      "value": 7.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Hole1OffY",
+      "value": 7.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Hole1X",
+      "value": 12.0,
+      "unit": "mm",
+      "formula": "Pocket1X + Pocket1Width + Hole1OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Hole1Y",
+      "value": 12.0,
+      "unit": "mm",
+      "formula": "Pocket1Y + Hole1OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Hole1Depth",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": "BaseHeight",
+      "description": "Hole1 depth along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.7763568394002505e-15,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          19.907,
+          11.715,
+          3.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          19.907,
+          11.715,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          20.137,
+          12.267,
+          3.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          28.137,
+          12.267,
+          3.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          11.77,
+          19.807,
+          3.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

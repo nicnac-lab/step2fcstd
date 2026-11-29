@@ -1,0 +1,32 @@
+{
+  "name": "18_shelf_peg",
+  "band": "B",
+  "description": "Shelf peg: d14x3 flange, d6x30 pin with 1 mm tip chamfer.",
+  "tests": "Turned part with chamfer.",
+  "design_dims": {
+    "flange_d": 14,
+    "flange_t": 3,
+    "pin_d": 6,
+    "pin_len": 30,
+    "tip_chamfer": 1
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 1301.666556137371,
+  "area": 992.9665446500378,
+  "solids": 1,
+  "faces": 6,
+  "bbox": {
+    "xmin": -7.0,
+    "ymin": -7.0,
+    "zmin": 0.0,
+    "xmax": 7.0,
+    "ymax": 7.0,
+    "zmax": 33.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 1301.666556137348
+}

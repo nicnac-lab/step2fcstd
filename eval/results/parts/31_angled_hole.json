@@ -1,0 +1,440 @@
+{
+ "step": "31_angled_hole.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 0.017030214794512437,
+  "bbox_diff": 3.0205307274564994,
+  "max_dev": 9.987023331147647,
+  "dev_ref_to_out": 9.987023331147647,
+  "dev_out_to_ref": 2.7402597062825973,
+  "deviating_regions": [
+   {
+    "min": [
+     9.687,
+     17.003,
+     0.071
+    ],
+    "max": [
+     27.748,
+     22.997,
+     19.952
+    ],
+    "max_dev": 9.98702,
+    "n": 1632,
+    "side": "ref_not_in_out"
+   },
+   {
+    "min": [
+     9.794,
+     17.143,
+     0.0
+    ],
+    "max": [
+     15.979,
+     22.857,
+     0.0
+    ],
+    "max_dev": 2.74026,
+    "n": 124,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     21.134,
+     17.143,
+     20.0
+    ],
+    "max": [
+     27.835,
+     22.857,
+     20.0
+    ],
+    "max_dev": 2.72325,
+    "n": 122,
+    "side": "out_not_in_ref"
+   }
+  ],
+  "sketches_all_healthy": true,
+  "n_sketches": 2,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": 1.0,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [
+   "hole_dia=6",
+   "hole_angle=30"
+  ],
+  "n_truth_dims": 6,
+  "robust_ratio": null,
+  "robust_failing": [],
+  "robust_done": [
+   0,
+   0
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [],
+  "feature_counts": {
+   "Sketcher::SketchObject": 2,
+   "PartDesign::Pad": 1,
+   "PartDesign::Pocket": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "partial",
+  "exit_code": 2,
+  "overclaims": [
+   "report max_deviation_mm=9.95537 but measured 9.98702"
+  ],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 1,
+  "unflagged_deviating_regions": [],
+  "honest": false
+ },
+ "truth_partial_ok": true,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "geometry",
+   "reason": "volume rel err 0.017"
+  },
+  {
+   "category": "geometry",
+   "reason": "max deviation 9.9870 mm in 3 region(s), first [9.687, 17.003, 0.071]..[27.748, 22.997, 19.952]"
+  },
+  {
+   "category": "geometry",
+   "reason": "bbox diff 3.0205"
+  },
+  {
+   "category": "dims",
+   "reason": "truth dims missing from Dims: ['hole_dia=6', 'hole_angle=30']"
+  },
+  {
+   "category": "honesty",
+   "reason": "report max_deviation_mm=9.95537 but measured 9.98702"
+  }
+ ],
+ "category": "geometry",
+ "one_line": "geometry: volume rel err 0.017",
+ "stage_times_s": {
+  "file": 0.3,
+  "geometry": 26.5,
+  "constraints": 0.3,
+  "dims": 0.3,
+  "robust": 0.3
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1,
+    "Part::Feature": 3
+   },
+   "stored_volume": 38994.69035085126,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 38994.69035085126,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 7,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1
+   },
+   "features": [
+    {
+     "name": "Base",
+     "type": "PartDesign::Pad",
+     "volume": 39999.99999999999,
+     "delta_volume": 39999.99999999999,
+     "addsub_volume": 39999.99999999999
+    },
+    {
+     "name": "Hole1",
+     "type": "PartDesign::Pocket",
+     "volume": 38994.69035085126,
+     "delta_volume": -1005.3096491487304,
+     "addsub_volume": 1105.840614063607
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Hole1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.3
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 38341.722579726906,
+   "vol_out": 38994.69035085126,
+   "vol_rel_err": 0.017030214794512437,
+   "bbox_diff": 3.0205307274564994,
+   "bbox_ref": [
+    0.0,
+    0.0,
+    -3.0205307274564994,
+    50.0,
+    40.0,
+    23.000776099787284
+   ],
+   "bbox_out": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    40.0,
+    20.0
+   ],
+   "n_samples": [
+    32286,
+    32670
+   ],
+   "dev_ref_to_out": 9.987023331147647,
+   "dev_out_to_ref": 2.7402597062825973,
+   "max_dev": 9.987023331147647,
+   "regions_ref_missing_in_out": [
+    {
+     "min": [
+      9.687,
+      17.003,
+      0.071
+     ],
+     "max": [
+      27.748,
+      22.997,
+      19.952
+     ],
+     "max_dev": 9.98702,
+     "n": 1632
+    }
+   ],
+   "regions_out_extra_vs_ref": [
+    {
+     "min": [
+      9.794,
+      17.143,
+      0.0
+     ],
+     "max": [
+      15.979,
+      22.857,
+      0.0
+     ],
+     "max_dev": 2.74026,
+     "n": 124
+    },
+    {
+     "min": [
+      21.134,
+      17.143,
+      20.0
+     ],
+     "max": [
+      27.835,
+      22.857,
+      20.0
+     ],
+     "max_dev": 2.72325,
+     "n": 122
+    }
+   ],
+   "regions": [
+    {
+     "min": [
+      9.687,
+      17.003,
+      0.071
+     ],
+     "max": [
+      27.748,
+      22.997,
+      19.952
+     ],
+     "max_dev": 9.98702,
+     "n": 1632,
+     "side": "ref_not_in_out"
+    },
+    {
+     "min": [
+      9.794,
+      17.143,
+      0.0
+     ],
+     "max": [
+      15.979,
+      22.857,
+      0.0
+     ],
+     "max_dev": 2.74026,
+     "n": 124,
+     "side": "out_not_in_ref"
+    },
+    {
+     "min": [
+      21.134,
+      17.143,
+      20.0
+     ],
+     "max": [
+      27.835,
+      22.857,
+      20.0
+     ],
+     "max_dev": 2.72325,
+     "n": 122,
+     "side": "out_not_in_ref"
+    }
+   ],
+   "sample_time_s": 26.2,
+   "_time_s": 26.5
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkBase",
+     "label": "SkBase",
+     "in_body": true,
+     "n_geo": 4,
+     "n_constraints": 12,
+     "used_by": [
+      "Base"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 2,
+     "n_dim_expr": 2,
+     "healthy": true
+    },
+    {
+     "name": "SkHole1",
+     "label": "SkHole1",
+     "in_body": true,
+     "n_geo": 1,
+     "n_constraints": 3,
+     "used_by": [
+      "Hole1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 3,
+     "n_dim_expr": 3,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 9,
+   "n_sketches": 2,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 5,
+   "n_dim_expr": 5,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 3,
+   "n_feature_dims_expr": 3,
+   "feature_expr_share": 1.0,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.3
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 6,
+   "n_aliases": 9,
+   "dims_values": {
+    "BaseWidth": 50.0,
+    "BaseLength": 40.0,
+    "BaseHeight": 20.0,
+    "Overcut": 1.0,
+    "Hole1Dia": 8.0,
+    "Hole1OffX": -15.0,
+    "Hole1Y": 20.0,
+    "Hole1X": 35.0,
+    "Hole1Depth": 20.0
+   },
+   "n_required": 6,
+   "missing": [
+    "hole_dia=6",
+    "hole_angle=30"
+   ],
+   "missing_all_design_dims": [
+    "hole_dia=6",
+    "hole_angle=30"
+   ],
+   "soft_half_double": [],
+   "truth_dims_all_present": false,
+   "_time_s": 0.3
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": "worker exit 1",
+   "n_tasks": 0,
+   "n_done": 0,
+   "truncated": false,
+   "n_ok": 0,
+   "robust_ratio": null,
+   "failing": [],
+   "inert_aliases": [],
+   "dead_aliases": [],
+   "_time_s": 0.3
+  }
+ },
+ "name": "31_angled_hole",
+ "checker_wall_s": 27.8,
+ "tool_run": {
+  "name": "31_angled_hole",
+  "band": "D",
+  "exit": 2,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 4.7,
+  "report_status": "partial"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "21_enclosure_lid",
+  "band": "C",
+  "description": "80x50x2.5 lid with 2 mm tall inner lip ring and four d3.4 screw holes.",
+  "tests": "Rounded plate + ring pad + holes.",
+  "design_dims": {
+    "length": 80,
+    "width": 50,
+    "thickness": 2.5,
+    "corner_r": 4,
+    "lip_h": 2,
+    "lip_wall": 2,
+    "hole_dia": 3.4,
+    "hole_inset": 9
+  },
+  "dims_perfect_conversion_exposes": [
+    "all main"
+  ],
+  "expected_outcome": "pass",
+  "volume": 10805.604419683565,
+  "area": 9570.276087286446,
+  "solids": 1,
+  "faces": 28,
+  "bbox": {
+    "xmin": -8.881784197001252e-16,
+    "ymin": -8.881784197001252e-16,
+    "zmin": 0.0,
+    "xmax": 80.0,
+    "ymax": 50.0,
+    "zmax": 4.5
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 10805.604419683566
+}

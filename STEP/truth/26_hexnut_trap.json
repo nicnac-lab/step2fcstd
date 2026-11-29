@@ -1,0 +1,33 @@
+{
+  "name": "26_hexnut_trap",
+  "band": "C",
+  "description": "30x30x8 block, d3.4 bolt hole, M3 hex nut trap (5.6 AF, 2.6 deep) with slide-in slot to +X edge.",
+  "tests": "Hex pocket + slot blended, hole.",
+  "design_dims": {
+    "side": 30,
+    "height": 8,
+    "bolt_d": 3.4,
+    "nut_af": 5.6,
+    "nut_depth": 2.6,
+    "trap_z": 5.4
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 6897.266181386593,
+  "area": 2888.1798953403627,
+  "solids": 1,
+  "faces": 12,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 30.0,
+    "ymax": 30.0,
+    "zmax": 8.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 6897.266181386589
+}

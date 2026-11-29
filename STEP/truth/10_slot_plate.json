@@ -1,0 +1,32 @@
+{
+  "name": "10_slot_plate",
+  "band": "B",
+  "description": "70x30x6 plate with centred through slot 40 long, 8 wide (rounded ends).",
+  "tests": "Obround cut; arcs tangent to lines.",
+  "design_dims": {
+    "length": 70,
+    "width": 30,
+    "thickness": 6,
+    "slot_len": 40,
+    "slot_w": 8
+  },
+  "dims_perfect_conversion_exposes": [
+    "all five"
+  ],
+  "expected_outcome": "pass",
+  "volume": 10762.40710525538,
+  "area": 5322.2654824574365,
+  "solids": 1,
+  "faces": 10,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 70.0,
+    "ymax": 30.0,
+    "zmax": 6.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 10762.40710525538
+}

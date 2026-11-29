@@ -1,0 +1,195 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/10_slot_plate.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/10_slot_plate.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 10762.40710525538,
+  "volume_out": 10762.407105255383,
+  "volume_rel_error": 1.6901325008023784e-16,
+  "max_deviation_mm": 3.730349362740526e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 10
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 12600.0,
+      "expected_volume_delta": 12600.0
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -1837.592895,
+      "expected_volume_delta": -1837.592895
+    }
+  ],
+  "dims": {
+    "BaseWidth": 70.0,
+    "BaseLength": 30.0,
+    "BaseHeight": 6.0,
+    "Overcut": 1.0,
+    "Pocket1R": 4.0,
+    "Pocket1CentreDist1": 32.0,
+    "Pocket1X": 19.0,
+    "Pocket1Y": 11.0,
+    "Pocket1Depth": 6.0,
+    "Pocket1MaxX": 51.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.011,
+    "recognise": 0.274,
+    "build": 0.276,
+    "verify": 0.892,
+    "total": 1.503
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 70.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1R",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket1CentreDist1",
+      "value": 32.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Pocket1X",
+      "value": 19.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Pocket1Y",
+      "value": 11.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": "BaseHeight",
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "Pocket1MaxX",
+      "value": 51.0,
+      "unit": "mm",
+      "formula": "Pocket1X + Pocket1CentreDist1",
+      "description": "derived max X of Pocket1"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 3.730349362740526e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          55.0,
+          15.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          55.0,
+          15.0,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          15.0,
+          15.0,
+          6.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          15.0,
+          15.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          54.236,
+          12.649,
+          1.8
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

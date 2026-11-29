@@ -1,0 +1,35 @@
+{
+  "name": "30_wall_hook",
+  "band": "C",
+  "description": "Wall hook: 20x4x60 backplate with 2 holes, J hook from a 10 wide half annulus (R15/9) fused at the base.",
+  "tests": "Arc extrusion with tangent joins.",
+  "design_dims": {
+    "plate_w": 20,
+    "plate_t": 4,
+    "plate_h": 60,
+    "hook_Ro": 15,
+    "hook_Ri": 9,
+    "hook_w": 10,
+    "hole_d": 4.5
+  },
+  "dims_perfect_conversion_exposes": [
+    "plate dims",
+    "hook radii"
+  ],
+  "expected_outcome": "partial_acceptable: swept/revolved arc segment",
+  "volume": 7331.505087862441,
+  "area": 4507.229379987323,
+  "solids": 1,
+  "faces": 18,
+  "bbox": {
+    "xmin": -10.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 10.0,
+    "ymax": 34.0,
+    "zmax": 60.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 7331.505087862449
+}

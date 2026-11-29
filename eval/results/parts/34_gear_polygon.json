@@ -1,0 +1,311 @@
+{
+ "step": "34_gear_polygon.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 1.1138083451924262e-12,
+  "bbox_diff": 1.6969892158158473e-10,
+  "max_dev": 5.376388589181269e-10,
+  "dev_ref_to_out": 5.376388589181269e-10,
+  "dev_out_to_ref": 5.372390629019073e-10,
+  "deviating_regions": [],
+  "sketches_all_healthy": true,
+  "n_sketches": 2,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": 1.0,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [
+   "bore_d=8"
+  ],
+  "n_truth_dims": 6,
+  "robust_ratio": null,
+  "robust_failing": [],
+  "robust_done": [
+   0,
+   0
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [],
+  "feature_counts": {
+   "Sketcher::SketchObject": 2,
+   "PartDesign::Pad": 1,
+   "PartDesign::Pocket": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "ok",
+  "exit_code": 0,
+  "overclaims": [],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 0,
+  "unflagged_deviating_regions": [],
+  "honest": true
+ },
+ "truth_partial_ok": true,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "dims",
+   "reason": "truth dims missing from Dims: ['bore_d=8']"
+  }
+ ],
+ "category": "dims",
+ "one_line": "dims: truth dims missing from Dims: ['bore_d=8']",
+ "stage_times_s": {
+  "file": 0.7,
+  "geometry": 110.2,
+  "constraints": 0.5,
+  "dims": 0.4,
+  "robust": 0.4
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1,
+    "Part::Feature": 1
+   },
+   "stored_volume": 5865.3721450736375,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 5865.3721450736375,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 54,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 2,
+    "PartDesign::Pad": 1,
+    "PartDesign::Pocket": 1
+   },
+   "features": [
+    {
+     "name": "Base",
+     "type": "PartDesign::Pad",
+     "volume": 6195.690056274757,
+     "delta_volume": 6195.690056274757,
+     "addsub_volume": 6195.690056274757
+    },
+    {
+     "name": "Pocket1",
+     "type": "PartDesign::Pocket",
+     "volume": 5865.3721450736375,
+     "delta_volume": -330.3179112011194,
+     "addsub_volume": 440.4238816014909
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Pocket1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.7
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 5865.372145067105,
+   "vol_out": 5865.3721450736375,
+   "vol_rel_err": 1.1138083451924262e-12,
+   "bbox_diff": 1.6969892158158473e-10,
+   "bbox_ref": [
+    -19.923893961830302,
+    -19.923893961830302,
+    0.0,
+    19.92389396183505,
+    19.92389396183505,
+    6.0
+   ],
+   "bbox_out": [
+    -19.923893962,
+    -19.923893962,
+    0.0,
+    19.923893962,
+    19.923893962,
+    6.0
+   ],
+   "n_samples": [
+    26244,
+    26230
+   ],
+   "dev_ref_to_out": 5.376388589181269e-10,
+   "dev_out_to_ref": 5.372390629019073e-10,
+   "max_dev": 5.376388589181269e-10,
+   "regions_ref_missing_in_out": [],
+   "regions_out_extra_vs_ref": [],
+   "regions": [],
+   "sample_time_s": 109.7,
+   "_time_s": 110.2
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkBase",
+     "label": "SkBase",
+     "in_body": true,
+     "n_geo": 48,
+     "n_constraints": 108,
+     "used_by": [
+      "Base"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 24,
+     "n_dim_expr": 24,
+     "healthy": true
+    },
+    {
+     "name": "SkPocket1",
+     "label": "SkPocket1",
+     "in_body": true,
+     "n_geo": 4,
+     "n_constraints": 11,
+     "used_by": [
+      "Pocket1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 3,
+     "n_dim_expr": 3,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 31,
+   "n_sketches": 2,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 27,
+   "n_dim_expr": 27,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 3,
+   "n_feature_dims_expr": 3,
+   "feature_expr_share": 1.0,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.5
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 6,
+   "n_aliases": 31,
+   "dims_values": {
+    "BaseWidth": 39.847788,
+    "BaseLength": 39.847788,
+    "BaseEdge1": 3.48623,
+    "BaseEdge2": 3.48623,
+    "BaseX": 2.581169,
+    "BaseX_2": -5.913071,
+    "BaseX_3": -8.452365,
+    "BaseX_4": -10.383786,
+    "BaseX_5": -11.471529,
+    "BaseX_6": -12.822908,
+    "BaseX_7": -15.404077,
+    "BaseX_8": -16.296858,
+    "BaseX_9": -16.383041,
+    "BaseX_10": -18.126156,
+    "BaseY": -2.581169,
+    "BaseY_2": 5.913071,
+    "BaseY_3": 8.452365,
+    "BaseY_4": -10.383786,
+    "BaseY_5": -11.471529,
+    "BaseY_6": 12.822908,
+    "BaseY_7": -15.404077,
+    "BaseY_8": -16.296858,
+    "BaseY_9": -16.383041,
+    "BaseY_10": -18.126156,
+    "BaseHeight": 6.0,
+    "Overcut": 1.0,
+    "Pocket1R": 4.0,
+    "Pocket1Edge1": 3.0,
+    "Pocket1OffX": -0.413071,
+    "Pocket1X": 5.5,
+    "Pocket1Depth": 6.0
+   },
+   "n_required": 2,
+   "missing": [
+    "bore_d=8"
+   ],
+   "missing_all_design_dims": [
+    "teeth=12",
+    "root_r=16.5",
+    "tip_r=20",
+    "bore_d=8"
+   ],
+   "soft_half_double": [
+    "teeth=12 (only as half/double)",
+    "bore_d=8 (only as half/double)"
+   ],
+   "truth_dims_all_present": false,
+   "_time_s": 0.4
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": "worker exit 1",
+   "n_tasks": 0,
+   "n_done": 0,
+   "truncated": false,
+   "n_ok": 0,
+   "robust_ratio": null,
+   "failing": [],
+   "inert_aliases": [],
+   "dead_aliases": [],
+   "_time_s": 0.4
+  }
+ },
+ "name": "34_gear_polygon",
+ "checker_wall_s": 112.2,
+ "tool_run": {
+  "name": "34_gear_polygon",
+  "band": "D",
+  "exit": 0,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 13.3,
+  "report_status": "ok"
+ }
+}

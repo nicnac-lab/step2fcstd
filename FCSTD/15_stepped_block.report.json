@@ -1,0 +1,158 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/15_stepped_block.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/15_stepped_block.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 18000.0,
+  "volume_out": 18000.00000000001,
+  "volume_rel_error": 6.063298011819521e-16,
+  "max_deviation_mm": 1.8115356374411762e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 24
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 18000.0,
+      "expected_volume_delta": 18000.0
+    }
+  ],
+  "dims": {
+    "BaseWidth": 60.0,
+    "BaseHeight": 15.0,
+    "BaseEdge1": 5.0,
+    "BaseEdge2": 5.0,
+    "BaseEdge3": 20.0,
+    "BaseEdge4": 20.0,
+    "BaseLength": 30.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.009,
+    "recognise": 0.277,
+    "build": 0.168,
+    "verify": 0.723,
+    "total": 1.229
+  },
+  "warnings": [],
+  "primary_axis": "Y",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 60.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall height (Z)"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge2",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge3",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseEdge4",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Y"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.8115356374411762e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          30.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          30.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          30.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          30.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          60.0,
+          30.0,
+          15.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

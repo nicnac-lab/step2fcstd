@@ -1,0 +1,36 @@
+{
+  "name": "27_nameplate",
+  "band": "C",
+  "description": "100x30x4 plate r3 corners, 90x20x1 recess with r2 corners, two d3.5 end holes (holes sit partly in recess? no: x=5 / 95 overlap recess edge).",
+  "tests": "Shallow recess with corner radii, holes breaking into recess.",
+  "design_dims": {
+    "length": 100,
+    "width": 30,
+    "thickness": 4,
+    "corner_r": 3,
+    "rec_l": 90,
+    "rec_w": 20,
+    "rec_depth": 1,
+    "rec_r": 2,
+    "hole_d": 3.5
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 10105.18307240354,
+  "area": 7251.997772071608,
+  "solids": 1,
+  "faces": 23,
+  "bbox": {
+    "xmin": -4.440892098500626e-16,
+    "ymin": -4.440892098500626e-16,
+    "zmin": 0.0,
+    "xmax": 100.0,
+    "ymax": 30.0,
+    "zmax": 4.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 10105.18307240354
+}

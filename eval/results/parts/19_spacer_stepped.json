@@ -1,0 +1,257 @@
+{
+ "step": "19_spacer_stepped.stp",
+ "stages": {},
+ "measured": {
+  "file_ok": true,
+  "file_problems": [],
+  "vol_rel_err": 7.237528875152537e-16,
+  "bbox_diff": 5.7312795178270144e-15,
+  "max_dev": 9.641970809790896e-15,
+  "dev_ref_to_out": 9.641970809790896e-15,
+  "dev_out_to_ref": 9.503052289860783e-15,
+  "deviating_regions": [],
+  "sketches_all_healthy": true,
+  "n_sketches": 1,
+  "unhealthy_sketches": [],
+  "orphan_sketches": [],
+  "stale_fully_constrained_prop": [],
+  "sketch_expr_share": 1.0,
+  "feature_expr_share": null,
+  "hardcoded": [],
+  "hardcoded_features": [],
+  "expr_unknown_alias": [],
+  "has_dims": true,
+  "truth_missing": [
+   "d1=20",
+   "d2=12",
+   "bore=4"
+  ],
+  "n_truth_dims": 5,
+  "robust_ratio": 1.0,
+  "robust_failing": [],
+  "robust_done": [
+   10,
+   10
+  ],
+  "robust_truncated": false,
+  "dead_aliases": [],
+  "feature_counts": {
+   "Sketcher::SketchObject": 1,
+   "PartDesign::Revolution": 1
+  },
+  "zero_effect_features": [],
+  "duplicate_candidates": []
+ },
+ "honesty": {
+  "report_status": "ok",
+  "exit_code": 0,
+  "overclaims": [],
+  "underclaims": [],
+  "inconsistencies": [],
+  "n_flags": 0,
+  "unflagged_deviating_regions": [],
+  "honest": true
+ },
+ "truth_partial_ok": false,
+ "grade": "FAIL",
+ "fail_reasons": [
+  {
+   "category": "dims",
+   "reason": "truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']"
+  }
+ ],
+ "category": "dims",
+ "one_line": "dims: truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']",
+ "stage_times_s": {
+  "file": 0.3,
+  "geometry": 11.5,
+  "constraints": 0.3,
+  "dims": 0.3,
+  "robust": 0.6
+ },
+ "stage_failures": {},
+ "raw": {
+  "file": {
+   "n_bodies": 1,
+   "objects": {
+    "Spreadsheet::Sheet": 1,
+    "PartDesign::Body": 1,
+    "App::Origin": 1,
+    "App::Line": 3,
+    "App::Plane": 3,
+    "App::Point": 1,
+    "Sketcher::SketchObject": 1,
+    "PartDesign::Revolution": 1,
+    "Part::Feature": 1
+   },
+   "stored_volume": 2513.274122871836,
+   "stored_null": false,
+   "object_errors": [],
+   "object_errors_first_pass": [],
+   "shape_null": false,
+   "recomputed_volume": 2513.274122871836,
+   "valid": true,
+   "n_solids": 1,
+   "n_shells": 1,
+   "n_faces": 6,
+   "check_ok": true,
+   "stale_stored_shape": false,
+   "feature_counts": {
+    "Sketcher::SketchObject": 1,
+    "PartDesign::Revolution": 1
+   },
+   "features": [
+    {
+     "name": "Revolution1",
+     "type": "PartDesign::Revolution",
+     "volume": 2513.274122871836,
+     "delta_volume": 2513.274122871836,
+     "addsub_volume": 2513.274122871836
+    }
+   ],
+   "zero_effect_features": [],
+   "duplicate_candidates": [],
+   "tip": "Revolution1",
+   "tip_is_last": true,
+   "problems": [],
+   "ok": true,
+   "_time_s": 0.3
+  },
+  "geometry": {
+   "ref_n_solids": 1,
+   "vol_ref": 2513.274122871834,
+   "vol_out": 2513.274122871836,
+   "vol_rel_err": 7.237528875152537e-16,
+   "bbox_diff": 5.7312795178270144e-15,
+   "bbox_ref": [
+    -10.0,
+    -10.0,
+    0.0,
+    10.0,
+    10.0,
+    15.0
+   ],
+   "bbox_out": [
+    -10.000000000000004,
+    -10.000000000000002,
+    -5.7312795178270144e-15,
+    10.000000000000002,
+    10.000000000000002,
+    15.000000000000004
+   ],
+   "n_samples": [
+    17956,
+    17972
+   ],
+   "dev_ref_to_out": 9.641970809790896e-15,
+   "dev_out_to_ref": 9.503052289860783e-15,
+   "max_dev": 9.641970809790896e-15,
+   "regions_ref_missing_in_out": [],
+   "regions_out_extra_vs_ref": [],
+   "regions": [],
+   "sample_time_s": 11.2,
+   "_time_s": 11.5
+  },
+  "constraints": {
+   "sketches": [
+    {
+     "name": "SkRevolution1",
+     "label": "SkRevolution1",
+     "in_body": true,
+     "n_geo": 6,
+     "n_constraints": 18,
+     "used_by": [
+      "Revolution1",
+      "Revolution1"
+     ],
+     "orphan": false,
+     "empty": false,
+     "solve": 0,
+     "dof": 0,
+     "fully_constrained_prop": true,
+     "conflicting": [],
+     "redundant": [],
+     "partially_redundant": [],
+     "malformed": [],
+     "prop_stale": false,
+     "n_dim": 5,
+     "n_dim_expr": 5,
+     "healthy": true
+    }
+   ],
+   "has_dims_sheet": true,
+   "n_aliases": 5,
+   "n_sketches": 1,
+   "all_healthy": true,
+   "orphans": [],
+   "empties": [],
+   "stale_props": [],
+   "n_dim_constraints": 5,
+   "n_dim_expr": 5,
+   "sketch_expr_share": 1.0,
+   "hardcoded_dim_constraints": [],
+   "n_hardcoded": 0,
+   "expr_unknown_alias": [],
+   "n_feature_dims": 0,
+   "n_feature_dims_expr": 0,
+   "feature_expr_share": null,
+   "hardcoded_feature_dims": [],
+   "total_expr_share": 1.0,
+   "_time_s": 0.3
+  },
+  "dims": {
+   "has_dims": true,
+   "n_truth_dims": 5,
+   "n_aliases": 5,
+   "dims_values": {
+    "Revolution1Radius1": 10.0,
+    "Revolution1Radius2": 6.0,
+    "Revolution1Radius3": 2.0,
+    "Revolution1Shoulder1": 5.0,
+    "Revolution1Shoulder2": 15.0
+   },
+   "n_required": 5,
+   "missing": [
+    "d1=20",
+    "d2=12",
+    "bore=4"
+   ],
+   "missing_all_design_dims": [
+    "d1=20",
+    "d2=12",
+    "bore=4"
+   ],
+   "soft_half_double": [
+    "d1=20 (only as half/double)",
+    "d2=12 (only as half/double)",
+    "bore=4 (only as half/double)"
+   ],
+   "truth_dims_all_present": false,
+   "_time_s": 0.3
+  },
+  "robust": {
+   "skipped_aliases": [],
+   "crashed": null,
+   "n_tasks": 10,
+   "n_done": 10,
+   "truncated": false,
+   "n_ok": 10,
+   "robust_ratio": 1.0,
+   "failing": [],
+   "inert_aliases": [],
+   "dead_aliases": [],
+   "_time_s": 0.6
+  }
+ },
+ "name": "19_spacer_stepped",
+ "checker_wall_s": 13.1,
+ "tool_run": {
+  "name": "19_spacer_stepped",
+  "band": "B",
+  "exit": 0,
+  "timeout": false,
+  "crash": "",
+  "wall_s": 2.0,
+  "report_status": "ok"
+ }
+}

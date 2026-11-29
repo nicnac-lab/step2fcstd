@@ -1,0 +1,32 @@
+{
+  "name": "16_chamfer_block",
+  "band": "B",
+  "description": "40x30x15 block, 2 mm chamfer on top edges, 1 mm on bottom edges.",
+  "tests": "3D chamfers, two sizes.",
+  "design_dims": {
+    "length": 40,
+    "width": 30,
+    "height": 15,
+    "top_chamfer": 2,
+    "bottom_chamfer": 1
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 17661.999999999996,
+  "area": 4245.685424949236,
+  "solids": 1,
+  "faces": 14,
+  "bbox": {
+    "xmin": -1.1102230246251565e-16,
+    "ymin": -4.440892098500626e-15,
+    "zmin": -1.1102230246251565e-16,
+    "xmax": 40.0,
+    "ymax": 30.0,
+    "zmax": 15.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 17661.999999999996
+}

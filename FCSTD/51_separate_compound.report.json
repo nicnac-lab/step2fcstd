@@ -1,0 +1,214 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/51_separate_compound.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/51_separate_compound.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 7983.406894244907,
+  "volume_out": 4721.460183660255,
+  "volume_rel_error": 0.40859081264367597,
+  "max_deviation_mm": 70.25667228100119,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 4800.0,
+      "expected_volume_delta": 4800.0
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -78.539816,
+      "expected_volume_delta": -78.539816
+    }
+  ],
+  "dims": {
+    "BaseWidth": 40.0,
+    "BaseLength": 30.0,
+    "BaseHeight": 4.0,
+    "Overcut": 1.0,
+    "Hole1Dia": 5.0,
+    "Hole1X": 20.0,
+    "Hole1Y": 15.0,
+    "Hole1Depth": 4.0
+  },
+  "flagged": [
+    {
+      "kind": "unsupported",
+      "faces": 3,
+      "area": 980.1769,
+      "bbox": [
+        64.0,
+        9.0,
+        0.0,
+        76.0,
+        21.0,
+        20.0
+      ],
+      "volume": 2261.9467,
+      "note": "separate solid (disjoint or touching only along an edge/vertex): not part of the Body, kept as reference object ExtraSolid1"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 6,
+      "area": 600.0,
+      "bbox": [
+        100.0,
+        5.0,
+        0.0,
+        110.0,
+        15.0,
+        10.0
+      ],
+      "volume": 1000.0,
+      "note": "separate solid (disjoint or touching only along an edge/vertex): not part of the Body, kept as reference object ExtraSolid2"
+    }
+  ],
+  "timings_s": {
+    "load": 0.017,
+    "recognise": 0.105,
+    "build": 0.222,
+    "verify": 1.534,
+    "total": 1.929
+  },
+  "warnings": [
+    "fused 3 input solids",
+    "input has 3 disjoint solids after fusion",
+    "2 further disjoint solid(s) not built; kept as reference and flagged"
+  ],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Hole1Dia",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Hole1X",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Hole1Y",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Hole1Depth",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": "BaseHeight",
+      "description": "Hole1 depth along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 8.881784197001252e-15,
+    "ref_faces_over_tol": 9,
+    "ref_faces_over_tol_area": 1580.1769079200153,
+    "worst": [
+      {
+        "dev": 70.25667,
+        "surface": "Plane",
+        "at": [
+          110.0,
+          5.0,
+          10.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 70.25667,
+        "surface": "Plane",
+        "at": [
+          110.0,
+          5.0,
+          10.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 70.25667,
+        "surface": "Plane",
+        "at": [
+          110.0,
+          15.0,
+          10.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 70.25667,
+        "surface": "Plane",
+        "at": [
+          110.0,
+          15.0,
+          10.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 70.0,
+        "surface": "Plane",
+        "at": [
+          110.0,
+          15.0,
+          0.0
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  },
+  "body_valid": true
+}

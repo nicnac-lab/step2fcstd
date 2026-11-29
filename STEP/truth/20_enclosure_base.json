@@ -1,0 +1,43 @@
+{
+  "name": "20_enclosure_base",
+  "band": "C",
+  "description": "80x50x30 open-top enclosure, wall 2, corner r4, 1 mm lip step at top, four d7 screw bosses with d2.6 pilot holes.",
+  "tests": "Shell with cavity, lip, bosses, pilot holes.",
+  "design_dims": {
+    "length": 80,
+    "width": 50,
+    "height": 30,
+    "wall": 2,
+    "corner_r": 4,
+    "lip_h": 2,
+    "boss_od": 7,
+    "pilot_d": 2.6,
+    "boss_inset": 9,
+    "boss_h": 20
+  },
+  "dims_perfect_conversion_exposes": [
+    "length",
+    "width",
+    "height",
+    "wall",
+    "corner_r",
+    "boss_od",
+    "pilot_d"
+  ],
+  "expected_outcome": "partial_acceptable: internal fillets+bosses are hard; pass preferred",
+  "volume": 24175.079307120453,
+  "area": 24400.955471576457,
+  "solids": 1,
+  "faces": 44,
+  "bbox": {
+    "xmin": -8.881784197001252e-16,
+    "ymin": -8.881784197001252e-16,
+    "zmin": 0.0,
+    "xmax": 80.0,
+    "ymax": 50.0,
+    "zmax": 30.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 24175.07930712049
+}

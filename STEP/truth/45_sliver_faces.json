@@ -1,0 +1,33 @@
+{
+  "name": "45_sliver_faces",
+  "band": "E",
+  "description": "40x30x10 block with 0.03 mm raised pad on top and a 0.08 mm wide slit 3 mm deep through full Y.",
+  "tests": "Tiny faces below default tolerance 0.01-ish.",
+  "design_dims": {
+    "length": 40,
+    "width": 30,
+    "height": 10,
+    "pad_h": 0.03,
+    "slit_w": 0.08,
+    "slit_depth": 3
+  },
+  "dims_perfect_conversion_exposes": [
+    "block dims"
+  ],
+  "expected_outcome": "partial_acceptable (slivers); must not crash or lose the body",
+  "volume": 12001.75,
+  "area": 3980.4459271247447,
+  "solids": 1,
+  "faces": 15,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": -3.469446951953614e-18,
+    "zmin": -3.469446951953614e-18,
+    "xmax": 40.0,
+    "ymax": 30.0,
+    "zmax": 10.03
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 12001.75
+}

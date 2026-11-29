@@ -1,0 +1,33 @@
+{
+  "name": "42_countersink_plate",
+  "band": "D",
+  "description": "60x40x6 plate, four 90-degree countersunk holes (d4.5 shank, head d9 at top).",
+  "tests": "Conical hole faces.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "thickness": 6,
+    "shank_d": 4.5,
+    "head_d": 9,
+    "angle": 90
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "partial_acceptable: conical cuts",
+  "volume": 13827.444738883256,
+  "area": 6163.876386434464,
+  "solids": 1,
+  "faces": 14,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 40.0,
+    "zmax": 6.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 13827.444738883352
+}

@@ -1,0 +1,149 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/17_fillet_top_block.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/17_fillet_top_block.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 29189.527813610253,
+  "volume_out": 29189.5278235117,
+  "volume_rel_error": 3.3921230123078154e-10,
+  "max_deviation_mm": 4.761738139868363e-13,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 30000.0,
+      "expected_volume_delta": 30000.0
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "sketch": null,
+      "volume_delta": -810.472176,
+      "expected_volume_delta": -810.472176
+    }
+  ],
+  "dims": {
+    "BaseWidth": 50.0,
+    "BaseLength": 30.0,
+    "BaseHeight": 20.0,
+    "Fillet1R": 5.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.011,
+    "recognise": 0.063,
+    "build": 0.234,
+    "verify": 0.931,
+    "total": 1.299
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 50.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Fillet1R",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "fillet radius"
+    }
+  ],
+  "blends": [
+    {
+      "kind": "fillet",
+      "size": 5.0,
+      "faces": 4,
+      "feature": "Fillet1",
+      "applied": true
+    }
+  ],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 4.761738139868363e-13,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          0.004,
+          29.996,
+          15.196
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          49.996,
+          29.996,
+          15.196
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          49.994,
+          0.006,
+          15.254
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          49.994,
+          29.994,
+          15.254
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          49.985,
+          29.985,
+          15.387
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

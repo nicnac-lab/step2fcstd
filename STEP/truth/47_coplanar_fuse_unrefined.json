@@ -1,0 +1,35 @@
+{
+  "name": "47_coplanar_fuse_unrefined",
+  "band": "E",
+  "description": "Three abutting 30x20x10 blocks fused WITHOUT removeSplitter (coplanar split faces) plus a d8x5 boss on top.",
+  "tests": "Coplanar faces from booleans must merge.",
+  "design_dims": {
+    "total_length": 90,
+    "width": 20,
+    "height": 10,
+    "boss_d": 8,
+    "boss_h": 5
+  },
+  "dims_perfect_conversion_exposes": [
+    "length 90",
+    "width",
+    "height",
+    "boss"
+  ],
+  "expected_outcome": "pass",
+  "volume": 18251.32741228718,
+  "area": 5925.663706143591,
+  "solids": 1,
+  "faces": 16,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 90.0,
+    "ymax": 20.0,
+    "zmax": 15.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 18251.32741228718
+}

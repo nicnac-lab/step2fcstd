@@ -1,0 +1,36 @@
+{
+  "name": "02_plate_4holes",
+  "band": "A",
+  "description": "80x50x5 plate with four d4 through holes inset 8 mm.",
+  "tests": "Through holes, symmetric rectangular pattern.",
+  "design_dims": {
+    "length": 80,
+    "width": 50,
+    "thickness": 5,
+    "hole_dia": 4,
+    "hole_inset": 8
+  },
+  "dims_perfect_conversion_exposes": [
+    "length",
+    "width",
+    "thickness",
+    "hole_dia",
+    "hole_inset (or hole positions)"
+  ],
+  "expected_outcome": "pass",
+  "volume": 19748.672587712816,
+  "area": 9450.796447372306,
+  "solids": 1,
+  "faces": 10,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 80.0,
+    "ymax": 50.0,
+    "zmax": 5.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 19748.672587712816
+}

@@ -1,0 +1,35 @@
+{
+  "name": "14_ribbed_plate",
+  "band": "B",
+  "description": "60x40x3 plate with three 2 mm ribs 10 tall, spaced 15.",
+  "tests": "Thin ribs, pattern.",
+  "design_dims": {
+    "length": 60,
+    "width": 40,
+    "plate_t": 3,
+    "rib_t": 2,
+    "rib_h": 10,
+    "rib_pitch": 15,
+    "rib_x0": 14
+  },
+  "dims_perfect_conversion_exposes": [
+    "all",
+    "rib count"
+  ],
+  "expected_outcome": "pass",
+  "volume": 9599.999999999996,
+  "area": 7920.0,
+  "solids": 1,
+  "faces": 18,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 40.0,
+    "zmax": 13.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 9599.999999999996
+}

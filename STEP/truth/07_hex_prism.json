@@ -1,0 +1,30 @@
+{
+  "name": "07_hex_prism",
+  "band": "A",
+  "description": "Hexagonal prism, 20 across flats, 12 tall, centred at origin.",
+  "tests": "Regular polygon sketch constraints.",
+  "design_dims": {
+    "across_flats": 20,
+    "height": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "across_flats or circumradius",
+    "height"
+  ],
+  "expected_outcome": "pass",
+  "volume": 4156.921938165306,
+  "area": 1524.2047106606121,
+  "solids": 1,
+  "faces": 8,
+  "bbox": {
+    "xmin": -11.547005383792516,
+    "ymin": -10.0,
+    "zmin": 0.0,
+    "xmax": 11.547005383792516,
+    "ymax": 10.000000000000002,
+    "zmax": 12.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 4156.921938164898
+}

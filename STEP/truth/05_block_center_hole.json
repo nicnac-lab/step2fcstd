@@ -1,0 +1,32 @@
+{
+  "name": "05_block_center_hole",
+  "band": "A",
+  "description": "40x40x15 block, centred d12 through hole.",
+  "tests": "Centred hole; hole position equals half-size.",
+  "design_dims": {
+    "side": 40,
+    "height": 15,
+    "hole_dia": 12
+  },
+  "dims_perfect_conversion_exposes": [
+    "side",
+    "height",
+    "hole_dia"
+  ],
+  "expected_outcome": "pass",
+  "volume": 22303.53996706151,
+  "area": 5939.292006587698,
+  "solids": 1,
+  "faces": 7,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 40.0,
+    "ymax": 40.0,
+    "zmax": 15.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 22303.53996706151
+}

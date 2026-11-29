@@ -1,0 +1,35 @@
+{
+  "name": "51_separate_compound",
+  "band": "E",
+  "description": "Compound of three disjoint solids (plate with hole, cylinder, cube) 30 mm apart.",
+  "tests": "Disjoint multi-solid input.",
+  "design_dims": {
+    "plate": [
+      40,
+      30,
+      4
+    ],
+    "cyl_d": 12,
+    "cyl_h": 20,
+    "cube": 10
+  },
+  "dims_perfect_conversion_exposes": [
+    "per-solid dims"
+  ],
+  "expected_outcome": "partial_acceptable: README says only the largest is built; others must be listed",
+  "volume": 7983.406894244907,
+  "area": 4563.738852821938,
+  "solids": 3,
+  "faces": 16,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 110.0,
+    "ymax": 30.0,
+    "zmax": 20.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 7983.406894244907
+}

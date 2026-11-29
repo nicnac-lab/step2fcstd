@@ -1,0 +1,126 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/08_washer.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/08_washer.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 934.6238144429633,
+  "volume_out": 934.6238144429643,
+  "volume_rel_error": 1.0947522668297955e-15,
+  "max_deviation_mm": 1.0395861869767154e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkRevolution1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Revolution1",
+      "type": "Revolution",
+      "sketch": "SkRevolution1",
+      "volume_delta": 934.623814,
+      "expected_volume_delta": 934.623814
+    }
+  ],
+  "dims": {
+    "Revolution1Radius1": 12.0,
+    "Revolution1Radius2": 5.0,
+    "Revolution1Shoulder1": 2.5
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.012,
+    "recognise": 0.479,
+    "build": 0.171,
+    "verify": 0.529,
+    "total": 1.267
+  },
+  "warnings": [],
+  "primary_axis": "RZ",
+  "dims_table": [
+    {
+      "alias": "Revolution1Radius1",
+      "value": 12.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Radius2",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned radius (distance from axis)"
+    },
+    {
+      "alias": "Revolution1Shoulder1",
+      "value": 2.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "axial position of a shoulder"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.0395861869767154e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          7.637,
+          9.256,
+          0.833
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          11.467,
+          3.537,
+          2.5
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.299,
+          11.996,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          -11.818,
+          2.084,
+          -0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          -11.818,
+          2.084,
+          -0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

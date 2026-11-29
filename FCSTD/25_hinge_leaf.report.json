@@ -1,0 +1,317 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/25_hinge_leaf.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/25_hinge_leaf.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 4845.405927988039,
+  "volume_out": 4845.405927988051,
+  "volume_rel_error": 2.4401322198318926e-15,
+  "max_deviation_mm": 5.767178505680304e-14,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 14
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 16
+    },
+    {
+      "name": "SkHole1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkHole2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 6
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 5660.973355,
+      "expected_volume_delta": 5660.973355
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -596.991118,
+      "expected_volume_delta": -596.991118
+    },
+    {
+      "name": "Hole1",
+      "type": "Pocket",
+      "sketch": "SkHole1",
+      "volume_delta": -160.849544,
+      "expected_volume_delta": -160.849544
+    },
+    {
+      "name": "Hole2",
+      "type": "Pocket",
+      "sketch": "SkHole2",
+      "volume_delta": -57.726765,
+      "expected_volume_delta": -57.726765
+    }
+  ],
+  "dims": {
+    "BaseR": 4.0,
+    "BaseEdge1": 3.0,
+    "BaseEdge2": 45.0,
+    "BaseX": 4.0,
+    "BaseLength": 30.0,
+    "Pocket1Y": 20.0,
+    "Overcut": 1.0,
+    "Pocket1R": 4.0,
+    "Pocket1Edge1": 5.0,
+    "Pocket1Edge2": 6.0,
+    "Pocket1Z": -1.0,
+    "Pocket1Depth": 10.0,
+    "Hole1Dia": 3.2,
+    "Hole1Depth": 30.0,
+    "Hole2Dia": 3.5,
+    "Hole2CentreDist1": 20.0,
+    "Hole2OffX": -11.0,
+    "Hole2OffY": -5.0,
+    "Hole2X": 42.0,
+    "Hole2Y": 15.0,
+    "Hole2Depth": 3.0,
+    "Hole2MinX": 22.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.024,
+    "recognise": 1.312,
+    "build": 0.543,
+    "verify": 2.048,
+    "total": 4.002
+  },
+  "warnings": [],
+  "primary_axis": "Y",
+  "dims_table": [
+    {
+      "alias": "BaseR",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "BaseEdge2",
+      "value": 45.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "BaseX",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Y"
+    },
+    {
+      "alias": "Pocket1Y",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 sketch plane (Y)"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1R",
+      "value": 4.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket1Edge1",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Z)"
+    },
+    {
+      "alias": "Pocket1Edge2",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (X)"
+    },
+    {
+      "alias": "Pocket1Z",
+      "value": -1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Z"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 10.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Y"
+    },
+    {
+      "alias": "Hole1Dia",
+      "value": 3.2,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Hole1Depth",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": "BaseLength",
+      "description": "Hole1 depth along Y"
+    },
+    {
+      "alias": "Hole2Dia",
+      "value": 3.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Hole2CentreDist1",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "centre distance"
+    },
+    {
+      "alias": "Hole2OffX",
+      "value": -11.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along X from a related edge"
+    },
+    {
+      "alias": "Hole2OffY",
+      "value": -5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "offset along Y from a related edge"
+    },
+    {
+      "alias": "Hole2X",
+      "value": 42.0,
+      "unit": "mm",
+      "formula": "BaseX - (-(BaseR)) + BaseEdge2 + Hole2OffX",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Hole2Y",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": "Pocket1Y + Hole2OffY",
+      "description": "absolute position (derived)"
+    },
+    {
+      "alias": "Hole2Depth",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": "BaseEdge1",
+      "description": "Hole2 depth along Z"
+    },
+    {
+      "alias": "Hole2MinX",
+      "value": 22.0,
+      "unit": "mm",
+      "formula": "BaseX - (-(BaseR)) + BaseEdge2 + Hole2OffX - (Hole2CentreDist1)",
+      "description": "derived min X of Hole2"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 5.767178505680304e-14,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.0,
+          30.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.0,
+          30.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.0,
+          30.0,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.0,
+          30.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          53.0,
+          30.0,
+          -0.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

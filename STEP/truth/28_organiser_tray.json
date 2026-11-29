@@ -1,0 +1,35 @@
+{
+  "name": "28_organiser_tray",
+  "band": "C",
+  "description": "120x80x25 tray, r5 outer corners, three filleted compartments (one 50x72, two 58x34), floor 2, vertical r3 and floor r1.5.",
+  "tests": "Multiple pockets with vertical and floor fillets.",
+  "design_dims": {
+    "length": 120,
+    "width": 80,
+    "height": 25,
+    "floor": 2,
+    "outer_r": 5,
+    "comp_corner_r": 3,
+    "floor_fillet": 1.5,
+    "wall": 4
+  },
+  "dims_perfect_conversion_exposes": [
+    "all main"
+  ],
+  "expected_outcome": "partial_acceptable: floor fillets can be hard; pass preferred",
+  "volume": 66769.56285624707,
+  "area": 42276.03325701563,
+  "solids": 1,
+  "faces": 61,
+  "bbox": {
+    "xmin": -8.881784197001252e-16,
+    "ymin": -8.881784197001252e-16,
+    "zmin": 0.0,
+    "xmax": 120.0,
+    "ymax": 80.0,
+    "zmax": 25.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 66769.56285624707
+}

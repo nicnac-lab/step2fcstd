@@ -1,0 +1,32 @@
+{
+  "name": "15_stepped_block",
+  "band": "B",
+  "description": "Three 20 mm wide steps of height 5/10/15, depth 30.",
+  "tests": "Stepped heights; staircase profile.",
+  "design_dims": {
+    "step_w": 20,
+    "depth": 30,
+    "h1": 5,
+    "h2": 10,
+    "h3": 15
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 18000.0,
+  "area": 5700.0,
+  "solids": 1,
+  "faces": 10,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 30.0,
+    "zmax": 15.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 18000.0
+}

@@ -1,0 +1,171 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/16_chamfer_block.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/16_chamfer_block.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "ok",
+  "volume_ref": 17661.999999999996,
+  "volume_out": 17661.999999999993,
+  "volume_rel_error": 2.0597773791709397e-16,
+  "max_deviation_mm": 4.02752434674293e-15,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 18000.0,
+      "expected_volume_delta": 18000.0
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "sketch": null,
+      "volume_delta": -269.333333,
+      "expected_volume_delta": -269.333333
+    },
+    {
+      "name": "Chamfer2",
+      "type": "Chamfer",
+      "sketch": null,
+      "volume_delta": -68.666667,
+      "expected_volume_delta": -68.666667
+    }
+  ],
+  "dims": {
+    "BaseWidth": 40.0,
+    "BaseLength": 30.0,
+    "BaseHeight": 15.0,
+    "Chamfer1Size": 2.0,
+    "Chamfer2Size": 1.0
+  },
+  "flagged": [],
+  "timings_s": {
+    "load": 0.012,
+    "recognise": 0.088,
+    "build": 0.272,
+    "verify": 0.725,
+    "total": 1.153
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 15.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Chamfer1Size",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "chamfer distance"
+    },
+    {
+      "alias": "Chamfer2Size",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "chamfer distance"
+    }
+  ],
+  "blends": [
+    {
+      "kind": "chamfer",
+      "size": 2.0,
+      "faces": 4,
+      "feature": "Chamfer1",
+      "applied": true
+    },
+    {
+      "kind": "chamfer",
+      "size": 1.0,
+      "faces": 4,
+      "feature": "Chamfer2",
+      "applied": true
+    }
+  ],
+  "unsupported_input_faces": 0,
+  "verification": {
+    "max_deviation_unflagged_mm": 4.02752434674293e-15,
+    "ref_faces_over_tol": 0,
+    "ref_faces_over_tol_area": 0,
+    "worst": [
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          13.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          13.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          13.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          13.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          30.0,
+          13.0
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

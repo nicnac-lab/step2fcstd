@@ -1,0 +1,34 @@
+{
+  "name": "44_unrounded_values",
+  "band": "E",
+  "description": "Block 37.284619302 x 21.907340211 x 8.318273614, vertical fillets r2.718281828, hole d5.123456789 at (11.3141592653, 10.9540311).",
+  "tests": "Tolerance tolerance; no snapping to round numbers required.",
+  "design_dims": {
+    "length": 37.284619302,
+    "width": 21.907340211,
+    "height": 8.318273614,
+    "fillet_r": 2.718281828,
+    "hole_d": 5.123456789,
+    "hole_x": 11.3141592653,
+    "hole_y": 10.9540311
+  },
+  "dims_perfect_conversion_exposes": [
+    "all with unrounded values (snapping optional)"
+  ],
+  "expected_outcome": "pass",
+  "volume": 6570.167348023455,
+  "area": 2659.514547241004,
+  "solids": 1,
+  "faces": 11,
+  "bbox": {
+    "xmin": -4.440892098500626e-16,
+    "ymin": -4.440892098500626e-16,
+    "zmin": 0.0,
+    "xmax": 37.284619302,
+    "ymax": 21.907340211,
+    "zmax": 8.318273614
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 6570.167348023455
+}

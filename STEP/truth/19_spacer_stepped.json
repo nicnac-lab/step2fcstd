@@ -1,0 +1,32 @@
+{
+  "name": "19_spacer_stepped",
+  "band": "B",
+  "description": "Stepped spacer d20x5 + d12x10 with d4 bore.",
+  "tests": "Revolve-like stepped profile or two pads.",
+  "design_dims": {
+    "d1": 20,
+    "h1": 5,
+    "d2": 12,
+    "h2": 10,
+    "bore": 4
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 2513.274122871834,
+  "area": 1482.8317324943825,
+  "solids": 1,
+  "faces": 6,
+  "bbox": {
+    "xmin": -10.0,
+    "ymin": -10.0,
+    "zmin": 0.0,
+    "xmax": 10.0,
+    "ymax": 10.0,
+    "zmax": 15.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 2513.274122871834
+}

@@ -1,0 +1,422 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/33_knob_flats.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/33_knob_flats.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 19746.625174676654,
+  "volume_out": 20803.207796206207,
+  "volume_rel_error": 0.053506997382242766,
+  "max_deviation_mm": 2.429774215794446,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 23
+    },
+    {
+      "name": "SkPad2",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 3
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 6
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 12632.357918,
+      "expected_volume_delta": 12632.357918
+    },
+    {
+      "name": "Pad2",
+      "type": "Pad",
+      "sketch": "SkPad2",
+      "volume_delta": 8443.809921,
+      "expected_volume_delta": 8443.809921
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -272.960043,
+      "expected_volume_delta": -272.960043
+    }
+  ],
+  "dims": {
+    "BaseWidth": 37.6,
+    "BaseLength": 39.534979631,
+    "BaseEdge1": 12.216980578,
+    "BaseX": -11.619038988,
+    "BaseY": -15.992235197,
+    "BaseHeight": 11.0,
+    "Pad2Dia": 39.19,
+    "Pad2Height": 7.0,
+    "Pad2TopZ": 18.0,
+    "Overcut": 1.0,
+    "Pocket1R": 3.0,
+    "Pocket1X": 1.5,
+    "Pocket1Depth": 12.0,
+    "TotalHeight": 18.0
+  },
+  "flagged": [
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -19.625,
+        -19.625,
+        11.0,
+        19.625,
+        19.625,
+        11.08
+      ],
+      "volume": 0.1478,
+      "note": "material not reproduced; surfaces: cone, plane; material missing from model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        11.164282,
+        -16.257181,
+        10.620027,
+        11.986496,
+        -15.605396,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        18.518945,
+        -6.54249,
+        10.620027,
+        18.9365,
+        -5.630331,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -0.458059,
+        -19.76749,
+        10.620027,
+        0.458059,
+        -19.61973,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        18.518945,
+        5.630331,
+        10.620027,
+        18.9365,
+        6.54249,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        11.164282,
+        15.605396,
+        10.620027,
+        11.986496,
+        16.257181,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -11.986496,
+        -16.257181,
+        10.620027,
+        -11.164282,
+        -15.605396,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -0.458059,
+        19.61973,
+        10.620027,
+        0.458059,
+        19.76749,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -18.9365,
+        -6.54249,
+        10.620027,
+        -18.518945,
+        -5.630331,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -11.986496,
+        15.605396,
+        10.620027,
+        -11.164282,
+        16.257181,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -18.9365,
+        5.630331,
+        10.620027,
+        -18.518945,
+        6.54249,
+        11.0
+      ],
+      "volume": 0.0081,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    },
+    {
+      "kind": "unsupported",
+      "faces": 1,
+      "area": 862.0179,
+      "bbox": [
+        -19.595,
+        -19.595,
+        11.08,
+        19.595,
+        19.595,
+        18.0
+      ],
+      "volume": 1056.6499,
+      "note": "material not removed; surfaces: cone, plane; extra material left in model"
+    }
+  ],
+  "timings_s": {
+    "load": 0.062,
+    "recognise": 8.952,
+    "build": 3.253,
+    "verify": 7.901,
+    "total": 67.2,
+    "approximate": 46.813
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 37.6,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 39.534979631,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseEdge1",
+      "value": 12.216980578,
+      "unit": "mm",
+      "formula": null,
+      "description": "edge length (Y)"
+    },
+    {
+      "alias": "BaseX",
+      "value": -11.619038988,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "BaseY",
+      "value": -15.992235197,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 11.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Pad2Dia",
+      "value": 39.19,
+      "unit": "mm",
+      "formula": null,
+      "description": "diameter"
+    },
+    {
+      "alias": "Pad2Height",
+      "value": 7.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pad2 pad length along Z"
+    },
+    {
+      "alias": "Pad2TopZ",
+      "value": 18.0,
+      "unit": "mm",
+      "formula": "BaseHeight + Pad2Height",
+      "description": "Pad2 top level along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1R",
+      "value": 3.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "corner/arc radius"
+    },
+    {
+      "alias": "Pocket1X",
+      "value": 1.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along X"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 12.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "TotalHeight",
+      "value": 18.0,
+      "unit": "mm",
+      "formula": "BaseHeight + Pad2Height",
+      "description": "overall stock size along Z"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 1,
+  "verification": {
+    "max_deviation_unflagged_mm": 4.983250523238075e-10,
+    "ref_faces_over_tol": 11,
+    "ref_faces_over_tol_area": 924.2166274310179,
+    "worst": [
+      {
+        "dev": 2.42977,
+        "surface": "Cylinder",
+        "at": [
+          -1.464,
+          19.54,
+          18.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 2.42977,
+        "surface": "Plane",
+        "at": [
+          -1.464,
+          19.54,
+          18.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 1.84499,
+        "surface": "Cone",
+        "at": [
+          17.248,
+          -3.937,
+          16.155
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 0.13342,
+        "surface": "Plane",
+        "at": [
+          18.8,
+          -6.108,
+          11.0
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 0.13342,
+        "surface": "Plane",
+        "at": [
+          18.8,
+          -6.108,
+          11.0
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  },
+  "body_valid": true
+}

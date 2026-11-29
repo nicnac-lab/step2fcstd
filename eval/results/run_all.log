@@ -1,0 +1,53 @@
+01_block                     PASS               
+02_plate_4holes              PASS               
+03_cylinder                  FAIL               dims: truth dims missing from Dims: ['diameter=30']
+04_tube                      FAIL               dims: truth dims missing from Dims: ['od=30', 'id=20']
+05_block_center_hole         PASS               
+06_negative_coords_block     PASS               
+07_hex_prism                 PASS               
+08_washer                    FAIL               dims: truth dims missing from Dims: ['od=24', 'id=10']
+09_pocket_block              PASS               
+10_slot_plate                PASS               
+11_counterbore_plate         PASS               
+12_rounded_plate             PASS               
+13_boss_plate                PASS               
+14_ribbed_plate              FAIL               dims: truth dims missing from Dims: ['rib_pitch=15']
+15_stepped_block             FAIL               dims: truth dims missing from Dims: ['h2=10']
+16_chamfer_block             PASS               
+17_fillet_top_block          PASS               
+18_shelf_peg                 FAIL               dims: truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30']
+19_spacer_stepped            FAIL               dims: truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']
+20_enclosure_base            PASS               
+21_enclosure_lid             PASS               
+22_l_bracket                 PASS               
+23_u_bracket                 PASS               
+24_phone_stand               FAIL               dims: truth dims missing from Dims: ['slot_w=5', 'slot_angle=20']
+25_hinge_leaf                FAIL               dims: truth dims missing from Dims: ['knuckle_d=8']
+26_hexnut_trap               FAIL               dims: truth dims missing from Dims: ['nut_af=5.6']
+27_nameplate                 PASS               
+28_organiser_tray            FAIL               dims: truth dims missing from Dims: ['floor=2']
+29_cable_clip                FAIL               dims: truth dims missing from Dims: ['ring_od=14', 'ring_id=10']
+30_wall_hook                 FAIL               geometry: file/body: Body has 3 solids
+31_angled_hole               FAIL               geometry: volume rel err 0.017
+32_tapered_loft              ACCEPTABLE-PARTIAL 
+33_knob_flats                ACCEPTABLE-PARTIAL 
+34_gear_polygon              FAIL               dims: truth dims missing from Dims: ['bore_d=8']
+35_shell_wall                PASS               
+36_chamfer_fillet_mix        ACCEPTABLE-PARTIAL 
+37_rot_z_plate               FAIL               dims: truth dims missing from Dims: ['length=60', 'pocket[0]=20']
+38_tilted_part               FAIL               geometry: file/body: 1 objects in error state; Body has 3 solids
+39_ramp_slot                 FAIL               dims: truth dims missing from Dims: ['ramp_run=30', 'ramp_rise=12']
+40_dome_button               FAIL               dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']
+41_drawer_pull               ACCEPTABLE-PARTIAL 
+42_countersink_plate         ACCEPTABLE-PARTIAL 
+43_compound_touching         FAIL               geometry: max deviation 4.8000 mm in 2 region(s), first [30.0, 0.408, 0.4]..[30.0, 19.592, 9.6]
+44_unrounded_values          PASS               
+45_sliver_faces              PASS               
+46_tangent_stadium           FAIL               dims: truth dims missing from Dims: ['length=60', 'width=20']
+47_coplanar_fuse_unrefined   PASS               
+48_bspline_extrude           ACCEPTABLE-PARTIAL 
+49_bspline_loft              ACCEPTABLE-PARTIAL 
+50_far_from_origin           PASS               
+51_separate_compound         ACCEPTABLE-PARTIAL 
+52_micro_holes               PASS               
+wrote /home/claude/step2fcstd/eval/results/verdicts.json /home/claude/step2fcstd/eval/results/REPORT.md

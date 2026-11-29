@@ -1,0 +1,208 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/36_chamfer_fillet_mix.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/36_chamfer_fillet_mix.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 29204.24674955013,
+  "volume_out": 29222.618156315853,
+  "volume_rel_error": 0.0006290662766711079,
+  "max_deviation_mm": 1.0355339059322728,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 30000.0,
+      "expected_volume_delta": 30000.0
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "sketch": null,
+      "volume_delta": -309.333333,
+      "expected_volume_delta": -309.333333
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "sketch": null,
+      "volume_delta": -395.953206,
+      "expected_volume_delta": -395.953206
+    },
+    {
+      "name": "Fillet2",
+      "type": "Fillet",
+      "sketch": null,
+      "volume_delta": -72.095305,
+      "expected_volume_delta": -72.095305
+    }
+  ],
+  "dims": {
+    "BaseWidth": 50.0,
+    "BaseLength": 30.0,
+    "BaseHeight": 20.0,
+    "Chamfer1Size": 2.0,
+    "Fillet1R": 5.0,
+    "Fillet2R": 1.5
+  },
+  "flagged": [
+    {
+      "kind": "deviation",
+      "faces": 13,
+      "area": 2200.6788,
+      "bbox": [
+        -0.0,
+        -0.0,
+        1.5,
+        50.0,
+        30.0,
+        20.0
+      ],
+      "note": "surfaces differ by up to 1.036 mm (tolerance 0.01 mm) and no other record covers them"
+    }
+  ],
+  "timings_s": {
+    "load": 0.044,
+    "recognise": 0.171,
+    "build": 1.024,
+    "verify": 4.04,
+    "total": 5.399
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 50.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 30.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 20.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Chamfer1Size",
+      "value": 2.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "chamfer distance"
+    },
+    {
+      "alias": "Fillet1R",
+      "value": 5.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "fillet radius"
+    },
+    {
+      "alias": "Fillet2R",
+      "value": 1.5,
+      "unit": "mm",
+      "formula": null,
+      "description": "fillet radius"
+    }
+  ],
+  "blends": [
+    {
+      "kind": "chamfer",
+      "size": 2.0,
+      "faces": 8,
+      "feature": "Chamfer1",
+      "applied": true
+    },
+    {
+      "kind": "fillet",
+      "size": 5.0,
+      "faces": 4,
+      "feature": "Fillet1",
+      "applied": true
+    },
+    {
+      "kind": "fillet",
+      "size": 1.5,
+      "faces": 8,
+      "feature": "Fillet2",
+      "applied": true
+    }
+  ],
+  "unsupported_input_faces": 8,
+  "verification": {
+    "max_deviation_unflagged_mm": 1.0355339059322728,
+    "ref_faces_over_tol": 4,
+    "ref_faces_over_tol_area": 71.08612701054184,
+    "worst": [
+      {
+        "dev": 1.03553,
+        "surface": "Cylinder",
+        "at": [
+          48.536,
+          28.536,
+          19.464
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 1.03553,
+        "surface": "Plane",
+        "at": [
+          48.536,
+          28.536,
+          19.464
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 1.03553,
+        "surface": "Plane",
+        "at": [
+          48.536,
+          28.536,
+          19.464
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 1.03553,
+        "surface": "Cylinder",
+        "at": [
+          48.536,
+          1.464,
+          19.464
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 1.03553,
+        "surface": "Plane",
+        "at": [
+          48.536,
+          1.464,
+          19.464
+        ],
+        "in_flagged_region": false
+      }
+    ]
+  },
+  "body_valid": true
+}

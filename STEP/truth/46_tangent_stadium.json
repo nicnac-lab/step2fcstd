@@ -1,0 +1,36 @@
+{
+  "name": "46_tangent_stadium",
+  "band": "E",
+  "description": "Obround plate 60x20x6 (fully round ends, lines tangent to arcs), obround recess 40x10x3 and d6 hole at one end, small d6 boss at other.",
+  "tests": "Tangent line-arc chains, hole in tangent-arc region.",
+  "design_dims": {
+    "length": 60,
+    "width": 20,
+    "thickness": 6,
+    "rec_l": 40,
+    "rec_w": 10,
+    "rec_depth": 3,
+    "hole_d": 6,
+    "boss_d": 6,
+    "boss_h": 4
+  },
+  "dims_perfect_conversion_exposes": [
+    "all"
+  ],
+  "expected_outcome": "pass",
+  "volume": 5529.748908573617,
+  "area": 3475.0738503253037,
+  "solids": 1,
+  "faces": 16,
+  "bbox": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "zmin": 0.0,
+    "xmax": 60.0,
+    "ymax": 20.0,
+    "zmax": 10.0
+  },
+  "shape_valid": true,
+  "reimport_ok": true,
+  "reimport_volume": 5529.748908573631
+}

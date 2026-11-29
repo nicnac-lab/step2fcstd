@@ -1,0 +1,196 @@
+{
+  "input": "/home/claude/step2fcstd/STEP/49_bspline_loft.stp",
+  "output": "/home/claude/step2fcstd/FCSTD/49_bspline_loft.FCStd",
+  "freecad_version": "1.1.3",
+  "status": "partial",
+  "volume_ref": 31190.737324179416,
+  "volume_out": 42008.28653600001,
+  "volume_rel_error": 0.34681928482128904,
+  "max_deviation_mm": 10.758170599409954,
+  "all_sketches_fully_constrained": true,
+  "sketches": [
+    {
+      "name": "SkBase",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    },
+    {
+      "name": "SkPocket1",
+      "fully_constrained": true,
+      "dof": 0,
+      "constraints": 12
+    }
+  ],
+  "features": [
+    {
+      "name": "Base",
+      "type": "Pad",
+      "sketch": "SkBase",
+      "volume_delta": 52261.474146,
+      "expected_volume_delta": 52261.473732
+    },
+    {
+      "name": "Pocket1",
+      "type": "Pocket",
+      "sketch": "SkPocket1",
+      "volume_delta": -10253.18761,
+      "expected_volume_delta": -10253.187538
+    }
+  ],
+  "dims": {
+    "BaseWidth": 50.0,
+    "BaseLength": 40.0,
+    "BaseHeight": 26.130737073,
+    "Overcut": 1.0,
+    "Pocket1Length": 42.0,
+    "Pocket1Y": -1.0,
+    "Pocket1Depth": 5.126593805,
+    "Pocket1MaxY": 41.0
+  },
+  "flagged": [
+    {
+      "kind": "freeform",
+      "faces": 3,
+      "area": 3067.0621,
+      "bbox": [
+        0.0,
+        0.0,
+        10.0,
+        50.0,
+        40.0,
+        26.130737
+      ],
+      "volume": 10817.3587,
+      "note": "material not removed; surfaces: bspline, plane; extra material left in model"
+    }
+  ],
+  "timings_s": {
+    "load": 0.026,
+    "recognise": 3.092,
+    "build": 0.555,
+    "verify": 2.079,
+    "total": 9.902,
+    "approximate": 4.097
+  },
+  "warnings": [],
+  "primary_axis": "Z",
+  "dims_table": [
+    {
+      "alias": "BaseWidth",
+      "value": 50.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall width (X)"
+    },
+    {
+      "alias": "BaseLength",
+      "value": 40.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "BaseHeight",
+      "value": 26.130737073,
+      "unit": "mm",
+      "formula": null,
+      "description": "Base pad length along Z"
+    },
+    {
+      "alias": "Overcut",
+      "value": 1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "cutter overrun past outer faces"
+    },
+    {
+      "alias": "Pocket1Length",
+      "value": 42.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "overall length (Y)"
+    },
+    {
+      "alias": "Pocket1Y",
+      "value": -1.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "position along Y"
+    },
+    {
+      "alias": "Pocket1Depth",
+      "value": 5.126593805,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 depth along Z"
+    },
+    {
+      "alias": "Pocket1MaxY",
+      "value": 41.0,
+      "unit": "mm",
+      "formula": "Pocket1Y + Pocket1Length",
+      "description": "derived max Y of Pocket1"
+    }
+  ],
+  "blends": [],
+  "unsupported_input_faces": 4,
+  "verification": {
+    "max_deviation_unflagged_mm": 7.944109290391274e-15,
+    "ref_faces_over_tol": 1,
+    "ref_faces_over_tol_area": 2160.3954353699855,
+    "worst": [
+      {
+        "dev": 10.75817,
+        "surface": "Plane",
+        "at": [
+          50.0,
+          0.0,
+          21.004
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 10.75817,
+        "surface": "Plane",
+        "at": [
+          50.0,
+          0.0,
+          21.004
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 10.75817,
+        "surface": "Plane",
+        "at": [
+          50.0,
+          0.0,
+          21.004
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 10.75817,
+        "surface": "Plane",
+        "at": [
+          50.0,
+          40.0,
+          21.004
+        ],
+        "in_flagged_region": true
+      },
+      {
+        "dev": 10.65925,
+        "surface": "Plane",
+        "at": [
+          0.0,
+          0.0,
+          21.004
+        ],
+        "in_flagged_region": true
+      }
+    ]
+  },
+  "body_valid": true
+}
