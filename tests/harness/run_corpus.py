@@ -31,6 +31,16 @@ REPORT_KEYS = ['status', 'volume_ref', 'volume_out', 'max_deviation_mm',
 EXIT_FOR_STATUS = {'ok': 0, 'partial': 2, 'failed': 1}
 
 
+def dump_results(data, path):
+    """Write results.json with repo paths made relative: the file is committed, so it must not
+    carry the local checkout location (user names and folder layout)."""
+    text = json.dumps(data, indent=1, default=str)
+    for root in (REPO, REPO.replace(os.sep, '/')):
+        text = text.replace(json.dumps(root)[1:-1], '.')
+    with open(path, 'w') as fh:
+        fh.write(text)
+
+
 def src_fingerprint(src):
     """Commit, dirty flag and content hash of the converter source used for a run."""
     import hashlib
@@ -396,8 +406,7 @@ def main():
                     batch_started=[m['started'] for m in metas], src_fps=[json.loads(x) for x in fps],
                     src_changed_during_run=changed)
         os.makedirs(a.out, exist_ok=True)
-        with open(os.path.join(a.out, 'results.json'), 'w') as fh:
-            json.dump({'meta': meta, 'results': results}, fh, indent=1, default=str)
+        dump_results({'meta': meta, 'results': results}, os.path.join(a.out, 'results.json'))
         write_summary(results, a.out, meta)
         print('merged %d parts -> %s' % (len(results), os.path.join(a.out, 'SUMMARY.md')))
         return
@@ -419,8 +428,7 @@ def main():
     meta = {'started': started, 'tol': a.tol, 'snap': a.snap, 'jobs': a.jobs, 'timeout': a.timeout,
             'wall_s': time.time() - t0, 'src': a.src, 'src_fp': fpr0,
             'src_changed_during_run': src_fingerprint(a.src) != fpr0, 'verify_only': a.verify_only, 'tiers': sorted(tiers), 'only': sorted(only)}
-    with open(os.path.join(outdir, 'results.json'), 'w') as fh:
-        json.dump({'meta': meta, 'results': results}, fh, indent=1, default=str)
+    dump_results({'meta': meta, 'results': results}, os.path.join(outdir, 'results.json'))
     write_summary(results, outdir, meta)
     n = {g: sum(1 for r in results if r['grade'] == g) for g in ('pass', 'partial', 'fail')}
     print('pass %(pass)d  partial %(partial)d  fail %(fail)d' % n, '->', os.path.join(outdir, 'SUMMARY.md'))
