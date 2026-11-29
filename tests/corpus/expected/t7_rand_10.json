@@ -1,0 +1,230 @@
+{
+  "name": "t7_rand_10",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7710): step, slot, slot, pocket",
+  "step": "step/t7_rand_10.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 115.758929853,
+        "W": 38.675556036,
+        "H": 26.267544772
+      },
+      "origin": [
+        99.435145166,
+        -111.132824984,
+        58.851948612
+      ]
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "note": "stepped band on +X end",
+      "dims": {
+        "L": 33.128823517,
+        "depth": 8.899831838
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "obround",
+      "dims": {
+        "L": 17.12094821,
+        "W": 4.935397487,
+        "depth": 3.982456398
+      },
+      "extent": "blind",
+      "center": [
+        126.992648238,
+        -83.94909995750001
+      ]
+    },
+    {
+      "type": "Pocket",
+      "profile": "obround",
+      "dims": {
+        "L": 27.322579331,
+        "W": 3.95755275,
+        "depth": 26.267544772
+      },
+      "extent": "through",
+      "center": [
+        136.8497696085,
+        -92.9912795
+      ]
+    },
+    {
+      "type": "Pocket",
+      "kind": "pocket",
+      "profile": "rounded_rect",
+      "dims": {
+        "L": 16.678107349,
+        "W": 12.072228501,
+        "depth": 4.552693948,
+        "R": 1.582785362
+      },
+      "corner": [
+        160.174007711,
+        -90.38369413
+      ]
+    },
+    {
+      "type": "skipped",
+      "kind": "pocket",
+      "why": "no room for pocket"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 115.758929853,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 38.675556036,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 26.267544772,
+      "alt": [
+        8.899831838,
+        17.367712934
+      ]
+    },
+    {
+      "name": "StepL",
+      "value": 33.128823517,
+      "alt": [
+        82.630106336
+      ]
+    },
+    {
+      "name": "StepDepth",
+      "value": 8.899831838,
+      "alt": [
+        17.367712934
+      ]
+    },
+    {
+      "name": "SlotW",
+      "value": 4.935397487,
+      "alt": [
+        2.4676987435
+      ]
+    },
+    {
+      "name": "SlotL",
+      "value": 17.12094821,
+      "alt": [
+        12.185550723000002
+      ]
+    },
+    {
+      "name": "SlotDepth",
+      "value": 3.982456398,
+      "alt": [
+        22.285088374
+      ]
+    },
+    {
+      "name": "SlotW",
+      "value": 3.95755275,
+      "alt": [
+        1.978776375
+      ]
+    },
+    {
+      "name": "SlotL",
+      "value": 27.322579331,
+      "alt": [
+        23.365026581
+      ]
+    },
+    {
+      "name": "Pocket1L",
+      "value": 16.678107349,
+      "alt": []
+    },
+    {
+      "name": "Pocket1W",
+      "value": 12.072228501,
+      "alt": []
+    },
+    {
+      "name": "Pocket1Depth",
+      "value": 4.552693948,
+      "alt": [
+        21.714850824000003
+      ]
+    },
+    {
+      "name": "Pocket1R",
+      "value": 1.582785362,
+      "alt": [
+        3.165570724
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "Pocket1X",
+      "value": 160.174007711,
+      "alt": []
+    },
+    {
+      "name": "Pocket1Y",
+      "value": -90.38369413,
+      "alt": []
+    },
+    {
+      "name": "OriginX",
+      "value": 99.435145166,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": -111.132824984,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": 58.851948612,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 102223.14879819179,
+  "area": 18230.375978349493,
+  "bbox": [
+    99.435145166,
+    -111.132824984,
+    58.851948612,
+    215.194075019,
+    -72.457268948,
+    85.119493384
+  ],
+  "bbox_size": [
+    115.758929853,
+    38.67555603599999,
+    26.267544771999994
+  ],
+  "n_faces": 26,
+  "n_edges": 68,
+  "faces_by_type": {
+    "Cylinder": 8,
+    "Plane": 18
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.1388352168329405e-15,
+  "built_volume": 102223.1487981919,
+  "seed": 7710,
+  "n_random_features": 4
+}

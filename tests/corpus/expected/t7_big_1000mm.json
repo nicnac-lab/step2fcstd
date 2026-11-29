@@ -1,0 +1,105 @@
+{
+  "name": "t7_big_1000mm",
+  "tier": "T7",
+  "description": "Review probe: 1000x600x40 plate, D50 through hole, 300x200x15 open-top pocket (H3 param edit)",
+  "step": "step/t7_big_1000mm.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 1000,
+        "W": 600,
+        "H": 40
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 50
+      },
+      "extent": "through"
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 300,
+        "W": 200,
+        "depth": 15
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 1000.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 600.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 50.0,
+      "alt": [
+        25.0
+      ]
+    },
+    {
+      "name": "PocketL",
+      "value": 300.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 200.0,
+      "alt": []
+    },
+    {
+      "name": "PocketDepth",
+      "value": 15.0,
+      "alt": [
+        25.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 23021460.183660254,
+  "area": 1345356.194490192,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    1000.0,
+    600.0,
+    40.0
+  ],
+  "bbox_size": [
+    1000.0,
+    600.0,
+    40.0
+  ],
+  "n_faces": 12,
+  "n_edges": 27,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 11
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 23021460.183660254
+}

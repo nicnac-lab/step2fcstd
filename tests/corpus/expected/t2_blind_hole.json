@@ -1,0 +1,101 @@
+{
+  "name": "t2_blind_hole",
+  "tier": "T2",
+  "description": "50x30x12 block with D10 flat-bottom blind hole 7 deep",
+  "step": "step/t2_blind_hole.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 50,
+        "W": 30,
+        "H": 12
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 10,
+        "depth": 7
+      },
+      "center": [
+        30,
+        12
+      ]
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 12.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 10.0,
+      "alt": [
+        5.0
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 7.0,
+      "alt": [
+        5.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "HoleX",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "HoleY",
+      "value": 12.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 17450.221285621785,
+  "area": 5139.911485751286,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    30.0,
+    12.0
+  ],
+  "bbox_size": [
+    50.0,
+    30.0,
+    12.0
+  ],
+  "n_faces": 8,
+  "n_edges": 15,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 7
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 17450.221285621785
+}

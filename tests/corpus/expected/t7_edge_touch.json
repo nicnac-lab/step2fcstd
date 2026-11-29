@@ -1,0 +1,57 @@
+{
+  "name": "t7_edge_touch",
+  "tier": "T7",
+  "description": "Review probe: two 10 mm cubes sharing only an edge (non-manifold); expect clean partial",
+  "step": "step/t7_edge_touch.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 10,
+        "W": 10,
+        "H": 10
+      }
+    },
+    {
+      "type": "Unsupported",
+      "note": "edge-touching second solid, expect flagged"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Size",
+      "value": 10.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": true,
+  "multi_solid": true,
+  "allow_multi_body": true,
+  "n_solids_in_file": 2,
+  "volume": 1999.9999999999998,
+  "area": 1199.9999999999998,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    20.0,
+    20.0,
+    10.0
+  ],
+  "bbox_size": [
+    20.0,
+    20.0,
+    10.0
+  ],
+  "n_faces": 12,
+  "n_edges": 23,
+  "faces_by_type": {
+    "Plane": 12
+  },
+  "valid": true,
+  "n_solids_fused": 2,
+  "roundtrip_rel": 0.0,
+  "built_volume": 1999.9999999999998
+}

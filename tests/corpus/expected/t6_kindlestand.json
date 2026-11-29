@@ -1,0 +1,171 @@
+{
+  "name": "t6_kindlestand",
+  "tier": "T6",
+  "description": "Real Plasticity export (HOOPS): 3 touching solids, unrounded dims, BSpline cable-bend bridge that must be flagged or approximated",
+  "step": "step/t6_kindlestand.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 140,
+        "W": 30,
+        "H": 58
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 81.037936534,
+        "W": 51.38883428,
+        "H": 11.084575206
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rounded_rect",
+      "dims": {
+        "W": 119,
+        "T": 14,
+        "R": 8.058689739
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "W": 11.5,
+        "D": 6.6
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 5.2
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 3.7
+      }
+    },
+    {
+      "type": "Freeform",
+      "note": "cable bend bridge (BSpline), flag or approximate"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "BaseWidth",
+      "value": 140.0,
+      "alt": []
+    },
+    {
+      "name": "BaseDepth",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "BaseHeight",
+      "value": 58.0,
+      "alt": []
+    },
+    {
+      "name": "FootWidth",
+      "value": 81.037936534,
+      "alt": []
+    },
+    {
+      "name": "FootLength",
+      "value": 51.38883428,
+      "alt": [
+        66.38883428
+      ]
+    },
+    {
+      "name": "FootHeight",
+      "value": 11.084575206,
+      "alt": []
+    },
+    {
+      "name": "SlotWidth",
+      "value": 119.0,
+      "alt": []
+    },
+    {
+      "name": "SlotThickness",
+      "value": 14.0,
+      "alt": [
+        7.0
+      ]
+    },
+    {
+      "name": "SlotFloorZ",
+      "value": 38.0,
+      "alt": [
+        20.0
+      ]
+    },
+    {
+      "name": "SlotFilletR",
+      "value": 8.058689739,
+      "alt": [
+        16.117379478
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "ReliefDia",
+      "value": 5.2,
+      "alt": [
+        2.6
+      ]
+    },
+    {
+      "name": "CableDia",
+      "value": 3.7,
+      "alt": [
+        1.85
+      ]
+    },
+    {
+      "name": "PlugWidth",
+      "value": 11.5,
+      "alt": []
+    }
+  ],
+  "expect_flagged": true,
+  "multi_solid": true,
+  "allow_multi_body": false,
+  "n_solids_in_file": 3,
+  "volume": 254122.80484035643,
+  "area": 44134.71421642245,
+  "bbox": [
+    -70.0,
+    -15.0,
+    0.0,
+    70.0,
+    66.38883428,
+    58.0
+  ],
+  "bbox_size": [
+    140.0,
+    81.38883428,
+    58.0
+  ],
+  "n_faces": 45,
+  "n_edges": 126,
+  "faces_by_type": {
+    "BSplineSurface": 9,
+    "Cylinder": 8,
+    "Plane": 28
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "source": "proof_of_concept/kindlestand/KindleStand.stp (header scrubbed)"
+}

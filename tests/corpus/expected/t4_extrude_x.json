@@ -1,0 +1,102 @@
+{
+  "name": "t4_extrude_x",
+  "tier": "T4",
+  "description": "L-profile in YZ extruded 70 along X, two D6 through holes in the foot",
+  "step": "step/t4_extrude_x.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "plane": "YZ",
+      "dims": {
+        "A": 40,
+        "B": 30,
+        "t": 8,
+        "L": 70
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 6
+      },
+      "pattern": "2 along X",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Extrude",
+      "value": 70.0,
+      "alt": []
+    },
+    {
+      "name": "LegA",
+      "value": 40.0,
+      "alt": [
+        32.0
+      ]
+    },
+    {
+      "name": "LegB",
+      "value": 30.0,
+      "alt": [
+        22.0
+      ]
+    },
+    {
+      "name": "Thick",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 6.0,
+      "alt": [
+        3.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "HoleX1",
+      "value": 15.0,
+      "alt": []
+    },
+    {
+      "name": "HoleX2",
+      "value": 55.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 34267.61065788305,
+  "area": 10980.49555921539,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    70.0,
+    40.0,
+    30.0
+  ],
+  "bbox_size": [
+    70.0,
+    40.0,
+    30.0
+  ],
+  "n_faces": 10,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 2.1232754412976954e-16,
+  "built_volume": 34267.61065788306
+}

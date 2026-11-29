@@ -1,0 +1,121 @@
+{
+  "name": "t7_rand_07",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7707): corner_r, side",
+  "step": "step/t7_rand_07.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 63.585410369,
+        "W": 44.905879298,
+        "H": 31.292838366
+      },
+      "origin": [
+        187.85002701,
+        -27.975329993,
+        -35.340738252
+      ]
+    },
+    {
+      "type": "profile_arcs",
+      "dims": {
+        "R": 5.726500535
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "-Y",
+      "profile": "rect",
+      "dims": {
+        "W": 8.582527836,
+        "H": 21.073590589000002,
+        "depth": 10.708571358
+      },
+      "open_top": true
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 63.585410369,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 44.905879298,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 31.292838366,
+      "alt": []
+    },
+    {
+      "name": "CornerR",
+      "value": 5.726500535,
+      "alt": [
+        11.45300107
+      ]
+    },
+    {
+      "name": "SideW",
+      "value": 8.582527836,
+      "alt": []
+    },
+    {
+      "name": "SideDepth",
+      "value": 10.708571358,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": 187.85002701,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": -27.975329993,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": -35.340738252,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 86534.59744779805,
+  "area": 12588.104689985616,
+  "bbox": [
+    187.85002701,
+    -27.975329993,
+    -35.340738252,
+    251.435437379,
+    16.930549305,
+    -4.047899886
+  ],
+  "bbox_size": [
+    63.585410369000016,
+    44.905879298,
+    31.292838366
+  ],
+  "n_faces": 14,
+  "n_edges": 36,
+  "faces_by_type": {
+    "Cylinder": 4,
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 5.044889208785635e-16,
+  "built_volume": 86534.59744779809,
+  "seed": 7707,
+  "n_random_features": 2
+}

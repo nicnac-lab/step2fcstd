@@ -1,0 +1,126 @@
+{
+  "name": "t4_boss_holes_circle",
+  "tier": "T4",
+  "description": "D100x10 disc, D40x8 boss with D16 bore, 6x D8 holes on PCD 70",
+  "step": "step/t4_boss_holes_circle.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 100,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 40,
+        "H": 8
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 16
+      },
+      "extent": "through"
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 8
+      },
+      "pattern": "polar 6 PCD70",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Diameter",
+      "value": 100.0,
+      "alt": [
+        50.0
+      ]
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "BossDia",
+      "value": 40.0,
+      "alt": [
+        20.0
+      ]
+    },
+    {
+      "name": "BossH",
+      "value": 8.0,
+      "alt": [
+        18.0
+      ]
+    },
+    {
+      "name": "BoreDia",
+      "value": 16.0,
+      "alt": [
+        8.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 8.0,
+      "alt": [
+        4.0
+      ]
+    },
+    {
+      "name": "PCD",
+      "value": 70.0,
+      "alt": [
+        35.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "Count",
+      "value": 6.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 81957.86914685054,
+  "area": 21262.29907949573,
+  "bbox": [
+    -50.0,
+    -50.0,
+    0.0,
+    50.0,
+    50.0,
+    18.0
+  ],
+  "bbox_size": [
+    100.0,
+    100.0,
+    18.0
+  ],
+  "n_faces": 12,
+  "n_edges": 27,
+  "faces_by_type": {
+    "Cylinder": 9,
+    "Plane": 3
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 81957.86914685054
+}

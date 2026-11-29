@@ -1,0 +1,74 @@
+{
+  "name": "t3_link",
+  "tier": "T3",
+  "description": "Dog-bone link: R12 and R8 ends 50 apart joined by tangent lines, 7 thick",
+  "step": "step/t3_link.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "arcs_lines",
+      "dims": {
+        "R1": 12,
+        "R2": 8,
+        "C": 50,
+        "H": 7
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "R1",
+      "value": 12.0,
+      "alt": [
+        24.0
+      ]
+    },
+    {
+      "name": "R2",
+      "value": 8.0,
+      "alt": [
+        16.0
+      ]
+    },
+    {
+      "name": "Centers",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 7.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 9309.491421483242,
+  "area": 3801.9188603220746,
+  "bbox": [
+    -12.0,
+    -12.0,
+    0.0,
+    58.0,
+    12.0,
+    7.0
+  ],
+  "bbox_size": [
+    70.0,
+    24.0,
+    7.0
+  ],
+  "n_faces": 6,
+  "n_edges": 12,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 4
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.7194394437341796e-14,
+  "built_volume": 9309.491421483403
+}

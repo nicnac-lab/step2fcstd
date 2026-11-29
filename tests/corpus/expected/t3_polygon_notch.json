@@ -1,0 +1,72 @@
+{
+  "name": "t3_polygon_notch",
+  "tier": "T3",
+  "description": "Irregular hexagonal plate (seeded) with a 6 wide rectangular notch cut inward along a 35 deg ray",
+  "step": "step/t3_polygon_notch.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {
+        "H": 9
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "W": 6,
+        "start_r": 18,
+        "angle": 35
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Height",
+      "value": 9.0,
+      "alt": []
+    },
+    {
+      "name": "NotchW",
+      "value": 6.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "NotchAngle",
+      "value": 35.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 20691.097462324564,
+  "area": 6362.299339334154,
+  "bbox": [
+    -30.58900000000743,
+    -27.458000000002137,
+    0.0,
+    29.124000000007186,
+    27.465,
+    9.0
+  ],
+  "bbox_size": [
+    59.71300000001462,
+    54.92300000000213,
+    9.0
+  ],
+  "n_faces": 12,
+  "n_edges": 30,
+  "faces_by_type": {
+    "Plane": 12
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 3.6043794042911145e-14,
+  "built_volume": 20691.097462323818
+}

@@ -1,0 +1,98 @@
+{
+  "name": "t6_coplanar_cutters",
+  "tier": "T6",
+  "description": "Stepped block; pocket floor coplanar with step face and pocket open on the y=0 wall",
+  "step": "step/t6_coplanar_cutters.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 50,
+        "W": 30,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 30,
+        "W": 30,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 10,
+        "W": 15,
+        "depth": 10
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "H1",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "H2",
+      "value": 20.0,
+      "alt": [
+        10.0
+      ]
+    },
+    {
+      "name": "PocketL",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 15.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 22500.0,
+  "area": 6100.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    30.0,
+    20.0
+  ],
+  "bbox_size": [
+    50.0,
+    30.0,
+    20.0
+  ],
+  "n_faces": 12,
+  "n_edges": 30,
+  "faces_by_type": {
+    "Plane": 12
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 22500.0
+}

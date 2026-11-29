@@ -1,0 +1,104 @@
+{
+  "name": "t2_rect_pocket",
+  "tier": "T2",
+  "description": "60x40x15 block with 30x20x6 rectangular pocket",
+  "step": "step/t2_rect_pocket.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 40,
+        "H": 15
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 30,
+        "W": 20,
+        "depth": 6
+      },
+      "corner": [
+        12,
+        8
+      ]
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 15.0,
+      "alt": []
+    },
+    {
+      "name": "PocketL",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "PocketDepth",
+      "value": 6.0,
+      "alt": [
+        9.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "PocketX",
+      "value": 12.0,
+      "alt": []
+    },
+    {
+      "name": "PocketY",
+      "value": 8.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 32400.0,
+  "area": 8400.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    40.0,
+    15.0
+  ],
+  "bbox_size": [
+    60.0,
+    40.0,
+    15.0
+  ],
+  "n_faces": 11,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Plane": 11
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 32400.0
+}

@@ -1,0 +1,114 @@
+{
+  "name": "t5_flange",
+  "tier": "T5",
+  "description": "Revolved flange (D80 disc + D36 hub, D20 bore) with 8x D7 holes on PCD 60",
+  "step": "step/t5_flange.stp",
+  "features": [
+    {
+      "type": "Revolution",
+      "profile": "polygon",
+      "axis": "Z",
+      "dims": {
+        "D": 80,
+        "t": 10,
+        "hub": 36,
+        "hubH": 15,
+        "bore": 20
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 7
+      },
+      "pattern": "polar 8 PCD60",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Diameter",
+      "value": 80.0,
+      "alt": [
+        40.0
+      ]
+    },
+    {
+      "name": "Thick",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "HubDia",
+      "value": 36.0,
+      "alt": [
+        18.0
+      ]
+    },
+    {
+      "name": "HubH",
+      "value": 15.0,
+      "alt": [
+        25.0
+      ]
+    },
+    {
+      "name": "BoreDia",
+      "value": 20.0,
+      "alt": [
+        10.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 7.0,
+      "alt": [
+        3.5
+      ]
+    },
+    {
+      "name": "PCD",
+      "value": 60.0,
+      "alt": [
+        30.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "Count",
+      "value": 8.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 54600.8803193906,
+  "area": 16348.848169281284,
+  "bbox": [
+    -40.0,
+    -40.0,
+    0.0,
+    40.0,
+    40.0,
+    25.0
+  ],
+  "bbox_size": [
+    80.0,
+    80.0,
+    25.0
+  ],
+  "n_faces": 14,
+  "n_edges": 33,
+  "faces_by_type": {
+    "Cylinder": 11,
+    "Plane": 3
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 54600.8803193906
+}

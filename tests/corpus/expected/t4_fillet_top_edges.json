@@ -1,0 +1,87 @@
+{
+  "name": "t4_fillet_top_edges",
+  "tier": "T4",
+  "description": "60x40x15 block, R5 vertical corners and R2 fillet round the top",
+  "step": "step/t4_fillet_top_edges.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rounded_rect",
+      "dims": {
+        "L": 60,
+        "W": 40,
+        "R": 5,
+        "H": 15
+      }
+    },
+    {
+      "type": "Fillet",
+      "dims": {
+        "R": 2
+      },
+      "edges": "top perimeter"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 15.0,
+      "alt": []
+    },
+    {
+      "name": "CornerR",
+      "value": 5.0,
+      "alt": [
+        10.0
+      ]
+    },
+    {
+      "name": "TopR",
+      "value": 2.0,
+      "alt": [
+        4.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 35516.19389198134,
+  "area": 7462.2263873983475,
+  "bbox": [
+    -0.4119610014619699,
+    -0.4119610014619699,
+    0.0,
+    60.41196100146197,
+    40.41196100146197,
+    15.0
+  ],
+  "bbox_size": [
+    60.823922002923936,
+    40.823922002923936,
+    15.0
+  ],
+  "n_faces": 18,
+  "n_edges": 40,
+  "faces_by_type": {
+    "Cylinder": 8,
+    "Plane": 6,
+    "Toroid": 4
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 35516.19389198134
+}

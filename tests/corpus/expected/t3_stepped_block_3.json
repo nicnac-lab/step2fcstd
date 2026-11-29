@@ -1,0 +1,105 @@
+{
+  "name": "t3_stepped_block_3",
+  "tier": "T3",
+  "description": "3 terraces 30/20/10 long at 8/16/24 high, 30 deep",
+  "step": "step/t3_stepped_block_3.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {
+        "terraces": [
+          30,
+          20,
+          10
+        ],
+        "heights": [
+          8,
+          16,
+          24
+        ]
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": [
+        30.0
+      ]
+    },
+    {
+      "name": "Depth",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "H1",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "H2",
+      "value": 16.0,
+      "alt": [
+        8.0
+      ]
+    },
+    {
+      "name": "H3",
+      "value": 24.0,
+      "alt": [
+        8.0
+      ]
+    },
+    {
+      "name": "T1",
+      "value": 30.0,
+      "alt": [
+        60.0
+      ]
+    },
+    {
+      "name": "T2",
+      "value": 20.0,
+      "alt": [
+        30.0
+      ]
+    },
+    {
+      "name": "T3",
+      "value": 10.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 24000.0,
+  "area": 6640.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    30.0,
+    24.0
+  ],
+  "bbox_size": [
+    60.0,
+    30.0,
+    24.0
+  ],
+  "n_faces": 10,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 24000.0
+}

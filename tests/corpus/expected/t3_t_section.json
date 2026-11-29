@@ -1,0 +1,77 @@
+{
+  "name": "t3_t_section",
+  "tier": "T3",
+  "description": "T-section: flange 60x8, web 10 wide x 40 tall, extruded 25",
+  "step": "step/t3_t_section.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {
+        "flange": 60,
+        "tf": 8,
+        "web": 10,
+        "H": 40,
+        "L": 25
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "FlangeW",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "FlangeT",
+      "value": 8.0,
+      "alt": [
+        32.0
+      ]
+    },
+    {
+      "name": "WebT",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Extrude",
+      "value": 25.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 20000.0,
+  "area": 6600.0,
+  "bbox": [
+    -30.0,
+    0.0,
+    0.0,
+    30.0,
+    40.0,
+    25.0
+  ],
+  "bbox_size": [
+    60.0,
+    40.0,
+    25.0
+  ],
+  "n_faces": 10,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 20000.0
+}

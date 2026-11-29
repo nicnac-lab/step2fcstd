@@ -1,0 +1,96 @@
+{
+  "name": "t2_counterbore",
+  "tier": "T2",
+  "description": "40x40x15 block, D6.6 through hole with D11x6.4 counterbore",
+  "step": "step/t2_counterbore.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 40,
+        "W": 40,
+        "H": 15
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 11,
+        "depth": 6.4
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 6.6
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 15.0,
+      "alt": []
+    },
+    {
+      "name": "HoleDia",
+      "value": 6.6,
+      "alt": [
+        3.3
+      ]
+    },
+    {
+      "name": "CboreDia",
+      "value": 11.0,
+      "alt": [
+        5.5
+      ]
+    },
+    {
+      "name": "CboreDepth",
+      "value": 6.4,
+      "alt": [
+        8.6
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 23097.564943885718,
+  "area": 5931.061033835292,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    40.0,
+    15.0
+  ],
+  "bbox_size": [
+    40.0,
+    40.0,
+    15.0
+  ],
+  "n_faces": 9,
+  "n_edges": 18,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 7
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 23097.564943885718
+}

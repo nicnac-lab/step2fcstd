@@ -1,0 +1,116 @@
+{
+  "name": "t5_rotated_30",
+  "tier": "T5",
+  "description": "Plate 60x30x8 with pocket and 2 holes, rotated 30 deg about Z and moved",
+  "step": "step/t5_rotated_30.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 30,
+        "H": 8
+      },
+      "rotation_z_deg": 30
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 20,
+        "W": 10,
+        "depth": 3
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 5
+      },
+      "pattern": "2",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "Angle",
+      "value": 30.0,
+      "alt": [
+        60.0,
+        -30.0,
+        150.0
+      ]
+    },
+    {
+      "name": "PocketL",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "PocketDepth",
+      "value": 3.0,
+      "alt": [
+        5.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 5.0,
+      "alt": [
+        2.5
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 13485.84073464102,
+  "area": 5392.787595947438,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    30.0,
+    8.0
+  ],
+  "bbox_size": [
+    60.0,
+    30.0,
+    8.0
+  ],
+  "n_faces": 13,
+  "n_edges": 30,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 11
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 13485.84073464102
+}

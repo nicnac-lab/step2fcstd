@@ -1,0 +1,160 @@
+{
+  "name": "t7_rand_19",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7719): corner_r, holes",
+  "step": "step/t7_rand_19.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 70.671621516,
+        "W": 33.682235273,
+        "H": 16.354822022
+      },
+      "origin": [
+        -5.291335727,
+        107.836583493,
+        -20.291122139
+      ]
+    },
+    {
+      "type": "profile_arcs",
+      "dims": {
+        "R": 4.380488787
+      }
+    },
+    {
+      "pattern": "rect 2x2",
+      "pitch": [
+        46.147029481,
+        13.536980823
+      ],
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 1.921467263,
+        "D2": 1.921467263,
+        "depth": 3.551807716
+      },
+      "extent": "blind",
+      "n": 4
+    },
+    {
+      "type": "skipped",
+      "kind": "cbore",
+      "why": "no room for counterbore"
+    },
+    {
+      "type": "skipped",
+      "kind": "slot",
+      "why": "no room for slot"
+    },
+    {
+      "type": "skipped",
+      "kind": "pocket",
+      "why": "no room for pocket"
+    },
+    {
+      "type": "skipped",
+      "kind": "pocket",
+      "why": "no room for pocket"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 70.671621516,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 33.682235273,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 16.354822022,
+      "alt": []
+    },
+    {
+      "name": "CornerR",
+      "value": 4.380488787,
+      "alt": [
+        8.760977574
+      ]
+    },
+    {
+      "name": "HoleD1.92",
+      "value": 1.921467263,
+      "alt": [
+        0.9607336315
+      ]
+    },
+    {
+      "name": "HoleDepth",
+      "value": 3.551807716,
+      "alt": [
+        12.803014306000001
+      ]
+    },
+    {
+      "name": "HolePitchX",
+      "value": 46.147029481,
+      "alt": []
+    },
+    {
+      "name": "HolePitchY",
+      "value": 13.536980823,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": -5.291335727,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": 107.836583493,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": -20.291122139,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 38620.07274265256,
+  "area": 8103.9557167466255,
+  "bbox": [
+    -5.291335727,
+    107.83658349299999,
+    -20.291122139,
+    65.380285789,
+    141.518818766,
+    -3.9363001169999983
+  ],
+  "bbox_size": [
+    70.671621516,
+    33.68223527300002,
+    16.354822022
+  ],
+  "n_faces": 18,
+  "n_edges": 36,
+  "faces_by_type": {
+    "Cylinder": 8,
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 3.76796680972988e-16,
+  "built_volume": 38620.07274265258,
+  "seed": 7719,
+  "n_random_features": 2
+}

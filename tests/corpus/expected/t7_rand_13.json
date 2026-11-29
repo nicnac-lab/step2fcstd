@@ -1,0 +1,147 @@
+{
+  "name": "t7_rand_13",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7713): holes, holes",
+  "step": "step/t7_rand_13.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 71.14817147,
+        "W": 98.414225283,
+        "H": 12.179126256
+      },
+      "origin": [
+        -11.099815398,
+        -103.983120541,
+        -4.586743364
+      ]
+    },
+    {
+      "pattern": "rect 2x2",
+      "pitch": [
+        20.439323929,
+        21.274074102
+      ],
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 1.6,
+        "D2": 1.6,
+        "depth": 12.179126256
+      },
+      "extent": "through",
+      "n": 4
+    },
+    {
+      "pattern": "polar 5",
+      "pcd": 16.155324391,
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 1.6,
+        "D2": 1.6,
+        "depth": 12.179126256
+      },
+      "extent": "through",
+      "n": 5
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 71.14817147,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 98.414225283,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 12.179126256,
+      "alt": []
+    },
+    {
+      "name": "HoleD1.6",
+      "value": 1.6,
+      "alt": [
+        0.8
+      ]
+    },
+    {
+      "name": "HolePitchX",
+      "value": 20.439323929,
+      "alt": []
+    },
+    {
+      "name": "HolePitchY",
+      "value": 21.274074102,
+      "alt": []
+    },
+    {
+      "name": "HoleD1.6",
+      "value": 1.6,
+      "alt": [
+        0.8
+      ]
+    },
+    {
+      "name": "HolePCD",
+      "value": 16.155324391,
+      "alt": [
+        8.0776621955
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": -11.099815398,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": -103.983120541,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": -4.586743364,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 85057.75847262728,
+  "area": 18649.00757177542,
+  "bbox": [
+    -11.099815398,
+    -103.983120541,
+    -4.586743364,
+    60.048356072,
+    -5.568895257999998,
+    7.592382892
+  ],
+  "bbox_size": [
+    71.14817147,
+    98.41422528300001,
+    12.179126256
+  ],
+  "n_faces": 15,
+  "n_edges": 39,
+  "faces_by_type": {
+    "Cylinder": 9,
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.710827500003995e-16,
+  "built_volume": 85057.75847262726,
+  "seed": 7713,
+  "n_random_features": 2
+}

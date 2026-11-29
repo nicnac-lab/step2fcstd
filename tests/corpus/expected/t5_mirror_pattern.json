@@ -1,0 +1,143 @@
+{
+  "name": "t5_mirror_pattern",
+  "tier": "T5",
+  "description": "Plate symmetric about YZ: mirrored pockets and bosses, row of 5 holes",
+  "step": "step/t5_mirror_pattern.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 120,
+        "W": 60,
+        "H": 10
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 20,
+        "W": 30,
+        "depth": 4
+      },
+      "mirror": "YZ"
+    },
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 12,
+        "H": 6
+      },
+      "mirror": "YZ"
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 5
+      },
+      "pattern": "linear 5 pitch 15",
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 120.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "PocketL",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "PocketDepth",
+      "value": 4.0,
+      "alt": [
+        6.0
+      ]
+    },
+    {
+      "name": "BossDia",
+      "value": 12.0,
+      "alt": [
+        6.0
+      ]
+    },
+    {
+      "name": "BossH",
+      "value": 6.0,
+      "alt": [
+        16.0
+      ]
+    },
+    {
+      "name": "HoleDia",
+      "value": 5.0,
+      "alt": [
+        2.5
+      ]
+    },
+    {
+      "name": "Pitch",
+      "value": 15.0,
+      "alt": [
+        30.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "Count",
+      "value": 5.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 67575.42032210402,
+  "area": 19841.43796466501,
+  "bbox": [
+    -60.0,
+    -30.0,
+    0.0,
+    60.0,
+    30.0,
+    16.0
+  ],
+  "bbox_size": [
+    120.0,
+    60.0,
+    16.0
+  ],
+  "n_faces": 25,
+  "n_edges": 57,
+  "faces_by_type": {
+    "Cylinder": 7,
+    "Plane": 18
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 67575.42032210402
+}

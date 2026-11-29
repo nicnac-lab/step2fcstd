@@ -1,0 +1,90 @@
+{
+  "name": "t4_extrude_y",
+  "tier": "T4",
+  "description": "Rounded-top profile in XZ (R15 arc) extruded 25 along Y, D12 bore along Y",
+  "step": "step/t4_extrude_y.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "arcs_lines",
+      "plane": "XZ",
+      "dims": {
+        "W": 30,
+        "H": 25,
+        "R": 15,
+        "L": 25
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "circle",
+      "dims": {
+        "D": 12
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": [
+        15.0
+      ]
+    },
+    {
+      "name": "Extrude",
+      "value": 25.0,
+      "alt": []
+    },
+    {
+      "name": "TopR",
+      "value": 15.0,
+      "alt": [
+        30.0
+      ]
+    },
+    {
+      "name": "BoreDia",
+      "value": 12.0,
+      "alt": [
+        6.0
+      ]
+    },
+    {
+      "name": "AxisZ",
+      "value": 25.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 24758.295949990475,
+  "area": 6101.2387171723485,
+  "bbox": [
+    -15.000000000000002,
+    0.0,
+    0.0,
+    15.0,
+    25.0,
+    40.0
+  ],
+  "bbox_size": [
+    30.0,
+    25.0,
+    40.0
+  ],
+  "n_faces": 7,
+  "n_edges": 15,
+  "faces_by_type": {
+    "Cylinder": 2,
+    "Plane": 5
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 24758.295949990475
+}

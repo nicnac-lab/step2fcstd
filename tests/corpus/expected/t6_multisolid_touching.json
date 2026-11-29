@@ -1,0 +1,71 @@
+{
+  "name": "t6_multisolid_touching",
+  "tier": "T6",
+  "description": "Three separate touching solids (base, upright, foot) like a Plasticity export; must be fused",
+  "step": "step/t6_multisolid_touching.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {}
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "BaseL",
+      "value": 80.0,
+      "alt": []
+    },
+    {
+      "name": "BaseW",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "BaseH",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "UprightH",
+      "value": 40.0,
+      "alt": [
+        48.0
+      ]
+    },
+    {
+      "name": "UprightT",
+      "value": 10.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": true,
+  "allow_multi_body": false,
+  "n_solids_in_file": 3,
+  "volume": 60599.99999999999,
+  "area": 16019.999999999998,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    80.0,
+    40.0,
+    48.0
+  ],
+  "bbox_size": [
+    80.0,
+    40.0,
+    48.0
+  ],
+  "n_faces": 12,
+  "n_edges": 30,
+  "faces_by_type": {
+    "Plane": 12
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 60599.99999999999
+}

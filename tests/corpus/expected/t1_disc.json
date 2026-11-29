@@ -1,0 +1,60 @@
+{
+  "name": "t1_disc",
+  "tier": "T1",
+  "description": "Cylinder disc D40 x 6 on the origin",
+  "step": "step/t1_disc.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "circle",
+      "dims": {
+        "D": 40,
+        "H": 6
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Diameter",
+      "value": 40.0,
+      "alt": [
+        20.0
+      ]
+    },
+    {
+      "name": "Height",
+      "value": 6.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 7539.8223686155025,
+  "area": 3267.2563597333847,
+  "bbox": [
+    -20.0,
+    -20.0,
+    0.0,
+    20.0,
+    20.0,
+    6.0
+  ],
+  "bbox_size": [
+    40.0,
+    40.0,
+    6.0
+  ],
+  "n_faces": 3,
+  "n_edges": 3,
+  "faces_by_type": {
+    "Cylinder": 1,
+    "Plane": 2
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 7539.8223686155025
+}

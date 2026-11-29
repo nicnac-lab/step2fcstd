@@ -1,0 +1,63 @@
+{
+  "name": "t6_multisolid_coplanar",
+  "tier": "T6",
+  "description": "Two touching boxes of equal height side by side: union is one 80x30x10 box",
+  "step": "step/t6_multisolid_coplanar.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 80,
+        "W": 30,
+        "H": 10
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 80.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 10.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": true,
+  "allow_multi_body": false,
+  "n_solids_in_file": 2,
+  "volume": 24000.0,
+  "area": 6999.999999999998,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    80.0,
+    30.0,
+    10.0
+  ],
+  "bbox_size": [
+    80.0,
+    30.0,
+    10.0
+  ],
+  "n_faces": 6,
+  "n_edges": 12,
+  "faces_by_type": {
+    "Plane": 6
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 24000.0
+}

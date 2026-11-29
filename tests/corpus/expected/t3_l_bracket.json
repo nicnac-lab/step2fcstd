@@ -1,0 +1,73 @@
+{
+  "name": "t3_l_bracket",
+  "tier": "T3",
+  "description": "L-section 50x35, 6 thick legs, extruded 30 in Z",
+  "step": "step/t3_l_bracket.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "polygon",
+      "dims": {
+        "A": 50,
+        "B": 35,
+        "t": 6,
+        "H": 30
+      }
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "LegA",
+      "value": 50.0,
+      "alt": [
+        44.0
+      ]
+    },
+    {
+      "name": "LegB",
+      "value": 35.0,
+      "alt": [
+        29.0
+      ]
+    },
+    {
+      "name": "Thick",
+      "value": 6.0,
+      "alt": []
+    },
+    {
+      "name": "Extrude",
+      "value": 30.0,
+      "alt": []
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 14219.999999999998,
+  "area": 6048.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    50.0,
+    35.0,
+    30.0
+  ],
+  "bbox_size": [
+    50.0,
+    35.0,
+    30.0
+  ],
+  "n_faces": 8,
+  "n_edges": 18,
+  "faces_by_type": {
+    "Plane": 8
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 14219.999999999998
+}

@@ -1,0 +1,152 @@
+{
+  "name": "t7_rand_00",
+  "tier": "T7",
+  "description": "Seeded random composition (seed 7700): corner_r, step, side",
+  "step": "step/t7_rand_00.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 91.98742195,
+        "W": 46.678210914,
+        "H": 30.399002212
+      },
+      "origin": [
+        -192.22190899,
+        99.406937645,
+        55.589621145
+      ]
+    },
+    {
+      "type": "profile_arcs",
+      "dims": {
+        "R": 9.236559318
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "note": "stepped band on +X end",
+      "dims": {
+        "L": 19.125697801,
+        "depth": 14.636017315
+      }
+    },
+    {
+      "type": "Pocket",
+      "face": "-Y",
+      "profile": "rect",
+      "dims": {
+        "W": 8.644618584,
+        "H": 4.39436233,
+        "depth": 9.027613737
+      },
+      "open_top": false
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "StockL",
+      "value": 91.98742195,
+      "alt": []
+    },
+    {
+      "name": "StockW",
+      "value": 46.678210914,
+      "alt": []
+    },
+    {
+      "name": "StockH",
+      "value": 30.399002212,
+      "alt": [
+        14.636017315,
+        15.762984896999999
+      ]
+    },
+    {
+      "name": "CornerR",
+      "value": 9.236559318,
+      "alt": [
+        18.473118636
+      ]
+    },
+    {
+      "name": "StepL",
+      "value": 19.125697801,
+      "alt": [
+        72.861724149
+      ]
+    },
+    {
+      "name": "StepDepth",
+      "value": 14.636017315,
+      "alt": [
+        15.762984896999999
+      ]
+    },
+    {
+      "name": "SideW",
+      "value": 8.644618584,
+      "alt": []
+    },
+    {
+      "name": "SideDepth",
+      "value": 9.027613737,
+      "alt": []
+    },
+    {
+      "name": "SideH",
+      "value": 4.39436233,
+      "alt": []
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "OriginX",
+      "value": -192.22190899,
+      "alt": []
+    },
+    {
+      "name": "OriginY",
+      "value": 99.406937645,
+      "alt": []
+    },
+    {
+      "name": "OriginZ",
+      "value": 55.589621145,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 115427.87883903147,
+  "area": 16181.309678679136,
+  "bbox": [
+    -192.22190899,
+    99.406937645,
+    55.589621145,
+    -100.23448703999999,
+    146.085148559,
+    85.988623357
+  ],
+  "bbox_size": [
+    91.98742195000001,
+    46.678210914000005,
+    30.399002211999992
+  ],
+  "n_faces": 17,
+  "n_edges": 42,
+  "faces_by_type": {
+    "Cylinder": 4,
+    "Plane": 13
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 1.2606932895873486e-16,
+  "built_volume": 115427.87883903149,
+  "seed": 7700,
+  "n_random_features": 3
+}

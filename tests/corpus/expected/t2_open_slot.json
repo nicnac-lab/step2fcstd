@@ -1,0 +1,90 @@
+{
+  "name": "t2_open_slot",
+  "tier": "T2",
+  "description": "60x30x12 block with an 8 wide, 4 deep channel across Y",
+  "step": "step/t2_open_slot.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 60,
+        "W": 30,
+        "H": 12
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "W": 8,
+        "depth": 4
+      },
+      "extent": "through"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 60.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 30.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 12.0,
+      "alt": []
+    },
+    {
+      "name": "ChannelW",
+      "value": 8.0,
+      "alt": []
+    },
+    {
+      "name": "ChannelDepth",
+      "value": 4.0,
+      "alt": [
+        8.0
+      ]
+    }
+  ],
+  "optional_dims": [
+    {
+      "name": "ChannelX",
+      "value": 26.0,
+      "alt": []
+    }
+  ],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 20640.0,
+  "area": 5936.0,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    60.0,
+    30.0,
+    12.0
+  ],
+  "bbox_size": [
+    60.0,
+    30.0,
+    12.0
+  ],
+  "n_faces": 10,
+  "n_edges": 24,
+  "faces_by_type": {
+    "Plane": 10
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 0.0,
+  "built_volume": 20640.0
+}

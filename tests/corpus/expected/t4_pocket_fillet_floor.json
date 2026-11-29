@@ -1,0 +1,102 @@
+{
+  "name": "t4_pocket_fillet_floor",
+  "tier": "T4",
+  "description": "70x50x20 block, 40x26x10 pocket with R3 fillet on all floor edges (3D fillet)",
+  "step": "step/t4_pocket_fillet_floor.stp",
+  "features": [
+    {
+      "type": "Pad",
+      "profile": "rect",
+      "dims": {
+        "L": 70,
+        "W": 50,
+        "H": 20
+      }
+    },
+    {
+      "type": "Pocket",
+      "profile": "rect",
+      "dims": {
+        "L": 40,
+        "W": 26,
+        "depth": 10
+      }
+    },
+    {
+      "type": "Fillet",
+      "dims": {
+        "R": 3
+      },
+      "edges": "pocket floor"
+    }
+  ],
+  "key_dims": [
+    {
+      "name": "Length",
+      "value": 70.0,
+      "alt": []
+    },
+    {
+      "name": "Width",
+      "value": 50.0,
+      "alt": []
+    },
+    {
+      "name": "Height",
+      "value": 20.0,
+      "alt": []
+    },
+    {
+      "name": "PocketL",
+      "value": 40.0,
+      "alt": []
+    },
+    {
+      "name": "PocketW",
+      "value": 26.0,
+      "alt": []
+    },
+    {
+      "name": "PocketDepth",
+      "value": 10.0,
+      "alt": []
+    },
+    {
+      "name": "FloorR",
+      "value": 3.0,
+      "alt": [
+        6.0
+      ]
+    }
+  ],
+  "optional_dims": [],
+  "expect_flagged": false,
+  "multi_solid": false,
+  "allow_multi_body": false,
+  "n_solids_in_file": 1,
+  "volume": 59844.59298554438,
+  "area": 12944.938008913728,
+  "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    70.0,
+    50.0,
+    20.0
+  ],
+  "bbox_size": [
+    70.0,
+    50.0,
+    20.0
+  ],
+  "n_faces": 15,
+  "n_edges": 32,
+  "faces_by_type": {
+    "Cylinder": 4,
+    "Plane": 11
+  },
+  "valid": true,
+  "n_solids_fused": 1,
+  "roundtrip_rel": 5.443904985862274e-12,
+  "built_volume": 59844.59298587017
+}
