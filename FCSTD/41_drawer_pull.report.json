@@ -4,9 +4,9 @@
   "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 8132.86721906772,
-  "volume_out": 8151.436051661273,
-  "volume_rel_error": 0.0022831840350249835,
-  "max_deviation_mm": 0.36348495222470223,
+  "volume_out": 8151.4360516612805,
+  "volume_rel_error": 0.002283184035025878,
+  "max_deviation_mm": 0.3634849522247022,
   "all_sketches_fully_constrained": true,
   "sketches": [
     {
@@ -193,6 +193,7 @@
     "Pocket1Height": 21.313850197,
     "Pocket1Y": 1.74355958,
     "Pocket1Z": -1.0,
+    "Pocket1Floor": 14.0000001,
     "Pocket1Depth": 51.999999784,
     "Pocket1MaxZ": 20.313850197,
     "Pocket2Depth": 19.999999884,
@@ -357,12 +358,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.023,
-    "recognise": 24.1,
-    "build": 5.327,
-    "verify": 6.409,
-    "total": 59.195,
-    "approximate": 22.814
+    "load": 0.026,
+    "recognise": 24.93,
+    "build": 5.454,
+    "verify": 6.5,
+    "total": 60.363,
+    "approximate": 22.882
   },
   "warnings": [
     "Pocket2: feature volume check failed (expected delta -18.2091, got None)"
@@ -629,10 +630,17 @@
       "description": "position along Z"
     },
     {
+      "alias": "Pocket1Floor",
+      "value": 14.0000001,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 floor thickness under the pocket"
+    },
+    {
       "alias": "Pocket1Depth",
       "value": 51.999999784,
       "unit": "mm",
-      "formula": null,
+      "formula": "Pocket1X - (BaseX) - Pocket1Floor",
       "description": "Pocket1 depth along X"
     },
     {
@@ -814,7 +822,7 @@
   "blends": [],
   "unsupported_input_faces": 0,
   "verification": {
-    "max_deviation_unflagged_mm": 1.1599995985990546e-07,
+    "max_deviation_unflagged_mm": 1.1599995985990548e-07,
     "ref_faces_over_tol": 3,
     "ref_faces_over_tol_area": 3454.082066656882,
     "worst": [

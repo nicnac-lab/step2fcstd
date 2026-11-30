@@ -497,11 +497,11 @@
  "category": "geometry",
  "one_line": "geometry: file/body: Body has 3 solids",
  "stage_times_s": {
-  "file": 1.7,
-  "geometry": 58.6,
-  "constraints": 1.6,
-  "dims": 1.5,
-  "robust": 15.1
+  "file": 1.2,
+  "geometry": 41.0,
+  "constraints": 1.0,
+  "dims": 1.0,
+  "robust": 10.2
  },
  "stage_failures": {},
  "raw": {
@@ -583,15 +583,15 @@
     {
      "name": "Pocket4",
      "type": "PartDesign::Pocket",
-     "volume": 4775.532470081042,
-     "delta_volume": -86.0612526075538,
+     "volume": 4775.5324700810415,
+     "delta_volume": -86.0612526075547,
      "addsub_volume": 103.27350312906617
     },
     {
      "name": "Hole1",
      "type": "PartDesign::Pocket",
      "volume": 4711.915218845852,
-     "delta_volume": -63.61725123519045,
+     "delta_volume": -63.61725123518954,
      "addsub_volume": 79.52156404399166
     }
    ],
@@ -620,7 +620,7 @@
     "Body has 3 solids"
    ],
    "ok": false,
-   "_time_s": 1.7
+   "_time_s": 1.2
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -744,8 +744,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 57.0,
-   "_time_s": 58.6
+   "sample_time_s": 39.9,
+   "_time_s": 41.0
   },
   "constraints": {
    "sketches": [
@@ -952,7 +952,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.6
+   "_time_s": 1.0
   },
   "dims": {
    "has_dims": true,
@@ -1003,7 +1003,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.5
+   "_time_s": 1.0
   },
   "robust": {
    "skipped_aliases": [
@@ -1388,18 +1388,18 @@
     "Pocket1Y",
     "Pocket4Length"
    ],
-   "_time_s": 15.1
+   "_time_s": 10.2
   }
  },
  "name": "30_wall_hook",
- "checker_wall_s": 79.0,
+ "checker_wall_s": 54.7,
  "tool_run": {
   "name": "30_wall_hook",
   "band": "C",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 9.5,
+  "wall_s": 9.3,
   "report_status": "partial"
  }
 }

@@ -59,11 +59,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 1.4,
-  "geometry": 38.9,
-  "constraints": 1.4,
-  "dims": 1.4,
-  "robust": 2.5
+  "file": 0.9,
+  "geometry": 27.0,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.7
  },
  "stage_failures": {},
  "raw": {
@@ -127,7 +127,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.4
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -161,8 +161,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 37.6,
-   "_time_s": 38.9
+   "sample_time_s": 26.0,
+   "_time_s": 27.0
   },
   "constraints": {
    "sketches": [
@@ -208,7 +208,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.4
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -226,7 +226,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.4
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [],
@@ -239,18 +239,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 2.5
+   "_time_s": 1.7
   }
  },
  "name": "16_chamfer_block",
- "checker_wall_s": 45.9,
+ "checker_wall_s": 31.8,
  "tool_run": {
   "name": "16_chamfer_block",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.2,
+  "wall_s": 3.1,
   "report_status": "ok"
  }
 }

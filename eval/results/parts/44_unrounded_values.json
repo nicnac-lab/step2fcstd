@@ -61,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 1.3,
-  "geometry": 51.3,
-  "constraints": 1.1,
-  "dims": 1.1,
-  "robust": 2.1
+  "file": 1.0,
+  "geometry": 40.8,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.9
  },
  "stage_failures": {},
  "raw": {
@@ -122,7 +122,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.3
+   "_time_s": 1.0
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -156,8 +156,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 50.1,
-   "_time_s": 51.3
+   "sample_time_s": 39.8,
+   "_time_s": 40.8
   },
   "constraints": {
    "sketches": [
@@ -226,7 +226,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -250,7 +250,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
@@ -271,18 +271,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.1
+   "_time_s": 1.9
   }
  },
  "name": "44_unrounded_values",
- "checker_wall_s": 57.2,
+ "checker_wall_s": 45.8,
  "tool_run": {
   "name": "44_unrounded_values",
   "band": "E",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.8,
+  "wall_s": 3.9,
   "report_status": "ok"
  }
 }

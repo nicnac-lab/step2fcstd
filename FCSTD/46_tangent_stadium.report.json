@@ -87,11 +87,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.02,
-    "recognise": 0.773,
-    "build": 0.753,
-    "verify": 2.388,
-    "total": 4.28
+    "load": 0.018,
+    "recognise": 0.763,
+    "build": 0.771,
+    "verify": 2.599,
+    "total": 4.517
   },
   "warnings": [],
   "primary_axis": "Z",

@@ -32,11 +32,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.005,
-    "recognise": 0.277,
-    "build": 0.385,
-    "verify": 0.805,
-    "total": 1.804
+    "load": 0.006,
+    "recognise": 0.297,
+    "build": 0.407,
+    "verify": 0.791,
+    "total": 1.828
   },
   "warnings": [],
   "primary_axis": "RZ",

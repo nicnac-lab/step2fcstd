@@ -44,11 +44,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.015,
-    "recognise": 0.345,
-    "build": 0.502,
-    "verify": 1.038,
-    "total": 2.239
+    "load": 0.017,
+    "recognise": 0.422,
+    "build": 0.515,
+    "verify": 1.068,
+    "total": 2.366
   },
   "warnings": [],
   "primary_axis": "Y",

@@ -198,11 +198,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 1.5,
-  "geometry": 51.2,
-  "constraints": 1.2,
-  "dims": 1.2,
-  "robust": 2.7
+  "file": 1.2,
+  "geometry": 40.1,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 2.1
  },
  "stage_failures": {},
  "raw": {
@@ -259,7 +259,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.5
+   "_time_s": 1.2
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -528,8 +528,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 49.7,
-   "_time_s": 51.2
+   "sample_time_s": 39.1,
+   "_time_s": 40.1
   },
   "constraints": {
    "sketches": [
@@ -598,7 +598,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -632,7 +632,7 @@
     "head_d=9 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
@@ -653,18 +653,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.7
+   "_time_s": 2.1
   }
  },
  "name": "42_countersink_plate",
- "checker_wall_s": 58.3,
+ "checker_wall_s": 45.5,
  "tool_run": {
   "name": "42_countersink_plate",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 22.1,
+  "wall_s": 22.4,
   "report_status": "partial"
  }
 }

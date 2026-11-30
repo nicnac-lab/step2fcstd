@@ -4,10 +4,10 @@
  "measured": {
   "file_ok": true,
   "file_problems": [],
-  "vol_rel_err": 0.0022831840350247597,
-  "bbox_diff": 1.000133309503326e-09,
+  "vol_rel_err": 0.002283184035027667,
+  "bbox_diff": 1.0001288686112275e-09,
   "max_dev": 45.58107598670447,
-  "dev_ref_to_out": 0.27803942482722066,
+  "dev_ref_to_out": 0.27803942482721977,
   "dev_out_to_ref": 45.58107598670447,
   "deviating_regions": [
    {
@@ -483,11 +483,11 @@
  "category": "geometry",
  "one_line": "geometry: volume rel err 0.00228",
  "stage_times_s": {
-  "file": 2.8,
-  "geometry": 154.7,
-  "constraints": 1.6,
-  "dims": 1.7,
-  "robust": 59.1
+  "file": 2.1,
+  "geometry": 128.8,
+  "constraints": 1.4,
+  "dims": 1.5,
+  "robust": 57.9
  },
  "stage_failures": {},
  "raw": {
@@ -505,12 +505,12 @@
     "PartDesign::Pocket": 6,
     "Part::Feature": 17
    },
-   "stored_volume": 8151.436051661255,
+   "stored_volume": 8151.436051661277,
    "stored_null": false,
    "object_errors": [],
    "object_errors_first_pass": [],
    "shape_null": false,
-   "recomputed_volume": 8151.436051661271,
+   "recomputed_volume": 8151.436051661295,
    "valid": true,
    "n_solids": 1,
    "n_shells": 1,
@@ -527,78 +527,78 @@
     {
      "name": "Base",
      "type": "PartDesign::Pad",
-     "volume": 11891.384311342757,
-     "delta_volume": 11891.384311342757,
-     "addsub_volume": 11891.384311342757
+     "volume": 11891.384311342754,
+     "delta_volume": 11891.384311342754,
+     "addsub_volume": 11891.384311342756
     },
     {
      "name": "Boss1",
      "type": "PartDesign::Pad",
-     "volume": 12133.922597339257,
-     "delta_volume": 242.53828599649933,
+     "volume": 12133.922597339268,
+     "delta_volume": 242.53828599651388,
      "addsub_volume": 256.08037204022065
     },
     {
      "name": "Boss2",
      "type": "PartDesign::Pad",
-     "volume": 12376.46095438116,
-     "delta_volume": 242.5383570419035,
-     "addsub_volume": 256.08037204022065
+     "volume": 12376.46095438119,
+     "delta_volume": 242.5383570419217,
+     "addsub_volume": 256.0803720402199
     },
     {
      "name": "Boss3",
      "type": "PartDesign::Pad",
-     "volume": 12618.986114653693,
-     "delta_volume": 242.52516027253296,
+     "volume": 12618.98611465352,
+     "delta_volume": 242.52516027233105,
      "addsub_volume": 256.08066206006305
     },
     {
      "name": "Boss4",
      "type": "PartDesign::Pad",
-     "volume": 12861.510131914312,
-     "delta_volume": 242.52401726061908,
+     "volume": 12861.510131914305,
+     "delta_volume": 242.5240172607846,
      "addsub_volume": 256.08066206006356
     },
     {
      "name": "Pocket1",
      "type": "PartDesign::Pocket",
-     "volume": 9216.148573796567,
-     "delta_volume": -3645.3615581177455,
+     "volume": 9216.148573796556,
+     "delta_volume": -3645.361558117749,
      "addsub_volume": 6043.299943065896
     },
     {
      "name": "Pocket3",
      "type": "PartDesign::Pocket",
-     "volume": 8788.588160090496,
-     "delta_volume": -427.5604137060709,
-     "addsub_volume": 832.9664080217782
+     "volume": 8788.588160090658,
+     "delta_volume": -427.5604137058981,
+     "addsub_volume": 832.9664080217783
     },
     {
      "name": "Pocket4",
      "type": "PartDesign::Pocket",
-     "volume": 8361.028925968058,
-     "delta_volume": -427.5592341224383,
+     "volume": 8361.028925968076,
+     "delta_volume": -427.559234122582,
      "addsub_volume": 832.9664077277786
     },
     {
      "name": "Pocket5",
      "type": "PartDesign::Pocket",
-     "volume": 8358.86821544934,
-     "delta_volume": -2.1607105187176785,
+     "volume": 8358.868215449362,
+     "delta_volume": -2.1607105187140405,
      "addsub_volume": 813.5211380162782
     },
     {
      "name": "Pocket6",
      "type": "PartDesign::Pocket",
-     "volume": 8356.707636507896,
-     "delta_volume": -2.160578941444328,
+     "volume": 8356.707636507916,
+     "delta_volume": -2.160578941446147,
      "addsub_volume": 813.5211360415717
     },
     {
      "name": "Hole1",
      "type": "PartDesign::Pocket",
-     "volume": 8151.436051661259,
-     "delta_volume": -205.27158484663687,
+     "volume": 8151.436051661282,
+     "delta_volume": -205.27158484663323,
      "addsub_volume": 222.37763598435333
     }
    ],
@@ -608,14 +608,14 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 2.8
+   "_time_s": 2.1
   },
   "geometry": {
    "ref_n_solids": 1,
    "vol_ref": 8132.86721906772,
-   "vol_out": 8151.436051661271,
-   "vol_rel_err": 0.0022831840350247597,
-   "bbox_diff": 1.000133309503326e-09,
+   "vol_out": 8151.436051661295,
+   "vol_rel_err": 0.002283184035027667,
+   "bbox_diff": 1.0001288686112275e-09,
    "bbox_ref": [
     -40.0,
     -5.0,
@@ -626,17 +626,17 @@
    ],
    "bbox_out": [
     -40.00000000000025,
-    -5.00000000100008,
+    -5.0000000010000845,
     -7.518627477712568e-14,
     40.00000000000002,
-    5.000000001000133,
+    5.000000001000129,
     30.000000000579952
    ],
    "n_samples": [
     30022,
     32303
    ],
-   "dev_ref_to_out": 0.27803942482722066,
+   "dev_ref_to_out": 0.27803942482721977,
    "dev_out_to_ref": 45.58107598670447,
    "max_dev": 45.58107598670447,
    "regions_ref_missing_in_out": [
@@ -993,8 +993,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 152.2,
-   "_time_s": 154.7
+   "sample_time_s": 127.2,
+   "_time_s": 128.8
   },
   "constraints": {
    "sketches": [
@@ -1253,7 +1253,7 @@
     }
    ],
    "has_dims_sheet": true,
-   "n_aliases": 63,
+   "n_aliases": 64,
    "n_sketches": 11,
    "all_healthy": true,
    "orphans": [],
@@ -1270,12 +1270,12 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.6
+   "_time_s": 1.4
   },
   "dims": {
    "has_dims": true,
    "n_truth_dims": 7,
-   "n_aliases": 63,
+   "n_aliases": 64,
    "dims_values": {
     "BaseX": -40.0,
     "BaseR": 5.0,
@@ -1314,6 +1314,7 @@
     "Pocket1Height": 21.31385,
     "Pocket1Y": 1.74356,
     "Pocket1Z": -1.0,
+    "Pocket1Floor": 14.0,
     "Pocket1Depth": 52.0,
     "Pocket1MaxZ": 20.31385,
     "Pocket2Depth": 20.0,
@@ -1360,7 +1361,7 @@
     "junction_r=2 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 1.7
+   "_time_s": 1.5
   },
   "robust": {
    "skipped_aliases": [
@@ -1371,6 +1372,7 @@
     "Boss3X_2",
     "Boss4X",
     "Boss4X_2",
+    "Pocket1Depth",
     "Pocket1MaxZ",
     "Pocket3Depth",
     "Pocket3MaxX",
@@ -1561,18 +1563,18 @@
     "Pocket5Length",
     "Pocket6Length"
    ],
-   "_time_s": 59.1
+   "_time_s": 57.9
   }
  },
  "name": "41_drawer_pull",
- "checker_wall_s": 220.4,
+ "checker_wall_s": 192.1,
  "tool_run": {
   "name": "41_drawer_pull",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 61.2,
+  "wall_s": 61.7,
   "report_status": "partial"
  }
 }

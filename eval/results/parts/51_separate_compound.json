@@ -105,11 +105,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 1.1,
-  "geometry": 36.0,
+  "file": 0.9,
+  "geometry": 32.9,
   "constraints": 0.9,
   "dims": 0.9,
-  "robust": 1.6
+  "robust": 1.5
  },
  "stage_failures": {},
  "raw": {
@@ -166,7 +166,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 3,
@@ -261,8 +261,8 @@
      "side": "ref_not_in_out"
     }
    ],
-   "sample_time_s": 35.0,
-   "_time_s": 36.0
+   "sample_time_s": 31.9,
+   "_time_s": 32.9
   },
   "constraints": {
    "sketches": [
@@ -376,11 +376,11 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 1.6
+   "_time_s": 1.5
   }
  },
  "name": "51_separate_compound",
- "checker_wall_s": 40.9,
+ "checker_wall_s": 37.3,
  "tool_run": {
   "name": "51_separate_compound",
   "band": "E",

@@ -58,11 +58,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 1.4,
-  "geometry": 23.2,
-  "constraints": 1.2,
-  "dims": 1.2,
-  "robust": 1.8
+  "file": 0.9,
+  "geometry": 16.5,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.3
  },
  "stage_failures": {},
  "raw": {
@@ -110,7 +110,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.4
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -144,8 +144,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 21.9,
-   "_time_s": 23.2
+   "sample_time_s": 15.6,
+   "_time_s": 16.5
   },
   "constraints": {
    "sketches": [
@@ -192,7 +192,7 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -210,7 +210,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [],
@@ -223,18 +223,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 1.8
+   "_time_s": 1.3
   }
  },
  "name": "19_spacer_stepped",
- "checker_wall_s": 29.3,
+ "checker_wall_s": 20.8,
  "tool_run": {
   "name": "19_spacer_stepped",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.8,
+  "wall_s": 3.7,
   "report_status": "ok"
  }
 }

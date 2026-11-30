@@ -92,11 +92,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.018,
-    "recognise": 0.509,
-    "build": 0.954,
-    "verify": 1.216,
-    "total": 3.089
+    "load": 0.014,
+    "recognise": 0.541,
+    "build": 0.897,
+    "verify": 1.261,
+    "total": 3.081
   },
   "warnings": [],
   "primary_axis": "X",

@@ -7,7 +7,7 @@
    "1 objects in error state",
    "Body has 3 solids"
   ],
-  "vol_rel_err": 0.7900779685279833,
+  "vol_rel_err": 0.7900779685279934,
   "bbox_diff": 5.008357381220985,
   "max_dev": 25.02798250668048,
   "dev_ref_to_out": 16.509285026737487,
@@ -871,7 +871,7 @@
     ]
    },
    {
-    "alias": "Pocket3Depth",
+    "alias": "Pocket3Floor",
     "factor": 1.1,
     "why": [
      "objects in error: SkBase",
@@ -880,7 +880,7 @@
     ]
    },
    {
-    "alias": "Pocket3Depth",
+    "alias": "Pocket3Floor",
     "factor": 0.9,
     "why": [
      "objects in error: SkBase",
@@ -1015,7 +1015,7 @@
     ]
    },
    {
-    "alias": "Pocket4Depth",
+    "alias": "Pocket4Floor",
     "factor": 1.1,
     "why": [
      "objects in error: SkBase",
@@ -1024,7 +1024,7 @@
     ]
    },
    {
-    "alias": "Pocket4Depth",
+    "alias": "Pocket4Floor",
     "factor": 0.9,
     "why": [
      "objects in error: SkBase",
@@ -1208,7 +1208,7 @@
    "Pocket2OffY",
    "Pocket2Width",
    "Pocket2Y",
-   "Pocket3Depth",
+   "Pocket3Floor",
    "Pocket3Length",
    "Pocket3OffX",
    "Pocket3OffX_2",
@@ -1216,7 +1216,7 @@
    "Pocket3OffX_4",
    "Pocket3OffY",
    "Pocket3Width",
-   "Pocket4Depth",
+   "Pocket4Floor",
    "Pocket4Length",
    "Pocket4OffX",
    "Pocket4OffX_2",
@@ -1281,11 +1281,11 @@
  "category": "geometry",
  "one_line": "geometry: file/body: 1 objects in error state; Body has 3 solids",
  "stage_times_s": {
-  "file": 1.1,
-  "geometry": 72.5,
-  "constraints": 1.1,
-  "dims": 1.2,
-  "robust": 10.0
+  "file": 1.0,
+  "geometry": 62.6,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 7.9
  },
  "stage_failures": {},
  "raw": {
@@ -1302,7 +1302,7 @@
     "PartDesign::Pad": 1,
     "Part::Feature": 25
    },
-   "stored_volume": 20073.5858626987,
+   "stored_volume": 20073.585862698812,
    "stored_null": false,
    "object_errors": [
     {
@@ -1325,7 +1325,7 @@
     }
    ],
    "shape_null": false,
-   "recomputed_volume": 20073.5858626987,
+   "recomputed_volume": 20073.585862698812,
    "valid": true,
    "n_solids": 3,
    "n_shells": 3,
@@ -1340,9 +1340,9 @@
     {
      "name": "Base",
      "type": "PartDesign::Pad",
-     "volume": 20073.5858626987,
-     "delta_volume": 20073.5858626987,
-     "addsub_volume": 20073.585862698703
+     "volume": 20073.585862698812,
+     "delta_volume": 20073.585862698812,
+     "addsub_volume": 20073.585862698805
     }
    ],
    "zero_effect_features": [],
@@ -1354,13 +1354,13 @@
     "Body has 3 solids"
    ],
    "ok": false,
-   "_time_s": 1.1
+   "_time_s": 1.0
   },
   "geometry": {
    "ref_n_solids": 1,
    "vol_ref": 11213.805328940844,
-   "vol_out": 20073.5858626987,
-   "vol_rel_err": 0.7900779685279833,
+   "vol_out": 20073.585862698812,
+   "vol_rel_err": 0.7900779685279934,
    "bbox_diff": 5.008357381220985,
    "bbox_ref": [
     0.4410746322569912,
@@ -1478,8 +1478,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 71.3,
-   "_time_s": 72.5
+   "sample_time_s": 61.6,
+   "_time_s": 62.6
   },
   "constraints": {
    "sketches": [
@@ -1510,7 +1510,7 @@
     }
    ],
    "has_dims_sheet": true,
-   "n_aliases": 87,
+   "n_aliases": 89,
    "n_sketches": 1,
    "all_healthy": false,
    "orphans": [],
@@ -1529,12 +1529,12 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
    "n_truth_dims": 8,
-   "n_aliases": 87,
+   "n_aliases": 89,
    "dims_values": {
     "BaseZ": -14.912733,
     "BaseWidth": 45.304989,
@@ -1606,6 +1606,7 @@
     "Pocket3X_3": 4.035006,
     "Pocket3X_4": 1.633356,
     "Pocket3Y": 13.045046,
+    "Pocket3Floor": 12.478359,
     "Pocket3Depth": 25.347107,
     "Pocket3MinX": 1.573778,
     "Pocket3MaxY": 26.272487,
@@ -1621,6 +1622,7 @@
     "Pocket4X_3": 47.447058,
     "Pocket4X_4": 45.964994,
     "Pocket4Y": 4.376629,
+    "Pocket4Floor": 12.478359,
     "Pocket4Depth": 25.347107,
     "Pocket4MaxX": 48.426222
    },
@@ -1645,7 +1647,7 @@
     "pocket[1]=10 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
@@ -1664,6 +1666,7 @@
     "Pocket2MaxX",
     "Pocket2X",
     "Pocket2Y_2",
+    "Pocket3Depth",
     "Pocket3MaxY",
     "Pocket3MinX",
     "Pocket3X",
@@ -1671,6 +1674,7 @@
     "Pocket3X_3",
     "Pocket3X_4",
     "Pocket3Y",
+    "Pocket4Depth",
     "Pocket4MaxX",
     "Pocket4X",
     "Pocket4X_2",
@@ -2460,7 +2464,7 @@
      ]
     },
     {
-     "alias": "Pocket3Depth",
+     "alias": "Pocket3Floor",
      "factor": 1.1,
      "why": [
       "objects in error: SkBase",
@@ -2469,7 +2473,7 @@
      ]
     },
     {
-     "alias": "Pocket3Depth",
+     "alias": "Pocket3Floor",
      "factor": 0.9,
      "why": [
       "objects in error: SkBase",
@@ -2604,7 +2608,7 @@
      ]
     },
     {
-     "alias": "Pocket4Depth",
+     "alias": "Pocket4Floor",
      "factor": 1.1,
      "why": [
       "objects in error: SkBase",
@@ -2613,7 +2617,7 @@
      ]
     },
     {
-     "alias": "Pocket4Depth",
+     "alias": "Pocket4Floor",
      "factor": 0.9,
      "why": [
       "objects in error: SkBase",
@@ -2792,7 +2796,7 @@
     "Pocket2OffY",
     "Pocket2Width",
     "Pocket2Y",
-    "Pocket3Depth",
+    "Pocket3Floor",
     "Pocket3Length",
     "Pocket3OffX",
     "Pocket3OffX_2",
@@ -2800,7 +2804,7 @@
     "Pocket3OffX_4",
     "Pocket3OffY",
     "Pocket3Width",
-    "Pocket4Depth",
+    "Pocket4Floor",
     "Pocket4Length",
     "Pocket4OffX",
     "Pocket4OffX_2",
@@ -2853,7 +2857,7 @@
     "Pocket2OffY",
     "Pocket2Width",
     "Pocket2Y",
-    "Pocket3Depth",
+    "Pocket3Floor",
     "Pocket3Length",
     "Pocket3OffX",
     "Pocket3OffX_2",
@@ -2861,7 +2865,7 @@
     "Pocket3OffX_4",
     "Pocket3OffY",
     "Pocket3Width",
-    "Pocket4Depth",
+    "Pocket4Floor",
     "Pocket4Length",
     "Pocket4OffX",
     "Pocket4OffX_2",
@@ -2870,18 +2874,18 @@
     "Pocket4OffY",
     "Pocket4Width"
    ],
-   "_time_s": 10.0
+   "_time_s": 7.9
   }
  },
  "name": "38_tilted_part",
- "checker_wall_s": 86.1,
+ "checker_wall_s": 73.6,
  "tool_run": {
   "name": "38_tilted_part",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 31.8,
+  "wall_s": 32.6,
   "report_status": "partial"
  }
 }

@@ -4,7 +4,7 @@
  "measured": {
   "file_ok": true,
   "file_problems": [],
-  "vol_rel_err": 4.50145026753151e-16,
+  "vol_rel_err": 2.250725133765755e-16,
   "bbox_diff": 8.02379132495782e-15,
   "max_dev": 1.603623028495413e-13,
   "dev_ref_to_out": 1.603623028495413e-13,
@@ -122,11 +122,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['sphere_z=-11']",
  "stage_times_s": {
-  "file": 1.4,
-  "geometry": 31.7,
-  "constraints": 1.1,
-  "dims": 1.0,
-  "robust": 2.1
+  "file": 1.0,
+  "geometry": 26.6,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.9
  },
  "stage_failures": {},
  "raw": {
@@ -174,13 +174,13 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.4
+   "_time_s": 1.0
   },
   "geometry": {
    "ref_n_solids": 1,
    "vol_ref": 8081.792735403685,
-   "vol_out": 8081.792735403688,
-   "vol_rel_err": 4.50145026753151e-16,
+   "vol_out": 8081.7927354036865,
+   "vol_rel_err": 2.250725133765755e-16,
    "bbox_diff": 8.02379132495782e-15,
    "bbox_ref": [
     -16.85068177415199,
@@ -208,8 +208,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 30.3,
-   "_time_s": 31.7
+   "sample_time_s": 25.7,
+   "_time_s": 26.6
   },
   "constraints": {
    "sketches": [
@@ -256,7 +256,7 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -281,7 +281,7 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 1.0
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [],
@@ -351,18 +351,18 @@
     "Revolution1Dia2",
     "Revolution1Y"
    ],
-   "_time_s": 2.1
+   "_time_s": 1.9
   }
  },
  "name": "40_dome_button",
- "checker_wall_s": 37.7,
+ "checker_wall_s": 31.8,
  "tool_run": {
   "name": "40_dome_button",
   "band": "D",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.9,
+  "wall_s": 4.3,
   "report_status": "ok"
  }
 }

@@ -47,15 +47,16 @@
     "Pocket1Length": 20.0,
     "Pocket1X": 10.0,
     "Pocket1Y": 10.0,
+    "Pocket1Floor": 8.0,
     "Pocket1Depth": 12.0
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.01,
-    "recognise": 0.626,
-    "build": 0.452,
-    "verify": 0.927,
-    "total": 2.326
+    "load": 0.013,
+    "recognise": 0.688,
+    "build": 0.494,
+    "verify": 1.026,
+    "total": 2.592
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -117,10 +118,17 @@
       "description": "position along Y"
     },
     {
+      "alias": "Pocket1Floor",
+      "value": 8.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 floor thickness under the pocket"
+    },
+    {
       "alias": "Pocket1Depth",
       "value": 12.0,
       "unit": "mm",
-      "formula": null,
+      "formula": "BaseHeight - Pocket1Floor",
       "description": "Pocket1 depth along Z"
     }
   ],

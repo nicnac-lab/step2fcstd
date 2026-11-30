@@ -89,10 +89,10 @@
  "one_line": "dims: truth dims missing from Dims: ['ramp_run=30', 'ramp_rise=12']",
  "stage_times_s": {
   "file": 1.1,
-  "geometry": 36.3,
-  "constraints": 1.4,
-  "dims": 1.4,
-  "robust": 4.2
+  "geometry": 32.3,
+  "constraints": 1.1,
+  "dims": 1.0,
+  "robust": 2.9
  },
  "stage_failures": {},
  "raw": {
@@ -183,8 +183,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 35.2,
-   "_time_s": 36.3
+   "sample_time_s": 31.1,
+   "_time_s": 32.3
   },
   "constraints": {
    "sketches": [
@@ -253,7 +253,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.4
+   "_time_s": 1.1
   },
   "dims": {
    "has_dims": true,
@@ -297,7 +297,7 @@
     "ramp_rise=12 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 1.4
+   "_time_s": 1.0
   },
   "robust": {
    "skipped_aliases": [
@@ -337,18 +337,18 @@
     "Pocket1OffX_3"
    ],
    "dead_aliases": [],
-   "_time_s": 4.2
+   "_time_s": 2.9
   }
  },
  "name": "39_ramp_slot",
- "checker_wall_s": 44.7,
+ "checker_wall_s": 38.7,
  "tool_run": {
   "name": "39_ramp_slot",
   "band": "D",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.3,
+  "wall_s": 3.6,
   "report_status": "ok"
  }
 }

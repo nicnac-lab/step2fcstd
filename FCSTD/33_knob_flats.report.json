@@ -64,6 +64,7 @@
     "Overcut": 1.0,
     "Pocket1R": 3.0,
     "Pocket1X": 1.5,
+    "Pocket1Floor": 6.0,
     "Pocket1Depth": 12.0,
     "TotalHeight": 18.0
   },
@@ -250,12 +251,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.036,
-    "recognise": 5.016,
-    "build": 1.304,
-    "verify": 5.931,
-    "total": 38.041,
-    "approximate": 25.325
+    "load": 0.033,
+    "recognise": 5.164,
+    "build": 1.397,
+    "verify": 6.254,
+    "total": 39.047,
+    "approximate": 25.778
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -345,10 +346,17 @@
       "description": "position along X"
     },
     {
+      "alias": "Pocket1Floor",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket1 floor thickness under the pocket"
+    },
+    {
       "alias": "Pocket1Depth",
       "value": 12.0,
       "unit": "mm",
-      "formula": null,
+      "formula": "Pad2TopZ - Pocket1Floor",
       "description": "Pocket1 depth along Z"
     },
     {

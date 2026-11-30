@@ -51,11 +51,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.021,
-    "recognise": 0.083,
-    "build": 0.426,
-    "verify": 1.021,
-    "total": 1.873
+    "load": 0.024,
+    "recognise": 0.086,
+    "build": 0.471,
+    "verify": 1.052,
+    "total": 1.975
   },
   "warnings": [
     "fused 3 input solids"

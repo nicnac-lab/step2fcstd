@@ -81,10 +81,10 @@
   "flagged": [],
   "timings_s": {
     "load": 0.02,
-    "recognise": 0.651,
-    "build": 0.67,
-    "verify": 2.15,
-    "total": 3.858
+    "recognise": 0.711,
+    "build": 0.728,
+    "verify": 2.199,
+    "total": 4.03
   },
   "warnings": [],
   "primary_axis": "Y",

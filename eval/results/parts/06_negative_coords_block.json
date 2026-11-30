@@ -61,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 1.2,
-  "geometry": 37.9,
-  "constraints": 1.2,
-  "dims": 1.3,
-  "robust": 2.5
+  "file": 0.9,
+  "geometry": 28.2,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.8
  },
  "stage_failures": {},
  "raw": {
@@ -122,7 +122,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -156,8 +156,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 36.8,
-   "_time_s": 37.9
+   "sample_time_s": 27.3,
+   "_time_s": 28.2
   },
   "constraints": {
    "sketches": [
@@ -226,7 +226,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.2
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -258,7 +258,7 @@
     "y0=-30 (only as half/double)"
    ],
    "truth_dims_all_present": true,
-   "_time_s": 1.3
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
@@ -280,18 +280,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.5
+   "_time_s": 1.8
   }
  },
  "name": "06_negative_coords_block",
- "checker_wall_s": 44.5,
+ "checker_wall_s": 33.1,
  "tool_run": {
   "name": "06_negative_coords_block",
   "band": "A",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 3.3,
+  "wall_s": 3.4,
   "report_status": "ok"
  }
 }

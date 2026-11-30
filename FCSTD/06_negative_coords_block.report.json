@@ -57,10 +57,10 @@
   "flagged": [],
   "timings_s": {
     "load": 0.008,
-    "recognise": 0.093,
-    "build": 0.394,
-    "verify": 1.211,
-    "total": 2.034
+    "recognise": 0.101,
+    "build": 0.445,
+    "verify": 1.26,
+    "total": 2.135
   },
   "warnings": [],
   "primary_axis": "Z",

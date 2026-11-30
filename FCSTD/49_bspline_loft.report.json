@@ -66,12 +66,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.016,
-    "recognise": 1.342,
-    "build": 0.565,
-    "verify": 2.639,
-    "total": 9.092,
-    "approximate": 4.153
+    "load": 0.019,
+    "recognise": 1.292,
+    "build": 0.626,
+    "verify": 2.605,
+    "total": 9.179,
+    "approximate": 4.178
   },
   "warnings": [],
   "primary_axis": "Z",

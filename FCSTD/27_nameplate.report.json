@@ -4,8 +4,8 @@
   "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 10105.18307240354,
-  "volume_out": 10105.18307240354,
-  "volume_rel_error": 0.0,
+  "volume_out": 10105.183072403543,
+  "volume_rel_error": 1.8000558629297605e-16,
   "max_deviation_mm": 3.5596458096434965e-15,
   "all_sketches_fully_constrained": true,
   "sketches": [
@@ -19,7 +19,7 @@
       "name": "SkPocket1",
       "fully_constrained": true,
       "dof": 0,
-      "constraints": 34
+      "constraints": 20
     },
     {
       "name": "SkHole1",
@@ -40,15 +40,15 @@
       "name": "Pocket1",
       "type": "Pocket",
       "sketch": "SkPocket1",
-      "volume_delta": -1806.187498,
-      "expected_volume_delta": -1806.187498
+      "volume_delta": -1796.566371,
+      "expected_volume_delta": -1796.566371
     },
     {
       "name": "Hole1",
       "type": "Pocket",
       "sketch": "SkHole1",
-      "volume_delta": -57.726765,
-      "expected_volume_delta": -57.726765
+      "volume_delta": -67.347893,
+      "expected_volume_delta": -67.347893
     }
   ],
   "dims": {
@@ -57,35 +57,29 @@
     "BaseLength": 30.0,
     "BaseHeight": 4.0,
     "Overcut": 1.0,
-    "Pocket1R1": 1.75,
-    "Pocket1R2": 2.0,
+    "Pocket1R": 2.0,
+    "Pocket1Width": 90.0,
     "Pocket1Length": 20.0,
-    "Pocket1CentreDist1": 90.0,
-    "Pocket1CentreDist2": 86.0,
     "Pocket1OffX": 2.0,
-    "Pocket1OffX_2": 2.0,
     "Pocket1OffY": 2.0,
-    "Pocket1OffY_2": 10.25,
     "Pocket1X": 5.0,
-    "Pocket1X_2": 5.0,
     "Pocket1Y": 5.0,
-    "Pocket1Y_2": 13.25,
     "Pocket1Depth": 1.0,
     "Pocket1MaxX": 95.0,
     "Pocket1MaxY": 25.0,
     "Hole1Dia": 3.5,
     "Hole1CentreDist1": 90.0,
-    "Hole1OffY": 1.75,
+    "Hole1OffY": 8.0,
     "Hole1Y": 15.0,
-    "Hole1Depth": 3.0
+    "Hole1Depth": 4.0
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.032,
-    "recognise": 0.87,
-    "build": 0.972,
-    "verify": 2.127,
-    "total": 4.371
+    "load": 0.028,
+    "recognise": 0.904,
+    "build": 0.797,
+    "verify": 2.168,
+    "total": 4.262
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -126,18 +120,18 @@
       "description": "cutter overrun past outer faces"
     },
     {
-      "alias": "Pocket1R1",
-      "value": 1.75,
+      "alias": "Pocket1R",
+      "value": 2.0,
       "unit": "mm",
       "formula": null,
       "description": "corner/arc radius"
     },
     {
-      "alias": "Pocket1R2",
-      "value": 2.0,
+      "alias": "Pocket1Width",
+      "value": 90.0,
       "unit": "mm",
       "formula": null,
-      "description": "corner/arc radius"
+      "description": "overall width (X)"
     },
     {
       "alias": "Pocket1Length",
@@ -147,28 +141,7 @@
       "description": "overall length (Y)"
     },
     {
-      "alias": "Pocket1CentreDist1",
-      "value": 90.0,
-      "unit": "mm",
-      "formula": null,
-      "description": "centre distance"
-    },
-    {
-      "alias": "Pocket1CentreDist2",
-      "value": 86.0,
-      "unit": "mm",
-      "formula": null,
-      "description": "centre distance"
-    },
-    {
       "alias": "Pocket1OffX",
-      "value": 2.0,
-      "unit": "mm",
-      "formula": null,
-      "description": "offset along X from a related edge"
-    },
-    {
-      "alias": "Pocket1OffX_2",
       "value": 2.0,
       "unit": "mm",
       "formula": null,
@@ -182,13 +155,6 @@
       "description": "offset along Y from a related edge"
     },
     {
-      "alias": "Pocket1OffY_2",
-      "value": 10.25,
-      "unit": "mm",
-      "formula": null,
-      "description": "offset along Y from a related edge"
-    },
-    {
       "alias": "Pocket1X",
       "value": 5.0,
       "unit": "mm",
@@ -196,24 +162,10 @@
       "description": "absolute position (derived)"
     },
     {
-      "alias": "Pocket1X_2",
-      "value": 5.0,
-      "unit": "mm",
-      "formula": "BaseR + Pocket1OffX_2",
-      "description": "absolute position (derived)"
-    },
-    {
       "alias": "Pocket1Y",
       "value": 5.0,
       "unit": "mm",
       "formula": "BaseR + Pocket1OffY",
-      "description": "absolute position (derived)"
-    },
-    {
-      "alias": "Pocket1Y_2",
-      "value": 13.25,
-      "unit": "mm",
-      "formula": "BaseR + Pocket1OffY_2",
       "description": "absolute position (derived)"
     },
     {
@@ -227,7 +179,7 @@
       "alias": "Pocket1MaxX",
       "value": 95.0,
       "unit": "mm",
-      "formula": "BaseR + Pocket1OffX_2 + Pocket1R2 + Pocket1CentreDist2 - (-(Pocket1R2))",
+      "formula": "BaseR + Pocket1OffX + Pocket1Width",
       "description": "derived max X of Pocket1"
     },
     {
@@ -253,7 +205,7 @@
     },
     {
       "alias": "Hole1OffY",
-      "value": 1.75,
+      "value": 8.0,
       "unit": "mm",
       "formula": null,
       "description": "offset along Y from a related edge"
@@ -262,14 +214,14 @@
       "alias": "Hole1Y",
       "value": 15.0,
       "unit": "mm",
-      "formula": "BaseR + Pocket1OffY_2 + Hole1OffY",
+      "formula": "BaseR + Pocket1OffY + Pocket1R + Hole1OffY",
       "description": "absolute position (derived)"
     },
     {
       "alias": "Hole1Depth",
-      "value": 3.0,
+      "value": 4.0,
       "unit": "mm",
-      "formula": "BaseHeight - Pocket1Depth",
+      "formula": "BaseHeight",
       "description": "Hole1 depth along Z"
     }
   ],

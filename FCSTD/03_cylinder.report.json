@@ -32,10 +32,10 @@
   "flagged": [],
   "timings_s": {
     "load": 0.004,
-    "recognise": 0.21,
-    "build": 0.392,
-    "verify": 0.68,
-    "total": 1.596
+    "recognise": 0.228,
+    "build": 0.374,
+    "verify": 0.661,
+    "total": 1.597
   },
   "warnings": [],
   "primary_axis": "RZ",

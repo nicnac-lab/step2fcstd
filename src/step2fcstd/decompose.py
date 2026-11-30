@@ -495,6 +495,110 @@ def shrink(selected, mask, vol_eps):
             p.set_range(lo, hi)
 
 
+def _is_line(e):
+    return e.Curve.__class__.__name__ in ("Line", "LineSegment")
+
+
+def absorb_hole_bulges(selected, tol=1e-6):
+    """A hole that breaks into the edge of a pocket shows up in the pocket's section as an arc
+    bulging out of a straight side. Drawing the pocket with that arc couples the hole to the
+    pocket outline (an edit of the hole spacing makes the pocket sketch unsolvable). When a
+    selected cylinder prism on the same axis explains the bulge, the pocket side is drawn
+    straight across it and the hole is run through the pocket's depth instead."""
+    def is_disc(p):
+        es = p.face.Edges
+        return len(p.face.Wires) == 1 and len(es) == 1 and es[0].Curve.__class__.__name__ == "Circle" \
+            and es[0].isClosed()
+    cyls = [p for p in selected if is_disc(p)]
+    if not cyls:
+        return 0
+    n_fixed = 0
+    for P in selected:
+        if is_disc(P) or len(P.face.Wires) != 1:
+            continue
+        for H in cyls:
+            if H.axis != P.axis or H.kind != P.kind:
+                continue
+            # the hole must reach the pocket band (touching or overlapping it)
+            if H.hi < P.lo - 1e-7 or H.lo > P.hi + 1e-7:
+                continue
+            circ = H.face.Edges[0].Curve
+            hc = to_local(circ.Center, H.axis)
+            hr = circ.Radius
+            edges = list(P.face.OuterWire.OrderedEdges)
+            n = len(edges)
+            if n < 4:
+                continue
+            new = None
+            def on_hole(e):
+                if e.Curve.__class__.__name__ != "Circle":
+                    return False
+                c = to_local(e.Curve.Center, P.axis)
+                return abs(e.Curve.Radius - hr) <= 1e-6 * max(1.0, hr) and \
+                    math.hypot(c[0] - hc[0], c[1] - hc[1]) <= 1e-6 * max(1.0, hr)
+            hits = [on_hole(e) for e in edges]
+            if all(hits) or not any(hits):
+                continue
+            for i in range(n):
+                # start of a run of edges on the hole's circle (an arc may be split at its seam)
+                if not hits[i] or hits[i - 1]:
+                    continue
+                j = i
+                while hits[(j + 1) % n]:
+                    j += 1
+                run = [(i + t) % n for t in range(j - i + 1)]
+                ia, ib = (i - 1) % n, (j + 1) % n
+                if ia == ib or ia in run or ib in run:
+                    continue
+                a, b = edges[ia], edges[ib]
+                if not (_is_line(a) and _is_line(b)):
+                    continue
+                arc_pts = [v.Point for k in run for v in edges[k].Vertexes]
+                ends_a = [v.Point for v in a.Vertexes]
+                ends_b = [v.Point for v in b.Vertexes]
+                far_a = max(ends_a, key=lambda q: min((q - p).Length for p in arc_pts))
+                far_b = max(ends_b, key=lambda q: min((q - p).Length for p in arc_pts))
+                d = far_b - far_a
+                if d.Length < 1e-9:
+                    continue
+                # a, the arc's chord and b must lie on one straight line
+                if any(((q - far_a).cross(d)).Length / d.Length > 1e-6 for q in ends_a + ends_b):
+                    continue
+                arc_ends = [edges[run[0]].Vertexes[0].Point, edges[run[0]].Vertexes[-1].Point,
+                            edges[run[-1]].Vertexes[0].Point, edges[run[-1]].Vertexes[-1].Point]
+                if any(((q - far_a).cross(d)).Length / d.Length > 1e-6
+                       for q in arc_ends if min((q - x).Length for x in ends_a + ends_b) < 1e-7):
+                    continue
+                drop = set(run) | {ia, ib}
+                keep = [edges[k] for k in range(n) if k not in drop]
+                try:
+                    w = Part.Wire(Part.__sortEdges__(keep + [Part.LineSegment(far_a, far_b).toShape()]))
+                    if not w.isClosed():
+                        continue
+                    F = Part.Face(w)
+                    if not F.isValid() or F.Area < 1e-9:
+                        continue
+                    disc = H.face.copy()
+                    disc.translate(AXVEC[P.axis] * (P.fc - H.fc))
+                    # the hole, run through the pocket band, stays inside the pocket's void
+                    if disc.cut(P.face).Area > tol * max(1.0, disc.Area):
+                        continue
+                    # and the straightened pocket plus the hole still cover the old section
+                    if P.face.cut(F.fuse(disc)).Area > tol * max(1.0, P.face.Area):
+                        continue
+                except Exception:
+                    continue
+                new = F
+                break
+            if new is None:
+                continue
+            P.face = new
+            P.set_range(P.lo, P.hi)
+            H.set_range(min(H.lo, P.lo), max(H.hi, P.hi))
+            n_fixed += 1
+    return n_fixed
+
+
 def set_overcuts(selected, te, overcut, tol):
     """An end may overrun by `overcut` if the slab beyond it is outside both stock and target."""
     chk = Checker(te, tol)
@@ -581,6 +685,9 @@ def cover(comps: list, kind: str, allowed: "Part.Shape", mask: "Part.Shape", air
                 p.ext = 0
     sel, covered = greedy_cover(total, cands, mask, vol_eps, log)
     shrink(sel, mask, vol_eps)
+    nb = absorb_hole_bulges(sel)
+    if nb and log:
+        log(f"  straightened {nb} pocket side(s) across holes that break into them")
     if kind == "cut" and te is not None:
         set_overcuts(sel, te, overcut, tol)
     res.prisms = sel

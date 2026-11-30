@@ -81,11 +81,11 @@
     }
   ],
   "timings_s": {
-    "load": 0.021,
-    "recognise": 0.124,
-    "build": 0.522,
-    "verify": 1.931,
-    "total": 2.95
+    "load": 0.028,
+    "recognise": 0.13,
+    "build": 0.5,
+    "verify": 1.832,
+    "total": 2.89
   },
   "warnings": [
     "fused 3 input solids",

@@ -51,3 +51,9 @@ Keep the checker independent: the builder shouldn't edit `eval/checker/`. Keep t
 - Internal corpus: gate MET, 70 parts, the same 4 honest partials as before.
 - `STEP/run_conversions.py` and `eval/checker/run_all.py` now use repo-relative paths (only the root path changed in the checker; no grading logic).
 - Still open from the report: pattern pitch, slot width/angle, hex across-flats, ramp run/rise, floor thickness, 40_dome_button `sphere_z`, the multi-solid bodies in 30 and 38, and the ±10 % edit failures in 20, 27, 28, 29, 39, 40 and 46.
+
+## 2026-11-29 update: round-1 fix 2 (pocket intent)
+- A hole that breaks into the side of a pocket is no longer drawn into the pocket outline. `decompose.absorb_hole_bulges` straightens the side and runs the hole through the pocket's depth (27_nameplate now PASS).
+- A blind pocket whose floor is thinner than its depth is sized by `<F>Floor`, and its depth follows the stock height (20_enclosure_base now PASS; 28_organiser_tray 69% -> 75% robust).
+- Round 1 is now 28 PASS / 8 ACCEPTABLE-PARTIAL / 16 FAIL. Internal corpus gate MET.
+- 28's remaining failures are all `Fillet1` losing one floor edge (`Invalid edge link`) after an edit: the blend-ordering / TNP item N-M12 in review-2. A likely fix is one fillet per pocket, applied right after it.

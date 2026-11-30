@@ -61,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 1.4,
-  "geometry": 41.6,
-  "constraints": 1.1,
-  "dims": 1.0,
-  "robust": 2.6
+  "file": 1.0,
+  "geometry": 33.8,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 2.4
  },
  "stage_failures": {},
  "raw": {
@@ -122,7 +122,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.4
+   "_time_s": 1.0
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -156,8 +156,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 40.4,
-   "_time_s": 41.6
+   "sample_time_s": 32.9,
+   "_time_s": 33.8
   },
   "constraints": {
    "sketches": [
@@ -226,7 +226,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -241,8 +241,8 @@
     "Pocket1R": 3.0,
     "Pocket1Width": 56.0,
     "Pocket1Length": 36.0,
+    "Pocket1Floor": 2.0,
     "Pocket1Depth": 28.0,
-    "Pocket1MinX": 2.0,
     "Pocket1MaxX": 58.0,
     "Pocket1MaxY": 38.0
    },
@@ -251,13 +251,13 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.0
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
+    "Pocket1Depth",
     "Pocket1MaxX",
-    "Pocket1MaxY",
-    "Pocket1MinX"
+    "Pocket1MaxY"
    ],
    "crashed": null,
    "n_tasks": 18,
@@ -272,11 +272,11 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.6
+   "_time_s": 2.4
   }
  },
  "name": "35_shell_wall",
- "checker_wall_s": 48.2,
+ "checker_wall_s": 39.4,
  "tool_run": {
   "name": "35_shell_wall",
   "band": "D",

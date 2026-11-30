@@ -4,8 +4,8 @@
   "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 11213.805328940844,
-  "volume_out": 20073.585862698703,
-  "volume_rel_error": 0.7900779685279836,
+  "volume_out": 20073.585862698805,
+  "volume_rel_error": 0.7900779685279927,
   "max_deviation_mm": 25.02798250668048,
   "all_sketches_fully_constrained": false,
   "sketches": [
@@ -100,6 +100,7 @@
     "Pocket3X_3": 4.035005589,
     "Pocket3X_4": 1.6333557960000002,
     "Pocket3Y": 13.04504592,
+    "Pocket3Floor": 12.478358839,
     "Pocket3Depth": 25.347106716,
     "Pocket3MinX": 1.573778106999999,
     "Pocket3MaxY": 26.272486834,
@@ -115,6 +116,7 @@
     "Pocket4X_3": 47.447058330000004,
     "Pocket4X_4": 45.964994411,
     "Pocket4Y": 4.376629233,
+    "Pocket4Floor": 12.478358839,
     "Pocket4Depth": 25.347106716,
     "Pocket4MaxX": 48.426221893
   },
@@ -357,12 +359,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.012,
-    "recognise": 3.294,
-    "build": 2.748,
-    "verify": 4.864,
-    "total": 30.058,
-    "approximate": 18.778
+    "load": 0.014,
+    "recognise": 3.646,
+    "build": 2.918,
+    "verify": 5.108,
+    "total": 31.424,
+    "approximate": 19.381
   },
   "warnings": [
     "Pocket1: feature volume check failed (expected delta -6169.8652, got None)",
@@ -865,10 +867,17 @@
       "description": "absolute position (derived)"
     },
     {
+      "alias": "Pocket3Floor",
+      "value": 12.478358839,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket3 floor thickness under the pocket"
+    },
+    {
       "alias": "Pocket3Depth",
       "value": 25.347106716,
       "unit": "mm",
-      "formula": null,
+      "formula": "BaseTopZ - (BaseZ) - Pocket3Floor",
       "description": "Pocket3 depth along Z"
     },
     {
@@ -970,10 +979,17 @@
       "description": "absolute position (derived)"
     },
     {
+      "alias": "Pocket4Floor",
+      "value": 12.478358839,
+      "unit": "mm",
+      "formula": null,
+      "description": "Pocket4 floor thickness under the pocket"
+    },
+    {
       "alias": "Pocket4Depth",
       "value": 25.347106716,
       "unit": "mm",
-      "formula": null,
+      "formula": "BaseTopZ - (BaseZ) - Pocket4Floor",
       "description": "Pocket4 depth along Z"
     },
     {

@@ -4,8 +4,8 @@
   "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 5865.372145067105,
-  "volume_out": 5865.3721450736375,
-  "volume_rel_error": 1.1138083451924262e-12,
+  "volume_out": 5865.372145073637,
+  "volume_rel_error": 1.113653283470974e-12,
   "max_deviation_mm": 5.372382412468251e-10,
   "all_sketches_fully_constrained": true,
   "sketches": [
@@ -73,11 +73,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.053,
-    "recognise": 0.737,
-    "build": 3.249,
-    "verify": 3.297,
-    "total": 7.789
+    "load": 0.054,
+    "recognise": 0.709,
+    "build": 3.286,
+    "verify": 3.259,
+    "total": 7.754
   },
   "warnings": [],
   "primary_axis": "Z",

@@ -106,11 +106,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 1.0,
-  "geometry": 43.0,
-  "constraints": 1.1,
-  "dims": 1.1,
-  "robust": 1.9
+  "file": 0.9,
+  "geometry": 38.1,
+  "constraints": 0.9,
+  "dims": 1.0,
+  "robust": 1.7
  },
  "stage_failures": {},
  "raw": {
@@ -167,7 +167,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.0
+   "_time_s": 0.9
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -262,8 +262,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 41.9,
-   "_time_s": 43.0
+   "sample_time_s": 37.1,
+   "_time_s": 38.1
   },
   "constraints": {
    "sketches": [
@@ -332,7 +332,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -353,7 +353,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.1
+   "_time_s": 1.0
   },
   "robust": {
    "skipped_aliases": [
@@ -375,18 +375,18 @@
     "Overcut",
     "Pocket1Y"
    ],
-   "_time_s": 1.9
+   "_time_s": 1.7
   }
  },
  "name": "49_bspline_loft",
- "checker_wall_s": 48.4,
+ "checker_wall_s": 42.9,
  "tool_run": {
   "name": "49_bspline_loft",
   "band": "E",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 10.5,
+  "wall_s": 10.3,
   "report_status": "partial"
  }
 }

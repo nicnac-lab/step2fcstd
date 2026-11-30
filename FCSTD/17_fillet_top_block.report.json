@@ -40,11 +40,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.013,
-    "recognise": 0.057,
-    "build": 0.446,
-    "verify": 1.322,
-    "total": 2.169
+    "load": 0.011,
+    "recognise": 0.055,
+    "build": 0.534,
+    "verify": 1.298,
+    "total": 2.239
   },
   "warnings": [],
   "primary_axis": "Z",

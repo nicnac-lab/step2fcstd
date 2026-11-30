@@ -36,11 +36,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.01,
-    "recognise": 0.23,
-    "build": 0.418,
-    "verify": 0.879,
-    "total": 1.873
+    "load": 0.011,
+    "recognise": 0.25,
+    "build": 0.415,
+    "verify": 0.918,
+    "total": 1.988
   },
   "warnings": [],
   "primary_axis": "Y",

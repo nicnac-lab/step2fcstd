@@ -83,11 +83,11 @@
   ],
   "timings_s": {
     "load": 0.012,
-    "recognise": 3.36,
-    "build": 0.533,
-    "verify": 2.403,
-    "total": 9.575,
-    "approximate": 2.91
+    "recognise": 3.394,
+    "build": 0.547,
+    "verify": 2.447,
+    "total": 9.78,
+    "approximate": 3.007
   },
   "warnings": [],
   "primary_axis": "X",

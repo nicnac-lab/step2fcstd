@@ -65,11 +65,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.016,
-    "recognise": 0.316,
-    "build": 0.509,
-    "verify": 0.987,
-    "total": 2.177
+    "load": 0.011,
+    "recognise": 0.343,
+    "build": 0.564,
+    "verify": 1.122,
+    "total": 2.435
   },
   "warnings": [],
   "primary_axis": "Y",

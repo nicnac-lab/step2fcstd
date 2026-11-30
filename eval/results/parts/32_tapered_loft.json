@@ -137,11 +137,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 1.5,
-  "geometry": 41.2,
-  "constraints": 1.1,
-  "dims": 1.2,
-  "robust": 2.2
+  "file": 1.0,
+  "geometry": 30.4,
+  "constraints": 1.0,
+  "dims": 1.0,
+  "robust": 1.7
  },
  "stage_failures": {},
  "raw": {
@@ -198,7 +198,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.5
+   "_time_s": 1.0
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -351,8 +351,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 39.8,
-   "_time_s": 41.2
+   "sample_time_s": 29.3,
+   "_time_s": 30.4
   },
   "constraints": {
    "sketches": [
@@ -421,7 +421,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 1.0
   },
   "dims": {
    "has_dims": true,
@@ -447,7 +447,7 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 1.2
+   "_time_s": 1.0
   },
   "robust": {
    "skipped_aliases": [
@@ -467,18 +467,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.2
+   "_time_s": 1.7
   }
  },
  "name": "32_tapered_loft",
- "checker_wall_s": 47.6,
+ "checker_wall_s": 35.3,
  "tool_run": {
   "name": "32_tapered_loft",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 11.2,
+  "wall_s": 11.0,
   "report_status": "partial"
  }
 }

@@ -35,9 +35,9 @@
   "timings_s": {
     "load": 0.007,
     "recognise": 0.046,
-    "build": 0.377,
-    "verify": 0.851,
-    "total": 1.585
+    "build": 0.398,
+    "verify": 0.889,
+    "total": 1.658
   },
   "warnings": [],
   "primary_axis": "Z",

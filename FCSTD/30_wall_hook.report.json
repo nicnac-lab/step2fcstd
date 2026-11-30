@@ -173,11 +173,11 @@
     }
   ],
   "timings_s": {
-    "load": 0.02,
-    "recognise": 2.042,
-    "build": 1.735,
-    "verify": 3.887,
-    "total": 8.059
+    "load": 0.019,
+    "recognise": 2.069,
+    "build": 1.708,
+    "verify": 3.949,
+    "total": 8.111
   },
   "warnings": [
     "body has 3 solids"
