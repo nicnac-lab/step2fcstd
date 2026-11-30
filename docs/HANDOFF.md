@@ -43,3 +43,11 @@ Phase 4 is merged to `main` (PR #1). An independent round was added on top:
 6. Commit to `main` and repeat until the remaining failures are only things needing design-intent judgement (true freeform, ambiguous intent).
 
 Keep the checker independent: the builder shouldn't edit `eval/checker/`. Keep the checker's code from reading `src/` or `tests/`.
+
+## 2026-11-29 update: round-1 fix 1 (turned parts), run on Windows / FreeCAD 1.1.4
+- Turned profiles now put diameters in Dims (`<F>DiaN`, the sketch takes half) and size each section by its own length (`<F>SectionN`, shoulder to shoulder). A groove is placed by `<F>GrooveOffset` + `<F>GrooveWidth` and does not split its section.
+- Round 1 re-graded: 26 PASS, 8 ACCEPTABLE-PARTIAL, 18 FAIL (was 21 / 9 / 22). 03, 04, 08, 18, 19 now pass.
+- 41_drawer_pull grades FAIL on Windows (a 45 mm single-point deviation) even from the unchanged round-1 file, so it is a checker difference between FreeCAD 1.1.4 and 1.1.3, not a converter regression.
+- Internal corpus: gate MET, 70 parts, the same 4 honest partials as before.
+- `STEP/run_conversions.py` and `eval/checker/run_all.py` now use repo-relative paths (only the root path changed in the checker; no grading logic).
+- Still open from the report: pattern pitch, slot width/angle, hex across-flats, ramp run/rise, floor thickness, 40_dome_button `sphere_z`, the multi-solid bodies in 30 and 38, and the ±10 % edit failures in 20, 27, 28, 29, 39, 40 and 46.

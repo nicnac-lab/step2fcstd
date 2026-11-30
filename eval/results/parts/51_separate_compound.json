@@ -105,11 +105,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 34.9,
-  "constraints": 1.0,
-  "dims": 1.0,
-  "robust": 1.8
+  "file": 1.1,
+  "geometry": 36.0,
+  "constraints": 0.9,
+  "dims": 0.9,
+  "robust": 1.6
  },
  "stage_failures": {},
  "raw": {
@@ -166,7 +166,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 1.1
   },
   "geometry": {
    "ref_n_solids": 3,
@@ -261,8 +261,8 @@
      "side": "ref_not_in_out"
     }
    ],
-   "sample_time_s": 34.4,
-   "_time_s": 34.9
+   "sample_time_s": 35.0,
+   "_time_s": 36.0
   },
   "constraints": {
    "sketches": [
@@ -331,7 +331,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.0
+   "_time_s": 0.9
   },
   "dims": {
    "has_dims": true,
@@ -357,7 +357,7 @@
     "cube=10 (only as half/double)"
    ],
    "truth_dims_all_present": true,
-   "_time_s": 1.0
+   "_time_s": 0.9
   },
   "robust": {
    "skipped_aliases": [
@@ -376,18 +376,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 1.8
+   "_time_s": 1.6
   }
  },
  "name": "51_separate_compound",
- "checker_wall_s": 39.2,
+ "checker_wall_s": 40.9,
  "tool_run": {
   "name": "51_separate_compound",
   "band": "E",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.2,
+  "wall_s": 4.2,
   "report_status": "partial"
  }
 }

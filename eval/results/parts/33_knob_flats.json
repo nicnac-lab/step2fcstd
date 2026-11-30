@@ -4,10 +4,10 @@
  "measured": {
   "file_ok": true,
   "file_problems": [],
-  "vol_rel_err": 0.053506997382242766,
+  "vol_rel_err": 0.053506997382243154,
   "bbox_diff": 0.172489815679981,
   "max_dev": 2.429774215794447,
-  "dev_ref_to_out": 1.8667132064021426,
+  "dev_ref_to_out": 1.8667132064021421,
   "dev_out_to_ref": 2.429774215794447,
   "deviating_regions": [
    {
@@ -113,11 +113,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 1.2,
-  "geometry": 62.6,
-  "constraints": 0.9,
-  "dims": 0.8,
-  "robust": 8.6
+  "file": 1.6,
+  "geometry": 64.7,
+  "constraints": 1.2,
+  "dims": 1.1,
+  "robust": 5.0
  },
  "stage_failures": {},
  "raw": {
@@ -181,13 +181,13 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.2
+   "_time_s": 1.6
   },
   "geometry": {
    "ref_n_solids": 1,
-   "vol_ref": 19746.625174676654,
+   "vol_ref": 19746.625174676647,
    "vol_out": 20803.207796206207,
-   "vol_rel_err": 0.053506997382242766,
+   "vol_rel_err": 0.053506997382243154,
    "bbox_diff": 0.172489815679981,
    "bbox_ref": [
     -19.767489815679454,
@@ -209,7 +209,7 @@
     29511,
     28238
    ],
-   "dev_ref_to_out": 1.8667132064021426,
+   "dev_ref_to_out": 1.8667132064021421,
    "dev_out_to_ref": 2.429774215794447,
    "max_dev": 2.429774215794447,
    "regions_ref_missing_in_out": [
@@ -276,8 +276,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 61.5,
-   "_time_s": 62.6
+   "sample_time_s": 63.1,
+   "_time_s": 64.7
   },
   "constraints": {
    "sketches": [
@@ -369,7 +369,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.9
+   "_time_s": 1.2
   },
   "dims": {
    "has_dims": true,
@@ -409,7 +409,7 @@
     "shaft_d=6 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.8
+   "_time_s": 1.1
   },
   "robust": {
    "skipped_aliases": [
@@ -429,18 +429,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 8.6
+   "_time_s": 5.0
   }
  },
  "name": "33_knob_flats",
- "checker_wall_s": 74.2,
+ "checker_wall_s": 74.0,
  "tool_run": {
   "name": "33_knob_flats",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 67.7,
+  "wall_s": 40.0,
   "report_status": "partial"
  }
 }

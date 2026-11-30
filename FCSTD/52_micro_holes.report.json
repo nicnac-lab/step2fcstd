@@ -1,12 +1,12 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/52_micro_holes.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/52_micro_holes.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\52_micro_holes.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\52_micro_holes.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 4762.36592985178,
   "volume_out": 4762.36592985178,
   "volume_rel_error": 0.0,
-  "max_deviation_mm": 1.7763568394002505e-15,
+  "max_deviation_mm": 3.552713678800501e-15,
   "all_sketches_fully_constrained": true,
   "sketches": [
     {
@@ -80,11 +80,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.02,
-    "recognise": 0.805,
-    "build": 0.418,
-    "verify": 1.93,
-    "total": 3.233
+    "load": 0.021,
+    "recognise": 0.868,
+    "build": 0.595,
+    "verify": 1.613,
+    "total": 3.466
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -268,26 +268,16 @@
   "blends": [],
   "unsupported_input_faces": 0,
   "verification": {
-    "max_deviation_unflagged_mm": 1.7763568394002505e-15,
+    "max_deviation_unflagged_mm": 3.552713678800501e-15,
     "ref_faces_over_tol": 0,
     "ref_faces_over_tol_area": 0,
     "worst": [
       {
         "dev": 0.0,
-        "surface": "Plane",
+        "surface": "Cylinder",
         "at": [
-          19.907,
-          11.715,
-          3.0
-        ],
-        "in_flagged_region": false
-      },
-      {
-        "dev": 0.0,
-        "surface": "Plane",
-        "at": [
-          19.907,
-          11.715,
+          19.825,
+          20.244,
           0.0
         ],
         "in_flagged_region": false
@@ -296,9 +286,9 @@
         "dev": 0.0,
         "surface": "Cylinder",
         "at": [
-          20.137,
-          12.267,
-          3.0
+          27.825,
+          20.244,
+          0.0
         ],
         "in_flagged_region": false
       },
@@ -306,9 +296,9 @@
         "dev": 0.0,
         "surface": "Cylinder",
         "at": [
-          28.137,
-          12.267,
-          3.0
+          19.825,
+          28.244,
+          0.0
         ],
         "in_flagged_region": false
       },
@@ -316,8 +306,18 @@
         "dev": 0.0,
         "surface": "Cylinder",
         "at": [
-          11.77,
-          19.807,
+          27.825,
+          28.244,
+          0.0
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Plane",
+        "at": [
+          19.907,
+          11.715,
           3.0
         ],
         "in_flagged_region": false

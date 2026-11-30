@@ -127,11 +127,11 @@
  "category": "geometry",
  "one_line": null,
  "stage_times_s": {
-  "file": 0.6,
-  "geometry": 52.5,
-  "constraints": 0.5,
-  "dims": 0.6,
-  "robust": 1.8
+  "file": 1.5,
+  "geometry": 45.7,
+  "constraints": 1.4,
+  "dims": 1.4,
+  "robust": 2.5
  },
  "stage_failures": {},
  "raw": {
@@ -188,7 +188,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.6
+   "_time_s": 1.5
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -312,8 +312,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 51.9,
-   "_time_s": 52.5
+   "sample_time_s": 44.2,
+   "_time_s": 45.7
   },
   "constraints": {
    "sketches": [
@@ -382,7 +382,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.5
+   "_time_s": 1.4
   },
   "dims": {
    "has_dims": true,
@@ -410,7 +410,7 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.6
+   "_time_s": 1.4
   },
   "robust": {
    "skipped_aliases": [
@@ -430,18 +430,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 1.8
+   "_time_s": 2.5
   }
  },
  "name": "31_angled_hole",
- "checker_wall_s": 56.1,
+ "checker_wall_s": 52.9,
  "tool_run": {
   "name": "31_angled_hole",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 4.7,
+  "wall_s": 7.6,
   "report_status": "partial"
  }
 }

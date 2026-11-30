@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/32_tapered_loft.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/32_tapered_loft.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\32_tapered_loft.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\32_tapered_loft.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 19034.690350851266,
   "volume_out": 20594.690350851288,
@@ -82,12 +82,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.013,
-    "recognise": 7.306,
-    "build": 0.556,
-    "verify": 2.229,
-    "total": 12.958,
-    "approximate": 2.791
+    "load": 0.012,
+    "recognise": 3.36,
+    "build": 0.533,
+    "verify": 2.403,
+    "total": 9.575,
+    "approximate": 2.91
   },
   "warnings": [],
   "primary_axis": "X",

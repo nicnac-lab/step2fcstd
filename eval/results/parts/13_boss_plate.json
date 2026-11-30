@@ -61,11 +61,11 @@
  "category": null,
  "one_line": null,
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 40.0,
-  "constraints": 0.4,
-  "dims": 0.7,
-  "robust": 2.9
+  "file": 1.3,
+  "geometry": 43.0,
+  "constraints": 1.3,
+  "dims": 1.4,
+  "robust": 3.2
  },
  "stage_failures": {},
  "raw": {
@@ -129,7 +129,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 1.3
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -163,8 +163,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 39.7,
-   "_time_s": 40.0
+   "sample_time_s": 41.7,
+   "_time_s": 43.0
   },
   "constraints": {
    "sketches": [
@@ -256,7 +256,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.4
+   "_time_s": 1.3
   },
   "dims": {
    "has_dims": true,
@@ -281,7 +281,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 0.7
+   "_time_s": 1.4
   },
   "robust": {
    "skipped_aliases": [
@@ -301,18 +301,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 2.9
+   "_time_s": 3.2
   }
  },
  "name": "13_boss_plate",
- "checker_wall_s": 44.6,
+ "checker_wall_s": 50.7,
  "tool_run": {
   "name": "13_boss_plate",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.0,
+  "wall_s": 3.3,
   "report_status": "ok"
  }
 }

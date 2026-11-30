@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/37_rot_z_plate.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/37_rot_z_plate.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\37_rot_z_plate.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\37_rot_z_plate.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 9964.380550980632,
   "volume_out": 9964.380550967027,
@@ -77,11 +77,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.032,
-    "recognise": 1.159,
-    "build": 0.645,
-    "verify": 2.047,
-    "total": 4.0
+    "load": 0.014,
+    "recognise": 0.359,
+    "build": 0.525,
+    "verify": 1.165,
+    "total": 2.421
   },
   "warnings": [],
   "primary_axis": "Z",

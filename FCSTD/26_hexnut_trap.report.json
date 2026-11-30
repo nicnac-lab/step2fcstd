@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/26_hexnut_trap.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/26_hexnut_trap.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\26_hexnut_trap.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\26_hexnut_trap.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 6897.266181386589,
   "volume_out": 6897.2661813879995,
@@ -72,11 +72,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.019,
-    "recognise": 0.383,
-    "build": 0.469,
-    "verify": 1.113,
-    "total": 2.057
+    "load": 0.012,
+    "recognise": 0.257,
+    "build": 0.578,
+    "verify": 1.092,
+    "total": 2.303
   },
   "warnings": [],
   "primary_axis": "Z",

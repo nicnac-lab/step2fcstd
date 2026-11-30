@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/19_spacer_stepped.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/19_spacer_stepped.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\19_spacer_stepped.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\19_spacer_stepped.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 2513.274122871834,
   "volume_out": 2513.274122871836,
@@ -26,57 +26,57 @@
     }
   ],
   "dims": {
-    "Revolution1Radius1": 10.0,
-    "Revolution1Radius2": 6.0,
-    "Revolution1Radius3": 2.0,
-    "Revolution1Shoulder1": 5.0,
-    "Revolution1Shoulder2": 15.0
+    "Revolution1Dia1": 20.0,
+    "Revolution1Dia2": 12.0,
+    "Revolution1Dia3": 4.0,
+    "Revolution1Section1": 5.0,
+    "Revolution1Section2": 10.0
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.008,
-    "recognise": 0.429,
-    "build": 0.112,
-    "verify": 1.123,
-    "total": 1.728
+    "load": 0.007,
+    "recognise": 0.372,
+    "build": 0.409,
+    "verify": 1.316,
+    "total": 2.416
   },
   "warnings": [],
   "primary_axis": "RZ",
   "dims_table": [
     {
-      "alias": "Revolution1Radius1",
-      "value": 10.0,
+      "alias": "Revolution1Dia1",
+      "value": 20.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Radius2",
-      "value": 6.0,
+      "alias": "Revolution1Dia2",
+      "value": 12.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Radius3",
-      "value": 2.0,
+      "alias": "Revolution1Dia3",
+      "value": 4.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Shoulder1",
+      "alias": "Revolution1Section1",
       "value": 5.0,
       "unit": "mm",
       "formula": null,
-      "description": "axial position of a shoulder"
+      "description": "axial length of a section (shoulder to shoulder)"
     },
     {
-      "alias": "Revolution1Shoulder2",
-      "value": 15.0,
+      "alias": "Revolution1Section2",
+      "value": 10.0,
       "unit": "mm",
       "formula": null,
-      "description": "axial position of a shoulder"
+      "description": "axial length of a section (shoulder to shoulder)"
     }
   ],
   "blends": [],
@@ -108,21 +108,21 @@
       },
       {
         "dev": 0.0,
-        "surface": "Cylinder",
+        "surface": "Plane",
         "at": [
-          -5.406,
-          2.603,
-          14.643
+          -5.269,
+          2.87,
+          15.0
         ],
         "in_flagged_region": false
       },
       {
         "dev": 0.0,
-        "surface": "Plane",
+        "surface": "Cylinder",
         "at": [
-          -5.733,
-          1.769,
-          15.0
+          -5.406,
+          2.603,
+          14.643
         ],
         "in_flagged_region": false
       },

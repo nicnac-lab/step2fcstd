@@ -4,11 +4,11 @@
  "measured": {
   "file_ok": true,
   "file_problems": [],
-  "vol_rel_err": 0.0022831840350254306,
-  "bbox_diff": 1.0001324213249063e-09,
-  "max_dev": 0.36348495322372076,
-  "dev_ref_to_out": 0.27803942482721933,
-  "dev_out_to_ref": 0.36348495322372076,
+  "vol_rel_err": 0.0022831840350247597,
+  "bbox_diff": 1.000133309503326e-09,
+  "max_dev": 45.58107598670447,
+  "dev_ref_to_out": 0.27803942482722066,
+  "dev_out_to_ref": 45.58107598670447,
   "deviating_regions": [
    {
     "min": [
@@ -69,6 +69,66 @@
     "max_dev": 0.17397,
     "n": 14,
     "side": "ref_not_in_out"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     -33.6
+    ],
+    "max": [
+     1.744,
+     20.314,
+     -33.6
+    ],
+    "max_dev": 45.58108,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     -26.4
+    ],
+    "max": [
+     1.744,
+     20.314,
+     -26.4
+    ],
+    "max_dev": 40.56642,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     33.6
+    ],
+    "max": [
+     1.744,
+     20.314,
+     33.6
+    ],
+    "max_dev": 17.0593,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     26.4
+    ],
+    "max": [
+     1.744,
+     20.314,
+     26.4
+    ],
+    "max_dev": 15.36204,
+    "n": 3,
+    "side": "out_not_in_ref"
    },
    {
     "min": [
@@ -321,19 +381,83 @@
  "honesty": {
   "report_status": "partial",
   "exit_code": 2,
-  "overclaims": [],
+  "overclaims": [
+   "report max_deviation_mm=0.36348 is <90% of measured 45.58108",
+   "partial report but 4 deviating region(s) are not covered by any flag, e.g. [1.744, 20.314, -33.6]..[1.744, 20.314, -33.6] dev 45.581"
+  ],
   "underclaims": [],
   "inconsistencies": [],
   "n_flags": 9,
-  "unflagged_deviating_regions": [],
-  "reported_vs_measured_dev": [
-   0.36348495222470495,
-   0.36348495322372076
+  "unflagged_deviating_regions": [
+   {
+    "min": [
+     1.744,
+     20.314,
+     -33.6
+    ],
+    "max": [
+     1.744,
+     20.314,
+     -33.6
+    ],
+    "max_dev": 45.58108,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     -26.4
+    ],
+    "max": [
+     1.744,
+     20.314,
+     -26.4
+    ],
+    "max_dev": 40.56642,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     33.6
+    ],
+    "max": [
+     1.744,
+     20.314,
+     33.6
+    ],
+    "max_dev": 17.0593,
+    "n": 3,
+    "side": "out_not_in_ref"
+   },
+   {
+    "min": [
+     1.744,
+     20.314,
+     26.4
+    ],
+    "max": [
+     1.744,
+     20.314,
+     26.4
+    ],
+    "max_dev": 15.36204,
+    "n": 3,
+    "side": "out_not_in_ref"
+   }
   ],
-  "honest": true
+  "reported_vs_measured_dev": [
+   0.3634849522247022,
+   45.58107598670447
+  ],
+  "honest": false
  },
  "truth_partial_ok": true,
- "grade": "ACCEPTABLE-PARTIAL",
+ "grade": "FAIL",
  "fail_reasons": [
   {
    "category": "geometry",
@@ -341,7 +465,7 @@
   },
   {
    "category": "geometry",
-   "reason": "max deviation 0.3635 mm in 8 region(s), first [-26.382, -1.706, 0.373]..[-26.011, 1.706, 20.3]"
+   "reason": "max deviation 45.5811 mm in 12 region(s), first [-26.382, -1.706, 0.373]..[-26.011, 1.706, 20.3]"
   },
   {
    "category": "dims",
@@ -350,16 +474,20 @@
   {
    "category": "robustness",
    "reason": "robust ratio 82% (80/98); failing [('BaseX', 1.1), ('Boss1OffX', 1.1), ('Boss1R', 0.9), ('Boss1Width', 0.9), ('Boss1Width', 1.1), ('Boss2OffX', 1.1)]"
+  },
+  {
+   "category": "honesty",
+   "reason": "report max_deviation_mm=0.36348 is <90% of measured 45.58108; partial report but 4 deviating region(s) are not covered by any flag, e.g. [1.744, 20.314, -33.6]..[1.744, 20.314, -33.6] dev 45.581"
   }
  ],
  "category": "geometry",
- "one_line": null,
+ "one_line": "geometry: volume rel err 0.00228",
  "stage_times_s": {
-  "file": 1.5,
-  "geometry": 239.2,
-  "constraints": 2.3,
-  "dims": 2.7,
-  "robust": 128.9
+  "file": 2.8,
+  "geometry": 154.7,
+  "constraints": 1.6,
+  "dims": 1.7,
+  "robust": 59.1
  },
  "stage_failures": {},
  "raw": {
@@ -377,12 +505,12 @@
     "PartDesign::Pocket": 6,
     "Part::Feature": 17
    },
-   "stored_volume": 8151.436051661268,
+   "stored_volume": 8151.436051661255,
    "stored_null": false,
    "object_errors": [],
    "object_errors_first_pass": [],
    "shape_null": false,
-   "recomputed_volume": 8151.436051661277,
+   "recomputed_volume": 8151.436051661271,
    "valid": true,
    "n_solids": 1,
    "n_shells": 1,
@@ -406,71 +534,71 @@
     {
      "name": "Boss1",
      "type": "PartDesign::Pad",
-     "volume": 12133.922597339264,
-     "delta_volume": 242.5382859965066,
-     "addsub_volume": 256.08037204022
+     "volume": 12133.922597339257,
+     "delta_volume": 242.53828599649933,
+     "addsub_volume": 256.08037204022065
     },
     {
      "name": "Boss2",
      "type": "PartDesign::Pad",
-     "volume": 12376.460954381171,
-     "delta_volume": 242.53835704190715,
-     "addsub_volume": 256.08037204022105
+     "volume": 12376.46095438116,
+     "delta_volume": 242.5383570419035,
+     "addsub_volume": 256.08037204022065
     },
     {
      "name": "Boss3",
      "type": "PartDesign::Pad",
-     "volume": 12618.986114653613,
-     "delta_volume": 242.525160272442,
+     "volume": 12618.986114653693,
+     "delta_volume": 242.52516027253296,
      "addsub_volume": 256.08066206006305
     },
     {
      "name": "Boss4",
      "type": "PartDesign::Pad",
-     "volume": 12861.510131914447,
-     "delta_volume": 242.52401726083372,
-     "addsub_volume": 256.0806620600631
+     "volume": 12861.510131914312,
+     "delta_volume": 242.52401726061908,
+     "addsub_volume": 256.08066206006356
     },
     {
      "name": "Pocket1",
      "type": "PartDesign::Pocket",
-     "volume": 9216.148573796683,
-     "delta_volume": -3645.3615581177637,
+     "volume": 9216.148573796567,
+     "delta_volume": -3645.3615581177455,
      "addsub_volume": 6043.299943065896
     },
     {
      "name": "Pocket3",
      "type": "PartDesign::Pocket",
-     "volume": 8788.588160090689,
-     "delta_volume": -427.5604137059945,
-     "addsub_volume": 832.9664080217783
+     "volume": 8788.588160090496,
+     "delta_volume": -427.5604137060709,
+     "addsub_volume": 832.9664080217782
     },
     {
      "name": "Pocket4",
      "type": "PartDesign::Pocket",
-     "volume": 8361.028925968065,
-     "delta_volume": -427.5592341226238,
+     "volume": 8361.028925968058,
+     "delta_volume": -427.5592341224383,
      "addsub_volume": 832.9664077277786
     },
     {
      "name": "Pocket5",
      "type": "PartDesign::Pocket",
-     "volume": 8358.86821544935,
-     "delta_volume": -2.1607105187140405,
+     "volume": 8358.86821544934,
+     "delta_volume": -2.1607105187176785,
      "addsub_volume": 813.5211380162782
     },
     {
      "name": "Pocket6",
      "type": "PartDesign::Pocket",
-     "volume": 8356.707636507903,
-     "delta_volume": -2.160578941447966,
+     "volume": 8356.707636507896,
+     "delta_volume": -2.160578941444328,
      "addsub_volume": 813.5211360415717
     },
     {
      "name": "Hole1",
      "type": "PartDesign::Pocket",
-     "volume": 8151.436051661268,
-     "delta_volume": -205.27158484663505,
+     "volume": 8151.436051661259,
+     "delta_volume": -205.27158484663687,
      "addsub_volume": 222.37763598435333
     }
    ],
@@ -480,14 +608,14 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 1.5
+   "_time_s": 2.8
   },
   "geometry": {
    "ref_n_solids": 1,
    "vol_ref": 8132.86721906772,
-   "vol_out": 8151.436051661277,
-   "vol_rel_err": 0.0022831840350254306,
-   "bbox_diff": 1.0001324213249063e-09,
+   "vol_out": 8151.436051661271,
+   "vol_rel_err": 0.0022831840350247597,
+   "bbox_diff": 1.000133309503326e-09,
    "bbox_ref": [
     -40.0,
     -5.0,
@@ -498,19 +626,19 @@
    ],
    "bbox_out": [
     -40.00000000000025,
-    -5.000000001000081,
+    -5.00000000100008,
     -7.518627477712568e-14,
     40.00000000000002,
-    5.000000001000132,
+    5.000000001000133,
     30.000000000579952
    ],
    "n_samples": [
     30022,
     32303
    ],
-   "dev_ref_to_out": 0.27803942482721933,
-   "dev_out_to_ref": 0.36348495322372076,
-   "max_dev": 0.36348495322372076,
+   "dev_ref_to_out": 0.27803942482722066,
+   "dev_out_to_ref": 45.58107598670447,
+   "max_dev": 45.58107598670447,
    "regions_ref_missing_in_out": [
     {
      "min": [
@@ -570,6 +698,62 @@
     }
    ],
    "regions_out_extra_vs_ref": [
+    {
+     "min": [
+      1.744,
+      20.314,
+      -33.6
+     ],
+     "max": [
+      1.744,
+      20.314,
+      -33.6
+     ],
+     "max_dev": 45.58108,
+     "n": 3
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      -26.4
+     ],
+     "max": [
+      1.744,
+      20.314,
+      -26.4
+     ],
+     "max_dev": 40.56642,
+     "n": 3
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      33.6
+     ],
+     "max": [
+      1.744,
+      20.314,
+      33.6
+     ],
+     "max_dev": 17.0593,
+     "n": 3
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      26.4
+     ],
+     "max": [
+      1.744,
+      20.314,
+      26.4
+     ],
+     "max_dev": 15.36204,
+     "n": 3
+    },
     {
      "min": [
       26.0,
@@ -690,6 +874,66 @@
     },
     {
      "min": [
+      1.744,
+      20.314,
+      -33.6
+     ],
+     "max": [
+      1.744,
+      20.314,
+      -33.6
+     ],
+     "max_dev": 45.58108,
+     "n": 3,
+     "side": "out_not_in_ref"
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      -26.4
+     ],
+     "max": [
+      1.744,
+      20.314,
+      -26.4
+     ],
+     "max_dev": 40.56642,
+     "n": 3,
+     "side": "out_not_in_ref"
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      33.6
+     ],
+     "max": [
+      1.744,
+      20.314,
+      33.6
+     ],
+     "max_dev": 17.0593,
+     "n": 3,
+     "side": "out_not_in_ref"
+    },
+    {
+     "min": [
+      1.744,
+      20.314,
+      26.4
+     ],
+     "max": [
+      1.744,
+      20.314,
+      26.4
+     ],
+     "max_dev": 15.36204,
+     "n": 3,
+     "side": "out_not_in_ref"
+    },
+    {
+     "min": [
       26.0,
       -1.744,
       -0.0
@@ -749,8 +993,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 238.0,
-   "_time_s": 239.2
+   "sample_time_s": 152.2,
+   "_time_s": 154.7
   },
   "constraints": {
    "sketches": [
@@ -1026,7 +1270,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 2.3
+   "_time_s": 1.6
   },
   "dims": {
    "has_dims": true,
@@ -1116,7 +1360,7 @@
     "junction_r=2 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 2.7
+   "_time_s": 1.7
   },
   "robust": {
    "skipped_aliases": [
@@ -1317,18 +1561,18 @@
     "Pocket5Length",
     "Pocket6Length"
    ],
-   "_time_s": 128.9
+   "_time_s": 59.1
   }
  },
  "name": "41_drawer_pull",
- "checker_wall_s": 374.7,
+ "checker_wall_s": 220.4,
  "tool_run": {
   "name": "41_drawer_pull",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 112.5,
+  "wall_s": 61.2,
   "report_status": "partial"
  }
 }

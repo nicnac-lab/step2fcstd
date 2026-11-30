@@ -1,12 +1,12 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/41_drawer_pull.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/41_drawer_pull.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\41_drawer_pull.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\41_drawer_pull.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 8132.86721906772,
-  "volume_out": 8151.436051661271,
-  "volume_rel_error": 0.0022831840350247597,
-  "max_deviation_mm": 0.36348495222470495,
+  "volume_out": 8151.436051661273,
+  "volume_rel_error": 0.0022831840350249835,
+  "max_deviation_mm": 0.36348495222470223,
   "all_sketches_fully_constrained": true,
   "sketches": [
     {
@@ -357,12 +357,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.06,
-    "recognise": 22.769,
-    "build": 16.655,
-    "verify": 8.053,
-    "total": 112.102,
-    "approximate": 64.283
+    "load": 0.023,
+    "recognise": 24.1,
+    "build": 5.327,
+    "verify": 6.409,
+    "total": 59.195,
+    "approximate": 22.814
   },
   "warnings": [
     "Pocket2: feature volume check failed (expected delta -18.2091, got None)"
@@ -814,7 +814,7 @@
   "blends": [],
   "unsupported_input_faces": 0,
   "verification": {
-    "max_deviation_unflagged_mm": 1.1599995985990548e-07,
+    "max_deviation_unflagged_mm": 1.1599995985990546e-07,
     "ref_faces_over_tol": 3,
     "ref_faces_over_tol_area": 3454.082066656882,
     "worst": [

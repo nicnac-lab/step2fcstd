@@ -6,7 +6,7 @@
   "file_problems": [
    "Body has 3 solids"
   ],
-  "vol_rel_err": 0.3573058788915494,
+  "vol_rel_err": 0.35730587889154936,
   "bbox_diff": 15.999999999999952,
   "max_dev": 16.00000000000004,
   "dev_ref_to_out": 16.00000000000004,
@@ -497,11 +497,11 @@
  "category": "geometry",
  "one_line": "geometry: file/body: Body has 3 solids",
  "stage_times_s": {
-  "file": 0.6,
-  "geometry": 53.0,
-  "constraints": 1.2,
-  "dims": 1.2,
-  "robust": 28.4
+  "file": 1.7,
+  "geometry": 58.6,
+  "constraints": 1.6,
+  "dims": 1.5,
+  "robust": 15.1
  },
  "stage_failures": {},
  "raw": {
@@ -620,13 +620,13 @@
     "Body has 3 solids"
    ],
    "ok": false,
-   "_time_s": 0.6
+   "_time_s": 1.7
   },
   "geometry": {
    "ref_n_solids": 1,
-   "vol_ref": 7331.505087862449,
+   "vol_ref": 7331.505087862448,
    "vol_out": 4711.91521884589,
-   "vol_rel_err": 0.3573058788915494,
+   "vol_rel_err": 0.35730587889154936,
    "bbox_diff": 15.999999999999952,
    "bbox_ref": [
     -10.0,
@@ -744,8 +744,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 52.4,
-   "_time_s": 53.0
+   "sample_time_s": 57.0,
+   "_time_s": 58.6
   },
   "constraints": {
    "sketches": [
@@ -952,7 +952,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.2
+   "_time_s": 1.6
   },
   "dims": {
    "has_dims": true,
@@ -1003,7 +1003,7 @@
    "missing_all_design_dims": [],
    "soft_half_double": [],
    "truth_dims_all_present": true,
-   "_time_s": 1.2
+   "_time_s": 1.5
   },
   "robust": {
    "skipped_aliases": [
@@ -1388,18 +1388,18 @@
     "Pocket1Y",
     "Pocket4Length"
    ],
-   "_time_s": 28.4
+   "_time_s": 15.1
   }
  },
  "name": "30_wall_hook",
- "checker_wall_s": 84.4,
+ "checker_wall_s": 79.0,
  "tool_run": {
   "name": "30_wall_hook",
   "band": "C",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 10.0,
+  "wall_s": 9.5,
   "report_status": "partial"
  }
 }

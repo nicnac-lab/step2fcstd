@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/08_washer.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/08_washer.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\08_washer.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\08_washer.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 934.6238144429633,
   "volume_out": 934.6238144429643,
@@ -26,41 +26,41 @@
     }
   ],
   "dims": {
-    "Revolution1Radius1": 12.0,
-    "Revolution1Radius2": 5.0,
-    "Revolution1Shoulder1": 2.5
+    "Revolution1Dia1": 24.0,
+    "Revolution1Dia2": 10.0,
+    "Revolution1Section1": 2.5
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.012,
-    "recognise": 0.479,
-    "build": 0.171,
-    "verify": 0.529,
-    "total": 1.267
+    "load": 0.005,
+    "recognise": 0.277,
+    "build": 0.385,
+    "verify": 0.805,
+    "total": 1.804
   },
   "warnings": [],
   "primary_axis": "RZ",
   "dims_table": [
     {
-      "alias": "Revolution1Radius1",
-      "value": 12.0,
+      "alias": "Revolution1Dia1",
+      "value": 24.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Radius2",
-      "value": 5.0,
+      "alias": "Revolution1Dia2",
+      "value": 10.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Shoulder1",
+      "alias": "Revolution1Section1",
       "value": 2.5,
       "unit": "mm",
       "formula": null,
-      "description": "axial position of a shoulder"
+      "description": "axial length of a section (shoulder to shoulder)"
     }
   ],
   "blends": [],

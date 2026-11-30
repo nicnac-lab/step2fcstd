@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/36_chamfer_fillet_mix.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/36_chamfer_fillet_mix.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\36_chamfer_fillet_mix.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\36_chamfer_fillet_mix.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 29204.24674955013,
   "volume_out": 29222.618156315853,
@@ -71,11 +71,11 @@
     }
   ],
   "timings_s": {
-    "load": 0.044,
-    "recognise": 0.171,
-    "build": 1.024,
-    "verify": 4.04,
-    "total": 5.399
+    "load": 0.022,
+    "recognise": 0.085,
+    "build": 0.802,
+    "verify": 3.319,
+    "total": 4.561
   },
   "warnings": [],
   "primary_axis": "Z",

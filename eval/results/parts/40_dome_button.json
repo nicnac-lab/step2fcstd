@@ -22,14 +22,13 @@
   "expr_unknown_alias": [],
   "has_dims": true,
   "truth_missing": [
-   "dia=30",
    "sphere_z=-11"
   ],
   "n_truth_dims": 5,
   "robust_ratio": 0.625,
   "robust_failing": [
    {
-    "alias": "Revolution1Radius1",
+    "alias": "Revolution1Dia1",
     "factor": 1.1,
     "why": [
      "objects in error: SkRevolution1",
@@ -37,7 +36,7 @@
     ]
    },
    {
-    "alias": "Revolution1Radius1",
+    "alias": "Revolution1Dia1",
     "factor": 0.9,
     "why": [
      "objects in error: SkRevolution1",
@@ -45,7 +44,7 @@
     ]
    },
    {
-    "alias": "Revolution1Radius2",
+    "alias": "Revolution1Dia2",
     "factor": 1.1,
     "why": [
      "objects in error: SkRevolution1",
@@ -53,7 +52,7 @@
     ]
    },
    {
-    "alias": "Revolution1Radius2",
+    "alias": "Revolution1Dia2",
     "factor": 0.9,
     "why": [
      "objects in error: SkRevolution1",
@@ -83,8 +82,8 @@
   ],
   "robust_truncated": false,
   "dead_aliases": [
-   "Revolution1Radius1",
-   "Revolution1Radius2",
+   "Revolution1Dia1",
+   "Revolution1Dia2",
    "Revolution1Y"
   ],
   "feature_counts": {
@@ -113,21 +112,21 @@
  "fail_reasons": [
   {
    "category": "dims",
-   "reason": "truth dims missing from Dims: ['dia=30', 'sphere_z=-11']"
+   "reason": "truth dims missing from Dims: ['sphere_z=-11']"
   },
   {
    "category": "robustness",
-   "reason": "robust ratio 62% (10/16); failing [('Revolution1Radius1', 0.9), ('Revolution1Radius1', 1.1), ('Revolution1Radius2', 0.9), ('Revolution1Radius2', 1.1), ('Revolution1Y', 0.9), ('Revolution1Y', 1.1)]"
+   "reason": "robust ratio 62% (10/16); failing [('Revolution1Dia1', 0.9), ('Revolution1Dia1', 1.1), ('Revolution1Dia2', 0.9), ('Revolution1Dia2', 1.1), ('Revolution1Y', 0.9), ('Revolution1Y', 1.1)]"
   }
  ],
  "category": "dims",
- "one_line": "dims: truth dims missing from Dims: ['dia=30', 'sphere_z=-11']",
+ "one_line": "dims: truth dims missing from Dims: ['sphere_z=-11']",
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 15.3,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.9
+  "file": 1.4,
+  "geometry": 31.7,
+  "constraints": 1.1,
+  "dims": 1.0,
+  "robust": 2.1
  },
  "stage_failures": {},
  "raw": {
@@ -149,7 +148,7 @@
    "object_errors": [],
    "object_errors_first_pass": [],
    "shape_null": false,
-   "recomputed_volume": 8081.792735403688,
+   "recomputed_volume": 8081.7927354036865,
    "valid": true,
    "n_solids": 1,
    "n_shells": 1,
@@ -164,8 +163,8 @@
     {
      "name": "Revolution1",
      "type": "PartDesign::Revolution",
-     "volume": 8081.792735403688,
-     "delta_volume": 8081.792735403688,
+     "volume": 8081.7927354036865,
+     "delta_volume": 8081.7927354036865,
      "addsub_volume": 8081.792735403688
     }
    ],
@@ -175,7 +174,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 1.4
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -209,8 +208,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 14.9,
-   "_time_s": 15.3
+   "sample_time_s": 30.3,
+   "_time_s": 31.7
   },
   "constraints": {
    "sketches": [
@@ -257,7 +256,7 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 1.1
   },
   "dims": {
    "has_dims": true,
@@ -267,26 +266,22 @@
     "Revolution1R1": 0.8,
     "Revolution1R2": 1.0,
     "Revolution1R3": 25.0,
-    "Revolution1Radius1": 15.0,
-    "Revolution1Radius2": 15.0,
+    "Revolution1Dia1": 30.0,
+    "Revolution1Dia2": 30.0,
     "Revolution1Y": 15.0,
     "Revolution1Z": 3.2,
     "Revolution1Z_2": 9.0
    },
    "n_required": 3,
    "missing": [
-    "dia=30",
     "sphere_z=-11"
    ],
    "missing_all_design_dims": [
-    "dia=30",
     "sphere_z=-11"
    ],
-   "soft_half_double": [
-    "dia=30 (only as half/double)"
-   ],
+   "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 1.0
   },
   "robust": {
    "skipped_aliases": [],
@@ -298,7 +293,7 @@
    "robust_ratio": 0.625,
    "failing": [
     {
-     "alias": "Revolution1Radius1",
+     "alias": "Revolution1Dia1",
      "factor": 1.1,
      "why": [
       "objects in error: SkRevolution1",
@@ -306,7 +301,7 @@
      ]
     },
     {
-     "alias": "Revolution1Radius1",
+     "alias": "Revolution1Dia1",
      "factor": 0.9,
      "why": [
       "objects in error: SkRevolution1",
@@ -314,7 +309,7 @@
      ]
     },
     {
-     "alias": "Revolution1Radius2",
+     "alias": "Revolution1Dia2",
      "factor": 1.1,
      "why": [
       "objects in error: SkRevolution1",
@@ -322,7 +317,7 @@
      ]
     },
     {
-     "alias": "Revolution1Radius2",
+     "alias": "Revolution1Dia2",
      "factor": 0.9,
      "why": [
       "objects in error: SkRevolution1",
@@ -347,27 +342,27 @@
     }
    ],
    "inert_aliases": [
-    "Revolution1Radius1",
-    "Revolution1Radius2",
+    "Revolution1Dia1",
+    "Revolution1Dia2",
     "Revolution1Y"
    ],
    "dead_aliases": [
-    "Revolution1Radius1",
-    "Revolution1Radius2",
+    "Revolution1Dia1",
+    "Revolution1Dia2",
     "Revolution1Y"
    ],
-   "_time_s": 0.9
+   "_time_s": 2.1
   }
  },
  "name": "40_dome_button",
- "checker_wall_s": 17.1,
+ "checker_wall_s": 37.7,
  "tool_run": {
   "name": "40_dome_button",
   "band": "D",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.7,
+  "wall_s": 3.9,
   "report_status": "ok"
  }
 }

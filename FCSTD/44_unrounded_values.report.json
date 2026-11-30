@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/44_unrounded_values.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/44_unrounded_values.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\44_unrounded_values.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\44_unrounded_values.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 6570.167348023455,
   "volume_out": 6570.167348023455,
@@ -53,11 +53,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.028,
-    "recognise": 0.652,
-    "build": 0.952,
-    "verify": 4.196,
-    "total": 5.941
+    "load": 0.014,
+    "recognise": 0.165,
+    "build": 0.527,
+    "verify": 1.688,
+    "total": 2.736
   },
   "warnings": [],
   "primary_axis": "Z",

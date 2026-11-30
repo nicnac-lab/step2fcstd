@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/16_chamfer_block.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/16_chamfer_block.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\16_chamfer_block.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\16_chamfer_block.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 17661.999999999996,
   "volume_out": 17661.999999999993,
@@ -48,11 +48,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.012,
-    "recognise": 0.088,
-    "build": 0.272,
-    "verify": 0.725,
-    "total": 1.153
+    "load": 0.015,
+    "recognise": 0.082,
+    "build": 0.562,
+    "verify": 0.884,
+    "total": 1.872
   },
   "warnings": [],
   "primary_axis": "Z",

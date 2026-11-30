@@ -6,9 +6,9 @@
   "file_problems": [],
   "vol_rel_err": 5.146687200108469e-16,
   "bbox_diff": 1.0658141036401503e-14,
-  "max_dev": 1.7130564986077266e-14,
-  "dev_ref_to_out": 1.7130564986077266e-14,
-  "dev_out_to_ref": 1.507288760336424e-14,
+  "max_dev": 1.432144669219779e-14,
+  "dev_ref_to_out": 1.4015219063576278e-14,
+  "dev_out_to_ref": 1.432144669219779e-14,
   "deviating_regions": [],
   "sketches_all_healthy": true,
   "n_sketches": 1,
@@ -21,9 +21,7 @@
   "hardcoded_features": [],
   "expr_unknown_alias": [],
   "has_dims": true,
-  "truth_missing": [
-   "diameter=30"
-  ],
+  "truth_missing": [],
   "n_truth_dims": 2,
   "robust_ratio": 1.0,
   "robust_failing": [],
@@ -50,26 +48,21 @@
   "unflagged_deviating_regions": [],
   "reported_vs_measured_dev": [
    1.432144669219779e-14,
-   1.7130564986077266e-14
+   1.432144669219779e-14
   ],
   "honest": true
  },
  "truth_partial_ok": false,
- "grade": "FAIL",
- "fail_reasons": [
-  {
-   "category": "dims",
-   "reason": "truth dims missing from Dims: ['diameter=30']"
-  }
- ],
- "category": "dims",
- "one_line": "dims: truth dims missing from Dims: ['diameter=30']",
+ "grade": "PASS",
+ "fail_reasons": [],
+ "category": null,
+ "one_line": null,
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 14.4,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 0.4
+  "file": 1.4,
+  "geometry": 32.6,
+  "constraints": 1.2,
+  "dims": 1.1,
+  "robust": 1.6
  },
  "stage_failures": {},
  "raw": {
@@ -117,7 +110,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.3
+   "_time_s": 1.4
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -145,14 +138,14 @@
     28090,
     28090
    ],
-   "dev_ref_to_out": 1.7130564986077266e-14,
-   "dev_out_to_ref": 1.507288760336424e-14,
-   "max_dev": 1.7130564986077266e-14,
+   "dev_ref_to_out": 1.4015219063576278e-14,
+   "dev_out_to_ref": 1.432144669219779e-14,
+   "max_dev": 1.432144669219779e-14,
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 14.1,
-   "_time_s": 14.4
+   "sample_time_s": 31.6,
+   "_time_s": 32.6
   },
   "constraints": {
    "sketches": [
@@ -199,28 +192,22 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 1.2
   },
   "dims": {
    "has_dims": true,
    "n_truth_dims": 2,
    "n_aliases": 2,
    "dims_values": {
-    "Revolution1Radius1": 15.0,
-    "Revolution1Shoulder1": 20.0
+    "Revolution1Dia1": 30.0,
+    "Revolution1Section1": 20.0
    },
    "n_required": 2,
-   "missing": [
-    "diameter=30"
-   ],
-   "missing_all_design_dims": [
-    "diameter=30"
-   ],
-   "soft_half_double": [
-    "diameter=30 (only as half/double)"
-   ],
-   "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "missing": [],
+   "missing_all_design_dims": [],
+   "soft_half_double": [],
+   "truth_dims_all_present": true,
+   "_time_s": 1.1
   },
   "robust": {
    "skipped_aliases": [],
@@ -233,18 +220,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 0.4
+   "_time_s": 1.6
   }
  },
  "name": "03_cylinder",
- "checker_wall_s": 15.6,
+ "checker_wall_s": 38.3,
  "tool_run": {
   "name": "03_cylinder",
   "band": "A",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 1.3,
+  "wall_s": 2.8,
   "report_status": "ok"
  }
 }

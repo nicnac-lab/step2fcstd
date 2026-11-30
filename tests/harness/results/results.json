@@ -1,16 +1,16 @@
 {
  "meta": {
-  "started": "2026-11-29 12:02:46",
+  "started": "2026-11-29 17:55:22",
   "tol": 0.01,
   "snap": 0.01,
-  "jobs": 6,
+  "jobs": 4,
   "timeout": 180,
-  "wall_s": 217.47511911392212,
+  "wall_s": 264.7187855243683,
   "src": ".\\src",
   "src_fp": {
-   "src_sha1": "fcdaaeee869d",
-   "commit": "b7b2d04",
-   "dirty": false
+   "src_sha1": "5ff9edca9bc1",
+   "commit": "fb6b738",
+   "dirty": true
   },
   "src_changed_during_run": false,
   "verify_only": "",
@@ -38,19 +38,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "6/6",
    "param_failing": [],
-   "convert_s": 2.72,
-   "verify_s": 4.29,
-   "tool_total_s": 1.646,
-   "wall_s": 7.03,
+   "convert_s": 3.15,
+   "verify_s": 3.29,
+   "tool_total_s": 1.4,
+   "wall_s": 6.47,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_box.stp -o .\\tests\\harness\\results\\work\\t1_box.FCStd --report .\\tests\\harness\\results\\work\\t1_box.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_box.stp -o .\\tests\\harness\\results\\work\\t1_box.FCStd --report .\\tests\\harness\\results\\work\\t1_box.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t1_box.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t1_box.report.json",
     "log": ".\\tests\\harness\\results\\work\\t1_box.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.72,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.646s\n"
+    "seconds": 3.15,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.4s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t1_box.stp",
@@ -190,16 +190,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.08
+      "seconds": 0.06
      }
     },
     "timings": {
-     "open": 0.42,
+     "open": 0.32,
      "recompute": 0.0,
-     "deviation": 2.67,
-     "checks": 2.67,
-     "param_sweep": 0.08,
-     "total": 3.19
+     "deviation": 2.0,
+     "checks": 2.0,
+     "param_sweep": 0.06,
+     "total": 2.39
     },
     "ref": {
      "volume": 9999.999999999998,
@@ -238,19 +238,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "12/12",
    "param_failing": [],
-   "convert_s": 2.79,
-   "verify_s": 4.67,
-   "tool_total_s": 1.731,
-   "wall_s": 7.49,
+   "convert_s": 2.47,
+   "verify_s": 3.65,
+   "tool_total_s": 1.436,
+   "wall_s": 6.15,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_box_offset.stp -o .\\tests\\harness\\results\\work\\t1_box_offset.FCStd --report .\\tests\\harness\\results\\work\\t1_box_offset.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_box_offset.stp -o .\\tests\\harness\\results\\work\\t1_box_offset.FCStd --report .\\tests\\harness\\results\\work\\t1_box_offset.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t1_box_offset.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t1_box_offset.report.json",
     "log": ".\\tests\\harness\\results\\work\\t1_box_offset.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.79,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.731s\n"
+    "seconds": 2.47,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.436s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t1_box_offset.stp",
@@ -394,16 +394,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.15
+      "seconds": 0.1
      }
     },
     "timings": {
-     "open": 0.39,
-     "recompute": 0.01,
-     "deviation": 2.95,
-     "checks": 2.95,
-     "param_sweep": 0.15,
-     "total": 3.51
+     "open": 0.37,
+     "recompute": 0.0,
+     "deviation": 2.1,
+     "checks": 2.1,
+     "param_sweep": 0.1,
+     "total": 2.58
     },
     "ref": {
      "volume": 9000.0,
@@ -442,19 +442,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "4/4",
    "param_failing": [],
-   "convert_s": 2.7,
-   "verify_s": 3.4,
-   "tool_total_s": 1.631,
-   "wall_s": 6.13,
+   "convert_s": 2.47,
+   "verify_s": 2.67,
+   "tool_total_s": 1.342,
+   "wall_s": 5.16,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_disc.stp -o .\\tests\\harness\\results\\work\\t1_disc.FCStd --report .\\tests\\harness\\results\\work\\t1_disc.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_disc.stp -o .\\tests\\harness\\results\\work\\t1_disc.FCStd --report .\\tests\\harness\\results\\work\\t1_disc.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t1_disc.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t1_disc.report.json",
     "log": ".\\tests\\harness\\results\\work\\t1_disc.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.7,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.631s\n"
+    "seconds": 2.47,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.342s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t1_disc.stp",
@@ -596,12 +596,12 @@
      }
     },
     "timings": {
-     "open": 0.42,
+     "open": 0.37,
      "recompute": 0.0,
-     "deviation": 1.83,
-     "checks": 1.83,
+     "deviation": 1.3,
+     "checks": 1.3,
      "param_sweep": 0.03,
-     "total": 2.3
+     "total": 1.7
     },
     "ref": {
      "volume": 7539.8223686155025,
@@ -640,19 +640,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 2.79,
-   "verify_s": 4.55,
-   "tool_total_s": 1.607,
-   "wall_s": 7.36,
+   "convert_s": 2.63,
+   "verify_s": 3.4,
+   "tool_total_s": 1.284,
+   "wall_s": 6.06,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_plate_unrounded.stp -o .\\tests\\harness\\results\\work\\t1_plate_unrounded.FCStd --report .\\tests\\harness\\results\\work\\t1_plate_unrounded.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t1_plate_unrounded.stp -o .\\tests\\harness\\results\\work\\t1_plate_unrounded.FCStd --report .\\tests\\harness\\results\\work\\t1_plate_unrounded.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t1_plate_unrounded.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t1_plate_unrounded.report.json",
     "log": ".\\tests\\harness\\results\\work\\t1_plate_unrounded.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.79,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.00328 flagged=0 time=1.607s\n"
+    "seconds": 2.63,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.00328 flagged=0 time=1.284s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t1_plate_unrounded.stp",
@@ -794,16 +794,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.16
+      "seconds": 0.08
      }
     },
     "timings": {
-     "open": 0.37,
-     "recompute": 0.01,
-     "deviation": 2.72,
-     "checks": 2.73,
-     "param_sweep": 0.16,
-     "total": 3.27
+     "open": 0.36,
+     "recompute": 0.0,
+     "deviation": 2.01,
+     "checks": 2.01,
+     "param_sweep": 0.08,
+     "total": 2.47
     },
     "ref": {
      "volume": 46161.104801769565,
@@ -842,19 +842,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "16/16",
    "param_failing": [],
-   "convert_s": 3.17,
-   "verify_s": 5.78,
-   "tool_total_s": 2.116,
-   "wall_s": 8.97,
+   "convert_s": 2.81,
+   "verify_s": 4.39,
+   "tool_total_s": 1.81,
+   "wall_s": 7.23,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_blind_hole.stp -o .\\tests\\harness\\results\\work\\t2_blind_hole.FCStd --report .\\tests\\harness\\results\\work\\t2_blind_hole.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_blind_hole.stp -o .\\tests\\harness\\results\\work\\t2_blind_hole.FCStd --report .\\tests\\harness\\results\\work\\t2_blind_hole.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_blind_hole.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_blind_hole.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_blind_hole.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.17,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.116s\n"
+    "seconds": 2.81,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.81s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_blind_hole.stp",
@@ -1009,16 +1009,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.37
+      "seconds": 0.26
      }
     },
     "timings": {
-     "open": 0.48,
-     "recompute": 0.02,
-     "deviation": 3.68,
-     "checks": 3.69,
-     "param_sweep": 0.37,
-     "total": 4.6
+     "open": 0.4,
+     "recompute": 0.01,
+     "deviation": 2.67,
+     "checks": 2.67,
+     "param_sweep": 0.26,
+     "total": 3.37
     },
     "ref": {
      "volume": 17450.221285621785,
@@ -1061,19 +1061,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "18/18",
    "param_failing": [],
-   "convert_s": 4.0,
-   "verify_s": 6.85,
-   "tool_total_s": 2.899,
-   "wall_s": 10.88,
+   "convert_s": 3.38,
+   "verify_s": 5.37,
+   "tool_total_s": 2.343,
+   "wall_s": 8.78,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_counterbore.stp -o .\\tests\\harness\\results\\work\\t2_counterbore.FCStd --report .\\tests\\harness\\results\\work\\t2_counterbore.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_counterbore.stp -o .\\tests\\harness\\results\\work\\t2_counterbore.FCStd --report .\\tests\\harness\\results\\work\\t2_counterbore.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_counterbore.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_counterbore.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_counterbore.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.0,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.899s\n"
+    "seconds": 3.38,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.343s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_counterbore.stp",
@@ -1229,16 +1229,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.64
+      "seconds": 0.54
      }
     },
     "timings": {
-     "open": 0.41,
+     "open": 0.37,
      "recompute": 0.03,
-     "deviation": 4.64,
-     "checks": 4.64,
-     "param_sweep": 0.64,
-     "total": 5.76
+     "deviation": 3.45,
+     "checks": 3.45,
+     "param_sweep": 0.54,
+     "total": 4.42
     },
     "ref": {
      "volume": 23097.564943885718,
@@ -1285,19 +1285,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.47,
-   "verify_s": 5.17,
-   "tool_total_s": 2.292,
-   "wall_s": 8.67,
+   "convert_s": 2.91,
+   "verify_s": 4.04,
+   "tool_total_s": 1.886,
+   "wall_s": 6.97,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_open_slot.stp -o .\\tests\\harness\\results\\work\\t2_open_slot.FCStd --report .\\tests\\harness\\results\\work\\t2_open_slot.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_open_slot.stp -o .\\tests\\harness\\results\\work\\t2_open_slot.FCStd --report .\\tests\\harness\\results\\work\\t2_open_slot.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_open_slot.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_open_slot.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_open_slot.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.47,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.292s\n"
+    "seconds": 2.91,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.886s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_open_slot.stp",
@@ -1446,16 +1446,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.23
+      "seconds": 0.17
      }
     },
     "timings": {
-     "open": 0.42,
+     "open": 0.38,
      "recompute": 0.01,
-     "deviation": 3.44,
-     "checks": 3.44,
-     "param_sweep": 0.23,
-     "total": 4.13
+     "deviation": 2.49,
+     "checks": 2.5,
+     "param_sweep": 0.17,
+     "total": 3.07
     },
     "ref": {
      "volume": 20640.0,
@@ -1494,19 +1494,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "18/18",
    "param_failing": [],
-   "convert_s": 3.87,
-   "verify_s": 5.53,
-   "tool_total_s": 2.615,
-   "wall_s": 9.42,
+   "convert_s": 3.34,
+   "verify_s": 4.51,
+   "tool_total_s": 2.309,
+   "wall_s": 7.88,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_rect_pocket.stp -o .\\tests\\harness\\results\\work\\t2_rect_pocket.FCStd --report .\\tests\\harness\\results\\work\\t2_rect_pocket.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_rect_pocket.stp -o .\\tests\\harness\\results\\work\\t2_rect_pocket.FCStd --report .\\tests\\harness\\results\\work\\t2_rect_pocket.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_rect_pocket.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_rect_pocket.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_rect_pocket.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.87,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.615s\n"
+    "seconds": 3.34,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.309s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_rect_pocket.stp",
@@ -1664,16 +1664,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.47
+      "seconds": 0.4
      }
     },
     "timings": {
-     "open": 0.5,
+     "open": 0.36,
      "recompute": 0.02,
-     "deviation": 3.45,
-     "checks": 3.45,
-     "param_sweep": 0.47,
-     "total": 4.49
+     "deviation": 2.79,
+     "checks": 2.79,
+     "param_sweep": 0.4,
+     "total": 3.59
     },
     "ref": {
      "volume": 32400.0,
@@ -1716,19 +1716,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.53,
-   "verify_s": 5.78,
-   "tool_total_s": 2.279,
-   "wall_s": 9.34,
+   "convert_s": 2.83,
+   "verify_s": 4.65,
+   "tool_total_s": 1.851,
+   "wall_s": 7.51,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_through_hole.stp -o .\\tests\\harness\\results\\work\\t2_through_hole.FCStd --report .\\tests\\harness\\results\\work\\t2_through_hole.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_through_hole.stp -o .\\tests\\harness\\results\\work\\t2_through_hole.FCStd --report .\\tests\\harness\\results\\work\\t2_through_hole.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_through_hole.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_through_hole.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_through_hole.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.53,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.279s\n"
+    "seconds": 2.83,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.851s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_through_hole.stp",
@@ -1881,16 +1881,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.33
+      "seconds": 0.25
      }
     },
     "timings": {
-     "open": 0.49,
+     "open": 0.41,
      "recompute": 0.02,
-     "deviation": 3.84,
-     "checks": 3.84,
-     "param_sweep": 0.33,
-     "total": 4.72
+     "deviation": 2.99,
+     "checks": 2.99,
+     "param_sweep": 0.25,
+     "total": 3.68
     },
     "ref": {
      "volume": 14497.345175425635,
@@ -1933,19 +1933,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "16/16",
    "param_failing": [],
-   "convert_s": 3.88,
-   "verify_s": 7.81,
-   "tool_total_s": 2.653,
-   "wall_s": 11.73,
+   "convert_s": 3.24,
+   "verify_s": 5.9,
+   "tool_total_s": 2.24,
+   "wall_s": 9.17,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_through_slot.stp -o .\\tests\\harness\\results\\work\\t2_through_slot.FCStd --report .\\tests\\harness\\results\\work\\t2_through_slot.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t2_through_slot.stp -o .\\tests\\harness\\results\\work\\t2_through_slot.FCStd --report .\\tests\\harness\\results\\work\\t2_through_slot.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t2_through_slot.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t2_through_slot.report.json",
     "log": ".\\tests\\harness\\results\\work\\t2_through_slot.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.88,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.653s\n"
+    "seconds": 3.24,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.24s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t2_through_slot.stp",
@@ -2102,16 +2102,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.58
+      "seconds": 0.4
      }
     },
     "timings": {
-     "open": 0.39,
+     "open": 0.37,
      "recompute": 0.02,
-     "deviation": 5.41,
-     "checks": 5.41,
-     "param_sweep": 0.58,
-     "total": 6.46
+     "deviation": 4.1,
+     "checks": 4.1,
+     "param_sweep": 0.4,
+     "total": 4.93
     },
     "ref": {
      "volume": 16577.25666117692,
@@ -2154,19 +2154,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 2.78,
-   "verify_s": 4.36,
-   "tool_total_s": 1.575,
-   "wall_s": 7.17,
+   "convert_s": 2.5,
+   "verify_s": 3.52,
+   "tool_total_s": 1.403,
+   "wall_s": 6.06,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_l_bracket.stp -o .\\tests\\harness\\results\\work\\t3_l_bracket.FCStd --report .\\tests\\harness\\results\\work\\t3_l_bracket.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_l_bracket.stp -o .\\tests\\harness\\results\\work\\t3_l_bracket.FCStd --report .\\tests\\harness\\results\\work\\t3_l_bracket.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_l_bracket.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_l_bracket.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_l_bracket.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.78,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.575s\n"
+    "seconds": 2.5,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.403s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_l_bracket.stp",
@@ -2309,16 +2309,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.13
+      "seconds": 0.11
      }
     },
     "timings": {
-     "open": 0.39,
+     "open": 0.37,
      "recompute": 0.01,
-     "deviation": 2.56,
-     "checks": 2.56,
-     "param_sweep": 0.13,
-     "total": 3.1
+     "deviation": 2.11,
+     "checks": 2.11,
+     "param_sweep": 0.11,
+     "total": 2.61
     },
     "ref": {
      "volume": 14219.999999999998,
@@ -2357,19 +2357,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "8/8",
    "param_failing": [],
-   "convert_s": 3.13,
-   "verify_s": 4.61,
-   "tool_total_s": 1.95,
-   "wall_s": 7.76,
+   "convert_s": 2.72,
+   "verify_s": 3.55,
+   "tool_total_s": 1.648,
+   "wall_s": 6.3,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_link.stp -o .\\tests\\harness\\results\\work\\t3_link.FCStd --report .\\tests\\harness\\results\\work\\t3_link.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_link.stp -o .\\tests\\harness\\results\\work\\t3_link.FCStd --report .\\tests\\harness\\results\\work\\t3_link.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_link.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_link.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_link.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.13,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.95s\n"
+    "seconds": 2.72,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.648s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_link.stp",
@@ -2491,7 +2491,7 @@
        ],
        "com": [
         19.654495019587298,
-        -2.625821676924094e-16,
+        3.2391213950700816e-16,
         3.4999999999999996
        ]
       },
@@ -2511,16 +2511,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.11
+      "seconds": 0.08
      }
     },
     "timings": {
-     "open": 0.39,
+     "open": 0.34,
      "recompute": 0.01,
-     "deviation": 3.09,
-     "checks": 3.1,
-     "param_sweep": 0.11,
-     "total": 3.62
+     "deviation": 2.19,
+     "checks": 2.19,
+     "param_sweep": 0.08,
+     "total": 2.64
     },
     "ref": {
      "volume": 9309.491421483242,
@@ -2559,19 +2559,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "36/36",
    "param_failing": [],
-   "convert_s": 3.26,
-   "verify_s": 8.05,
-   "tool_total_s": 2.194,
-   "wall_s": 11.34,
+   "convert_s": 2.81,
+   "verify_s": 6.23,
+   "tool_total_s": 1.814,
+   "wall_s": 9.07,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_polygon_notch.stp -o .\\tests\\harness\\results\\work\\t3_polygon_notch.FCStd --report .\\tests\\harness\\results\\work\\t3_polygon_notch.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_polygon_notch.stp -o .\\tests\\harness\\results\\work\\t3_polygon_notch.FCStd --report .\\tests\\harness\\results\\work\\t3_polygon_notch.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_polygon_notch.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_polygon_notch.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_polygon_notch.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.26,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0064 flagged=0 time=2.194s\n"
+    "seconds": 2.81,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0064 flagged=0 time=1.814s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_polygon_notch.stp",
@@ -2729,16 +2729,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.61
+      "seconds": 0.54
      }
     },
     "timings": {
-     "open": 0.47,
+     "open": 0.39,
      "recompute": 0.01,
-     "deviation": 5.76,
-     "checks": 5.77,
-     "param_sweep": 0.61,
-     "total": 6.89
+     "deviation": 4.3,
+     "checks": 4.3,
+     "param_sweep": 0.54,
+     "total": 5.27
     },
     "ref": {
      "volume": 20691.097462324564,
@@ -2777,19 +2777,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "8/8",
    "param_failing": [],
-   "convert_s": 3.43,
-   "verify_s": 6.66,
-   "tool_total_s": 2.231,
-   "wall_s": 10.13,
+   "convert_s": 2.77,
+   "verify_s": 4.96,
+   "tool_total_s": 1.766,
+   "wall_s": 7.76,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_rounded_plate.stp -o .\\tests\\harness\\results\\work\\t3_rounded_plate.FCStd --report .\\tests\\harness\\results\\work\\t3_rounded_plate.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_rounded_plate.stp -o .\\tests\\harness\\results\\work\\t3_rounded_plate.FCStd --report .\\tests\\harness\\results\\work\\t3_rounded_plate.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_rounded_plate.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_rounded_plate.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_rounded_plate.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.43,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.231s\n"
+    "seconds": 2.77,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.766s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_rounded_plate.stp",
@@ -2902,8 +2902,8 @@
        "volume": 26070.371578978484,
        "area": 10263.716754404111,
        "bbox": [
-        0.0,
-        0.0,
+        -3.970466940254533e-23,
+        -3.970466940254533e-23,
         0.0,
         88.0,
         50.0,
@@ -2931,16 +2931,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.17
+      "seconds": 0.13
      }
     },
     "timings": {
-     "open": 0.47,
+     "open": 0.4,
      "recompute": 0.01,
-     "deviation": 4.84,
-     "checks": 4.84,
-     "param_sweep": 0.17,
-     "total": 5.53
+     "deviation": 3.45,
+     "checks": 3.46,
+     "param_sweep": 0.13,
+     "total": 4.02
     },
     "ref": {
      "volume": 23670.371578978476,
@@ -2979,19 +2979,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "12/12",
    "param_failing": [],
-   "convert_s": 3.49,
-   "verify_s": 6.57,
-   "tool_total_s": 2.23,
-   "wall_s": 10.09,
+   "convert_s": 2.83,
+   "verify_s": 5.03,
+   "tool_total_s": 1.796,
+   "wall_s": 7.89,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_rounded_plate_mixed.stp -o .\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.FCStd --report .\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_rounded_plate_mixed.stp -o .\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.FCStd --report .\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_rounded_plate_mixed.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.49,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.23s\n"
+    "seconds": 2.83,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.796s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_rounded_plate_mixed.stp",
@@ -3104,10 +3104,10 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 46661.59265358981,
-       "area": 14072.052987971818,
+       "volume": 46661.59265358982,
+       "area": 14072.052987971823,
        "bbox": [
-        -54.000000000000064,
+        -54.00000000000008,
         -30.000000000000004,
         0.0,
         45.0,
@@ -3115,9 +3115,9 @@
         8.0
        ],
        "com": [
-        -5.175079873827567,
-        -4.767973009872274e-15,
-        3.9999999999999996
+        -5.175079873827577,
+        -4.451620213151341e-15,
+        4.0
        ]
       },
       "ok": true
@@ -3136,16 +3136,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.24
+      "seconds": 0.2
      }
     },
     "timings": {
-     "open": 0.45,
+     "open": 0.39,
      "recompute": 0.01,
-     "deviation": 4.7,
-     "checks": 4.71,
-     "param_sweep": 0.24,
-     "total": 5.44
+     "deviation": 3.44,
+     "checks": 3.44,
+     "param_sweep": 0.2,
+     "total": 4.07
     },
     "ref": {
      "volume": 42341.5926535898,
@@ -3184,19 +3184,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 3.35,
-   "verify_s": 4.9,
-   "tool_total_s": 2.077,
-   "wall_s": 8.28,
+   "convert_s": 2.68,
+   "verify_s": 3.52,
+   "tool_total_s": 1.616,
+   "wall_s": 6.23,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_stepped_block_2.stp -o .\\tests\\harness\\results\\work\\t3_stepped_block_2.FCStd --report .\\tests\\harness\\results\\work\\t3_stepped_block_2.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_stepped_block_2.stp -o .\\tests\\harness\\results\\work\\t3_stepped_block_2.FCStd --report .\\tests\\harness\\results\\work\\t3_stepped_block_2.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_stepped_block_2.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_stepped_block_2.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_stepped_block_2.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.35,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.077s\n"
+    "seconds": 2.68,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.616s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_stepped_block_2.stp",
@@ -3340,16 +3340,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.15
+      "seconds": 0.12
      }
     },
     "timings": {
-     "open": 0.45,
+     "open": 0.36,
      "recompute": 0.01,
-     "deviation": 3.09,
-     "checks": 3.09,
-     "param_sweep": 0.15,
-     "total": 3.72
+     "deviation": 2.11,
+     "checks": 2.11,
+     "param_sweep": 0.12,
+     "total": 2.61
     },
     "ref": {
      "volume": 36000.0,
@@ -3388,19 +3388,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.51,
-   "verify_s": 4.79,
-   "tool_total_s": 2.232,
-   "wall_s": 8.33,
+   "convert_s": 2.85,
+   "verify_s": 3.87,
+   "tool_total_s": 1.796,
+   "wall_s": 6.75,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_stepped_block_3.stp -o .\\tests\\harness\\results\\work\\t3_stepped_block_3.FCStd --report .\\tests\\harness\\results\\work\\t3_stepped_block_3.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_stepped_block_3.stp -o .\\tests\\harness\\results\\work\\t3_stepped_block_3.FCStd --report .\\tests\\harness\\results\\work\\t3_stepped_block_3.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_stepped_block_3.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_stepped_block_3.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_stepped_block_3.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.51,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.232s\n"
+    "seconds": 2.85,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.796s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_stepped_block_3.stp",
@@ -3549,16 +3549,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.23
+      "seconds": 0.16
      }
     },
     "timings": {
-     "open": 0.43,
+     "open": 0.39,
      "recompute": 0.01,
-     "deviation": 2.94,
-     "checks": 2.94,
-     "param_sweep": 0.23,
-     "total": 3.64
+     "deviation": 2.29,
+     "checks": 2.29,
+     "param_sweep": 0.16,
+     "total": 2.87
     },
     "ref": {
      "volume": 24000.0,
@@ -3597,19 +3597,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 3.17,
-   "verify_s": 4.74,
-   "tool_total_s": 1.94,
-   "wall_s": 7.94,
+   "convert_s": 2.63,
+   "verify_s": 3.61,
+   "tool_total_s": 1.621,
+   "wall_s": 6.27,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_t_section.stp -o .\\tests\\harness\\results\\work\\t3_t_section.FCStd --report .\\tests\\harness\\results\\work\\t3_t_section.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_t_section.stp -o .\\tests\\harness\\results\\work\\t3_t_section.FCStd --report .\\tests\\harness\\results\\work\\t3_t_section.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_t_section.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_t_section.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_t_section.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.17,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.94s\n"
+    "seconds": 2.63,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.621s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_t_section.stp",
@@ -3753,16 +3753,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.21
+      "seconds": 0.14
      }
     },
     "timings": {
-     "open": 0.41,
+     "open": 0.37,
      "recompute": 0.01,
-     "deviation": 2.92,
-     "checks": 2.93,
-     "param_sweep": 0.21,
-     "total": 3.59
+     "deviation": 2.08,
+     "checks": 2.08,
+     "param_sweep": 0.14,
+     "total": 2.61
     },
     "ref": {
      "volume": 20000.0,
@@ -3801,19 +3801,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.21,
-   "verify_s": 5.12,
-   "tool_total_s": 2.044,
-   "wall_s": 8.36,
+   "convert_s": 2.67,
+   "verify_s": 3.71,
+   "tool_total_s": 1.644,
+   "wall_s": 6.41,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_u_channel.stp -o .\\tests\\harness\\results\\work\\t3_u_channel.FCStd --report .\\tests\\harness\\results\\work\\t3_u_channel.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t3_u_channel.stp -o .\\tests\\harness\\results\\work\\t3_u_channel.FCStd --report .\\tests\\harness\\results\\work\\t3_u_channel.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t3_u_channel.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t3_u_channel.report.json",
     "log": ".\\tests\\harness\\results\\work\\t3_u_channel.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.21,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.044s\n"
+    "seconds": 2.67,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.644s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t3_u_channel.stp",
@@ -3958,16 +3958,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.19
+      "seconds": 0.18
      }
     },
     "timings": {
-     "open": 0.48,
+     "open": 0.34,
      "recompute": 0.01,
-     "deviation": 3.2,
-     "checks": 3.2,
-     "param_sweep": 0.19,
-     "total": 3.9
+     "deviation": 2.21,
+     "checks": 2.21,
+     "param_sweep": 0.18,
+     "total": 2.76
     },
     "ref": {
      "volume": 32640.0,
@@ -4006,19 +4006,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 5.44,
-   "verify_s": 10.1,
-   "tool_total_s": 4.187,
-   "wall_s": 15.57,
+   "convert_s": 4.14,
+   "verify_s": 8.09,
+   "tool_total_s": 3.138,
+   "wall_s": 12.25,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_boss_holes_circle.stp -o .\\tests\\harness\\results\\work\\t4_boss_holes_circle.FCStd --report .\\tests\\harness\\results\\work\\t4_boss_holes_circle.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_boss_holes_circle.stp -o .\\tests\\harness\\results\\work\\t4_boss_holes_circle.FCStd --report .\\tests\\harness\\results\\work\\t4_boss_holes_circle.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_boss_holes_circle.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_boss_holes_circle.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_boss_holes_circle.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.44,
-    "log_tail": "status=ok features=4 sketches_fc=True max_dev=0.0 flagged=0 time=4.187s\n"
+    "seconds": 4.14,
+    "log_tail": "status=ok features=4 sketches_fc=True max_dev=0.0 flagged=0 time=3.138s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_boss_holes_circle.stp",
@@ -4184,16 +4184,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.19
+      "seconds": 0.91
      }
     },
     "timings": {
-     "open": 0.4,
-     "recompute": 0.05,
-     "deviation": 7.32,
-     "checks": 7.32,
-     "param_sweep": 1.19,
-     "total": 9.05
+     "open": 0.36,
+     "recompute": 0.04,
+     "deviation": 5.84,
+     "checks": 5.84,
+     "param_sweep": 0.91,
+     "total": 7.21
     },
     "ref": {
      "volume": 81957.86914685054,
@@ -4244,19 +4244,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "18/18",
    "param_failing": [],
-   "convert_s": 4.52,
-   "verify_s": 8.88,
-   "tool_total_s": 3.284,
-   "wall_s": 13.43,
+   "convert_s": 3.59,
+   "verify_s": 7.28,
+   "tool_total_s": 2.552,
+   "wall_s": 10.9,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_boss_holes_rect.stp -o .\\tests\\harness\\results\\work\\t4_boss_holes_rect.FCStd --report .\\tests\\harness\\results\\work\\t4_boss_holes_rect.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_boss_holes_rect.stp -o .\\tests\\harness\\results\\work\\t4_boss_holes_rect.FCStd --report .\\tests\\harness\\results\\work\\t4_boss_holes_rect.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_boss_holes_rect.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_boss_holes_rect.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_boss_holes_rect.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.52,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=3.284s\n"
+    "seconds": 3.59,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.552s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_boss_holes_rect.stp",
@@ -4378,20 +4378,20 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 69177.52148045858,
+       "volume": 69177.52148045857,
        "area": 19787.964473723103,
        "bbox": [
-        -55.00000000000001,
+        -55.0,
         -35.0,
         0.0,
-        55.00000000000001,
+        55.0,
         35.0,
         20.0
        ],
        "com": [
-        -1.4922137486580424e-15,
-        2.4634636697260106e-17,
-        5.226164219700838
+        -4.601540194099691e-17,
+        2.4634636697260113e-17,
+        5.226164219700839
        ]
       },
       "ok": true
@@ -4417,16 +4417,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.91
+      "seconds": 0.68
      }
     },
     "timings": {
-     "open": 0.45,
+     "open": 0.4,
      "recompute": 0.03,
-     "deviation": 6.27,
-     "checks": 6.27,
-     "param_sweep": 0.91,
-     "total": 7.74
+     "deviation": 5.1,
+     "checks": 5.1,
+     "param_sweep": 0.68,
+     "total": 6.27
     },
     "ref": {
      "volume": 63577.52148045857,
@@ -4473,19 +4473,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "8/8",
    "param_failing": [],
-   "convert_s": 3.4,
-   "verify_s": 4.94,
-   "tool_total_s": 2.138,
-   "wall_s": 8.36,
+   "convert_s": 2.63,
+   "verify_s": 4.08,
+   "tool_total_s": 1.599,
+   "wall_s": 6.73,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_chamfered_box.stp -o .\\tests\\harness\\results\\work\\t4_chamfered_box.FCStd --report .\\tests\\harness\\results\\work\\t4_chamfered_box.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_chamfered_box.stp -o .\\tests\\harness\\results\\work\\t4_chamfered_box.FCStd --report .\\tests\\harness\\results\\work\\t4_chamfered_box.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_chamfered_box.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_chamfered_box.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_chamfered_box.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.4,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.138s\n"
+    "seconds": 2.63,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.599s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_chamfered_box.stp",
@@ -4627,16 +4627,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.28
+      "seconds": 0.22
      }
     },
     "timings": {
-     "open": 0.5,
+     "open": 0.44,
      "recompute": 0.02,
-     "deviation": 2.99,
-     "checks": 2.99,
-     "param_sweep": 0.28,
-     "total": 3.83
+     "deviation": 2.34,
+     "checks": 2.34,
+     "param_sweep": 0.22,
+     "total": 3.06
     },
     "ref": {
      "volume": 39650.666666666664,
@@ -4679,19 +4679,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 4.24,
-   "verify_s": 7.66,
-   "tool_total_s": 2.871,
-   "wall_s": 11.93,
+   "convert_s": 3.38,
+   "verify_s": 6.2,
+   "tool_total_s": 2.348,
+   "wall_s": 9.62,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_extrude_x.stp -o .\\tests\\harness\\results\\work\\t4_extrude_x.FCStd --report .\\tests\\harness\\results\\work\\t4_extrude_x.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_extrude_x.stp -o .\\tests\\harness\\results\\work\\t4_extrude_x.FCStd --report .\\tests\\harness\\results\\work\\t4_extrude_x.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_extrude_x.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_extrude_x.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_extrude_x.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.24,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.871s\n"
+    "seconds": 3.38,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.348s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_extrude_x.stp",
@@ -4854,16 +4854,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.04
+      "seconds": 0.81
      }
     },
     "timings": {
-     "open": 0.39,
+     "open": 0.4,
      "recompute": 0.03,
-     "deviation": 4.99,
-     "checks": 4.99,
-     "param_sweep": 1.05,
-     "total": 6.53
+     "deviation": 3.96,
+     "checks": 3.96,
+     "param_sweep": 0.81,
+     "total": 5.25
     },
     "ref": {
      "volume": 34267.61065788305,
@@ -4910,19 +4910,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 4.19,
-   "verify_s": 5.36,
-   "tool_total_s": 2.827,
-   "wall_s": 9.58,
+   "convert_s": 3.18,
+   "verify_s": 4.68,
+   "tool_total_s": 2.136,
+   "wall_s": 7.88,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_extrude_y.stp -o .\\tests\\harness\\results\\work\\t4_extrude_y.FCStd --report .\\tests\\harness\\results\\work\\t4_extrude_y.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_extrude_y.stp -o .\\tests\\harness\\results\\work\\t4_extrude_y.FCStd --report .\\tests\\harness\\results\\work\\t4_extrude_y.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_extrude_y.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_extrude_y.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_extrude_y.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.19,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.827s\n"
+    "seconds": 3.18,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.136s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_extrude_y.stp",
@@ -5070,16 +5070,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.25
+      "seconds": 0.21
      }
     },
     "timings": {
      "open": 0.38,
      "recompute": 0.02,
-     "deviation": 3.6,
-     "checks": 3.6,
-     "param_sweep": 0.25,
-     "total": 4.29
+     "deviation": 3.06,
+     "checks": 3.06,
+     "param_sweep": 0.21,
+     "total": 3.69
     },
     "ref": {
      "volume": 24758.295949990475,
@@ -5122,19 +5122,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "10/10",
    "param_failing": [],
-   "convert_s": 3.83,
-   "verify_s": 7.84,
-   "tool_total_s": 2.719,
-   "wall_s": 11.69,
+   "convert_s": 3.36,
+   "verify_s": 6.07,
+   "tool_total_s": 2.328,
+   "wall_s": 9.45,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_fillet_top_edges.stp -o .\\tests\\harness\\results\\work\\t4_fillet_top_edges.FCStd --report .\\tests\\harness\\results\\work\\t4_fillet_top_edges.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_fillet_top_edges.stp -o .\\tests\\harness\\results\\work\\t4_fillet_top_edges.FCStd --report .\\tests\\harness\\results\\work\\t4_fillet_top_edges.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_fillet_top_edges.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_fillet_top_edges.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_fillet_top_edges.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.83,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.719s\n"
+    "seconds": 3.36,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.328s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_fillet_top_edges.stp",
@@ -5247,7 +5247,7 @@
        "valid": true,
        "n_solids": 1,
        "volume": 39105.893003824414,
-       "area": 8111.925499241424,
+       "area": 8111.925499241423,
        "bbox": [
         -0.4119610014619699,
         -0.41196100146196635,
@@ -5278,16 +5278,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.4
+      "seconds": 0.33
      }
     },
     "timings": {
-     "open": 0.5,
-     "recompute": 0.03,
-     "deviation": 5.78,
-     "checks": 5.78,
-     "param_sweep": 0.41,
-     "total": 6.77
+     "open": 0.4,
+     "recompute": 0.02,
+     "deviation": 4.31,
+     "checks": 4.32,
+     "param_sweep": 0.33,
+     "total": 5.12
     },
     "ref": {
      "volume": 35516.19389198134,
@@ -5330,19 +5330,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 4.11,
-   "verify_s": 6.97,
-   "tool_total_s": 2.972,
-   "wall_s": 11.11,
+   "convert_s": 3.45,
+   "verify_s": 5.58,
+   "tool_total_s": 2.422,
+   "wall_s": 9.06,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_pocket_fillet_floor.stp -o .\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.FCStd --report .\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_pocket_fillet_floor.stp -o .\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.FCStd --report .\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_pocket_fillet_floor.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.11,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.972s\n"
+    "seconds": 3.45,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.422s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_pocket_fillet_floor.stp",
@@ -5502,16 +5502,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.11
+      "seconds": 0.84
      }
     },
     "timings": {
-     "open": 0.45,
+     "open": 0.42,
      "recompute": 0.04,
-     "deviation": 4.19,
-     "checks": 4.19,
-     "param_sweep": 1.11,
-     "total": 5.86
+     "deviation": 3.24,
+     "checks": 3.25,
+     "param_sweep": 0.84,
+     "total": 4.6
     },
     "ref": {
      "volume": 59844.59298554438,
@@ -5558,19 +5558,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "34/34",
    "param_failing": [],
-   "convert_s": 4.63,
-   "verify_s": 8.74,
-   "tool_total_s": 3.455,
-   "wall_s": 13.4,
+   "convert_s": 3.69,
+   "verify_s": 7.4,
+   "tool_total_s": 2.641,
+   "wall_s": 11.12,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_side_pockets.stp -o .\\tests\\harness\\results\\work\\t4_side_pockets.FCStd --report .\\tests\\harness\\results\\work\\t4_side_pockets.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t4_side_pockets.stp -o .\\tests\\harness\\results\\work\\t4_side_pockets.FCStd --report .\\tests\\harness\\results\\work\\t4_side_pockets.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t4_side_pockets.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t4_side_pockets.report.json",
     "log": ".\\tests\\harness\\results\\work\\t4_side_pockets.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.63,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=3.455s\n"
+    "seconds": 3.69,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.641s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t4_side_pockets.stp",
@@ -5747,16 +5747,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.88
+      "seconds": 1.55
      }
     },
     "timings": {
      "open": 0.45,
-     "recompute": 0.04,
-     "deviation": 5.19,
-     "checks": 5.19,
-     "param_sweep": 1.88,
-     "total": 7.64
+     "recompute": 0.03,
+     "deviation": 4.34,
+     "checks": 4.34,
+     "param_sweep": 1.55,
+     "total": 6.45
     },
     "ref": {
      "volume": 64994.690350851284,
@@ -5803,19 +5803,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 6.04,
-   "verify_s": 9.73,
-   "tool_total_s": 4.792,
-   "wall_s": 15.81,
+   "convert_s": 5.23,
+   "verify_s": 7.82,
+   "tool_total_s": 4.161,
+   "wall_s": 13.08,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_flange.stp -o .\\tests\\harness\\results\\work\\t5_flange.FCStd --report .\\tests\\harness\\results\\work\\t5_flange.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_flange.stp -o .\\tests\\harness\\results\\work\\t5_flange.FCStd --report .\\tests\\harness\\results\\work\\t5_flange.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_flange.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_flange.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_flange.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 6.04,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=4.792s\n"
+    "seconds": 5.23,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=4.161s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_flange.stp",
@@ -5900,11 +5900,11 @@
       "ok": true,
       "n_aliases": 11,
       "found": {
-       "Diameter": "Revolution1Radius1",
-       "Thick": "Revolution1Radius3",
-       "HubDia": "Revolution1Radius2",
-       "HubH": "Revolution1Shoulder2",
-       "BoreDia": "Revolution1Radius3",
+       "Diameter": "Revolution1Dia1",
+       "Thick": "Revolution1Section1",
+       "HubDia": "Revolution1Dia2",
+       "HubH": "Revolution1Section2",
+       "BoreDia": "Revolution1Dia3",
        "HoleDia": "Hole1Dia",
        "PCD": "Hole1PCD"
       },
@@ -5913,11 +5913,11 @@
        "Count"
       ],
       "values": {
-       "Revolution1Radius1": 40.0,
-       "Revolution1Radius2": 18.0,
-       "Revolution1Radius3": 10.0,
-       "Revolution1Shoulder1": 10.0,
-       "Revolution1Shoulder2": 25.0,
+       "Revolution1Dia1": 80.0,
+       "Revolution1Dia2": 36.0,
+       "Revolution1Dia3": 20.0,
+       "Revolution1Section1": 10.0,
+       "Revolution1Section2": 15.0,
        "Overcut": 1.0,
        "Hole1Dia": 7.0,
        "Hole1PCD": 60.0,
@@ -5927,9 +5927,9 @@
       }
      },
      "param": {
-      "alias": "Revolution1Radius1",
-      "old": 40.0,
-      "new": 44.0,
+      "alias": "Revolution1Dia1",
+      "old": 80.0,
+      "new": 88.0,
       "unit": "mm",
       "valid_single_solid": true,
       "geometry_changed": true,
@@ -5978,16 +5978,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.12
+      "seconds": 0.73
      }
     },
     "timings": {
      "open": 0.45,
      "recompute": 0.03,
-     "deviation": 6.9,
-     "checks": 6.9,
-     "param_sweep": 1.12,
-     "total": 8.58
+     "deviation": 5.48,
+     "checks": 5.48,
+     "param_sweep": 0.73,
+     "total": 6.75
     },
     "ref": {
      "volume": 54600.8803193906,
@@ -6030,19 +6030,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "40/40",
    "param_failing": [],
-   "convert_s": 5.83,
-   "verify_s": 17.66,
-   "tool_total_s": 4.65,
-   "wall_s": 23.52,
+   "convert_s": 5.15,
+   "verify_s": 13.38,
+   "tool_total_s": 4.049,
+   "wall_s": 18.55,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_mirror_pattern.stp -o .\\tests\\harness\\results\\work\\t5_mirror_pattern.FCStd --report .\\tests\\harness\\results\\work\\t5_mirror_pattern.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_mirror_pattern.stp -o .\\tests\\harness\\results\\work\\t5_mirror_pattern.FCStd --report .\\tests\\harness\\results\\work\\t5_mirror_pattern.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_mirror_pattern.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_mirror_pattern.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_mirror_pattern.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.83,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.0 flagged=0 time=4.65s\n"
+    "seconds": 5.15,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.0 flagged=0 time=4.049s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_mirror_pattern.stp",
@@ -6233,16 +6233,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 4.59
+      "seconds": 3.62
      }
     },
     "timings": {
-     "open": 0.52,
-     "recompute": 0.09,
-     "deviation": 11.19,
-     "checks": 11.2,
-     "param_sweep": 4.59,
-     "total": 16.59
+     "open": 0.41,
+     "recompute": 0.07,
+     "deviation": 8.11,
+     "checks": 8.12,
+     "param_sweep": 3.62,
+     "total": 12.36
     },
     "ref": {
      "volume": 67575.42032210402,
@@ -6297,19 +6297,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "26/26",
    "param_failing": [],
-   "convert_s": 4.02,
-   "verify_s": 8.59,
-   "tool_total_s": 2.86,
-   "wall_s": 12.64,
+   "convert_s": 3.61,
+   "verify_s": 6.79,
+   "tool_total_s": 2.482,
+   "wall_s": 10.43,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_rotated_30.stp -o .\\tests\\harness\\results\\work\\t5_rotated_30.FCStd --report .\\tests\\harness\\results\\work\\t5_rotated_30.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_rotated_30.stp -o .\\tests\\harness\\results\\work\\t5_rotated_30.FCStd --report .\\tests\\harness\\results\\work\\t5_rotated_30.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_rotated_30.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_rotated_30.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_rotated_30.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.02,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.86s\n"
+    "seconds": 3.61,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.482s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_rotated_30.stp",
@@ -6481,16 +6481,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.27
+      "seconds": 1.0
      }
     },
     "timings": {
-     "open": 0.47,
-     "recompute": 0.05,
-     "deviation": 5.7,
-     "checks": 5.71,
-     "param_sweep": 1.27,
-     "total": 7.56
+     "open": 0.39,
+     "recompute": 0.03,
+     "deviation": 4.35,
+     "checks": 4.35,
+     "param_sweep": 1.0,
+     "total": 5.83
     },
     "ref": {
      "volume": 13485.84073464102,
@@ -6537,19 +6537,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 3.99,
-   "verify_s": 3.37,
-   "tool_total_s": 2.772,
-   "wall_s": 7.39,
+   "convert_s": 3.34,
+   "verify_s": 2.9,
+   "tool_total_s": 2.326,
+   "wall_s": 6.26,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_shaft_x.stp -o .\\tests\\harness\\results\\work\\t5_shaft_x.FCStd --report .\\tests\\harness\\results\\work\\t5_shaft_x.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_shaft_x.stp -o .\\tests\\harness\\results\\work\\t5_shaft_x.FCStd --report .\\tests\\harness\\results\\work\\t5_shaft_x.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_shaft_x.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_shaft_x.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_shaft_x.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.99,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.772s\n"
+    "seconds": 3.34,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.326s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_shaft_x.stp",
@@ -6634,31 +6634,31 @@
       "ok": true,
       "n_aliases": 10,
       "found": {
-       "D1": "Revolution1Radius1",
-       "D2": "Revolution1Radius2",
-       "L1": "Revolution1Shoulder1",
-       "L2": "Revolution1Shoulder3",
+       "D1": "Revolution1Dia1",
+       "D2": "Revolution1Dia2",
+       "L1": "Revolution1Section1",
+       "L2": "Revolution1Section2",
        "Chamfer": "Revolution1Chamfer1"
       },
       "missing": [],
       "optional_missing": [],
       "values": {
-       "Revolution1Radius1": 12.0,
-       "Revolution1Radius2": 8.0,
-       "Revolution1Radius3": 8.0,
-       "Revolution1Radius4": 7.0,
-       "Revolution1Shoulder1": 30.0,
-       "Revolution1Shoulder2": 52.0,
+       "Revolution1Dia1": 24.0,
+       "Revolution1Dia2": 16.0,
+       "Revolution1Dia3": 16.0,
+       "Revolution1Dia4": 14.0,
+       "Revolution1Section1": 30.0,
+       "Revolution1GrooveOffset": 22.0,
        "Revolution1GrooveWidth": 2.0,
-       "Revolution1Shoulder3": 70.0,
+       "Revolution1Section2": 40.0,
        "Revolution1Chamfer1": 1.0,
        "Revolution1Chamfer2": 1.0
       }
      },
      "param": {
-      "alias": "Revolution1Radius1",
-      "old": 12.0,
-      "new": 13.200000000000001,
+      "alias": "Revolution1Dia1",
+      "old": 24.0,
+      "new": 26.400000000000002,
       "unit": "mm",
       "valid_single_solid": true,
       "geometry_changed": true,
@@ -6696,21 +6696,21 @@
       "ratio": 1.0,
       "failing": [],
       "no_effect": [
-       "Revolution1Shoulder2+10%",
-       "Revolution1Shoulder2-10%"
+       "Revolution1GrooveOffset+10%",
+       "Revolution1GrooveOffset-10%"
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.31
+      "seconds": 0.24
      }
     },
     "timings": {
-     "open": 0.4,
+     "open": 0.37,
      "recompute": 0.01,
-     "deviation": 1.5,
-     "checks": 1.5,
-     "param_sweep": 0.31,
-     "total": 2.24
+     "deviation": 1.31,
+     "checks": 1.31,
+     "param_sweep": 0.24,
+     "total": 1.94
     },
     "ref": {
      "volume": 21459.172219120213,
@@ -6749,19 +6749,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 4.25,
-   "verify_s": 3.36,
-   "tool_total_s": 3.081,
-   "wall_s": 7.64,
+   "convert_s": 3.56,
+   "verify_s": 3.24,
+   "tool_total_s": 2.551,
+   "wall_s": 6.83,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_stepped_shaft.stp -o .\\tests\\harness\\results\\work\\t5_stepped_shaft.FCStd --report .\\tests\\harness\\results\\work\\t5_stepped_shaft.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_stepped_shaft.stp -o .\\tests\\harness\\results\\work\\t5_stepped_shaft.FCStd --report .\\tests\\harness\\results\\work\\t5_stepped_shaft.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_stepped_shaft.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_stepped_shaft.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_stepped_shaft.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.25,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=3.081s\n"
+    "seconds": 3.56,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=2.551s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_stepped_shaft.stp",
@@ -6846,34 +6846,34 @@
       "ok": true,
       "n_aliases": 10,
       "found": {
-       "D1": "Revolution1Radius1",
-       "D2": "Revolution1Radius2",
-       "D3": "Revolution1Radius1",
-       "L1": "Revolution1Shoulder1",
-       "L2": "Revolution1Shoulder3",
-       "L3": "Revolution1Shoulder1",
+       "D1": "Revolution1Dia1",
+       "D2": "Revolution1Dia2",
+       "D3": "Revolution1Dia5",
+       "L1": "Revolution1Dia1",
+       "L2": "Revolution1Section2",
+       "L3": "Revolution1Dia1",
        "GrooveW": "Revolution1GrooveWidth",
-       "GrooveDia": "Revolution1Radius4"
+       "GrooveDia": "Revolution1Dia4"
       },
       "missing": [],
       "optional_missing": [],
       "values": {
-       "Revolution1Radius1": 10.0,
-       "Revolution1Radius2": 7.5,
-       "Revolution1Radius3": 7.5,
-       "Revolution1Radius4": 6.5,
-       "Revolution1Radius5": 5.0,
-       "Revolution1Shoulder1": 20.0,
-       "Revolution1Shoulder2": 34.0,
+       "Revolution1Dia1": 20.0,
+       "Revolution1Dia2": 15.0,
+       "Revolution1Dia3": 15.0,
+       "Revolution1Dia4": 13.0,
+       "Revolution1Dia5": 10.0,
+       "Revolution1Section1": 20.0,
+       "Revolution1GrooveOffset": 14.0,
        "Revolution1GrooveWidth": 2.0,
-       "Revolution1Shoulder3": 50.0,
-       "Revolution1Shoulder4": 70.0
+       "Revolution1Section2": 30.0,
+       "Revolution1Section3": 20.0
       }
      },
      "param": {
-      "alias": "Revolution1Radius1",
-      "old": 10.0,
-      "new": 11.0,
+      "alias": "Revolution1Dia1",
+      "old": 20.0,
+      "new": 22.0,
       "unit": "mm",
       "valid_single_solid": true,
       "geometry_changed": true,
@@ -6911,21 +6911,21 @@
       "ratio": 1.0,
       "failing": [],
       "no_effect": [
-       "Revolution1Shoulder2+10%",
-       "Revolution1Shoulder2-10%"
+       "Revolution1GrooveOffset+10%",
+       "Revolution1GrooveOffset-10%"
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.3
+      "seconds": 0.25
      }
     },
     "timings": {
      "open": 0.38,
      "recompute": 0.01,
-     "deviation": 1.67,
-     "checks": 1.68,
-     "param_sweep": 0.3,
-     "total": 2.39
+     "deviation": 1.51,
+     "checks": 1.51,
+     "param_sweep": 0.25,
+     "total": 2.16
     },
     "ref": {
      "volume": 13067.454642606748,
@@ -6964,19 +6964,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.26,
-   "verify_s": 6.79,
-   "tool_total_s": 2.153,
-   "wall_s": 10.09,
+   "convert_s": 3.15,
+   "verify_s": 5.12,
+   "tool_total_s": 2.062,
+   "wall_s": 8.3,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_tilted_15x.stp -o .\\tests\\harness\\results\\work\\t5_tilted_15x.FCStd --report .\\tests\\harness\\results\\work\\t5_tilted_15x.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t5_tilted_15x.stp -o .\\tests\\harness\\results\\work\\t5_tilted_15x.FCStd --report .\\tests\\harness\\results\\work\\t5_tilted_15x.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t5_tilted_15x.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t5_tilted_15x.report.json",
     "log": ".\\tests\\harness\\results\\work\\t5_tilted_15x.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.26,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.153s\n"
+    "seconds": 3.15,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.062s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t5_tilted_15x.stp",
@@ -7129,16 +7129,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.33
+      "seconds": 0.27
      }
     },
     "timings": {
-     "open": 0.45,
-     "recompute": 0.02,
-     "deviation": 4.79,
-     "checks": 4.79,
-     "param_sweep": 0.33,
-     "total": 5.62
+     "open": 0.38,
+     "recompute": 0.01,
+     "deviation": 3.42,
+     "checks": 3.42,
+     "param_sweep": 0.27,
+     "total": 4.12
     },
     "ref": {
      "volume": 11214.601836602551,
@@ -7181,19 +7181,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "18/18",
    "param_failing": [],
-   "convert_s": 4.43,
-   "verify_s": 7.03,
-   "tool_total_s": 3.294,
-   "wall_s": 11.49,
+   "convert_s": 3.62,
+   "verify_s": 5.68,
+   "tool_total_s": 2.569,
+   "wall_s": 9.34,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_coplanar_cutters.stp -o .\\tests\\harness\\results\\work\\t6_coplanar_cutters.FCStd --report .\\tests\\harness\\results\\work\\t6_coplanar_cutters.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_coplanar_cutters.stp -o .\\tests\\harness\\results\\work\\t6_coplanar_cutters.FCStd --report .\\tests\\harness\\results\\work\\t6_coplanar_cutters.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_coplanar_cutters.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_coplanar_cutters.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_coplanar_cutters.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.43,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=3.294s\n"
+    "seconds": 3.62,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.569s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_coplanar_cutters.stp",
@@ -7347,16 +7347,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.78
+      "seconds": 0.67
      }
     },
     "timings": {
-     "open": 0.47,
+     "open": 0.42,
      "recompute": 0.03,
-     "deviation": 4.42,
-     "checks": 4.42,
-     "param_sweep": 0.78,
-     "total": 5.76
+     "deviation": 3.47,
+     "checks": 3.47,
+     "param_sweep": 0.67,
+     "total": 4.64
     },
     "ref": {
      "volume": 22500.0,
@@ -7402,19 +7402,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "6/6",
    "param_failing": [],
-   "convert_s": 6.62,
-   "verify_s": 7.64,
-   "tool_total_s": 5.278,
-   "wall_s": 14.29,
+   "convert_s": 5.48,
+   "verify_s": 6.13,
+   "tool_total_s": 4.404,
+   "wall_s": 11.64,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_freeform_bump.stp -o .\\tests\\harness\\results\\work\\t6_freeform_bump.FCStd --report .\\tests\\harness\\results\\work\\t6_freeform_bump.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_freeform_bump.stp -o .\\tests\\harness\\results\\work\\t6_freeform_bump.FCStd --report .\\tests\\harness\\results\\work\\t6_freeform_bump.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_freeform_bump.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_freeform_bump.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_freeform_bump.convert.log",
     "exit": 2,
     "timeout": false,
-    "seconds": 6.62,
-    "log_tail": "status=partial features=1 sketches_fc=True max_dev=6.0 flagged=1 time=5.278s\n"
+    "seconds": 5.48,
+    "log_tail": "status=partial features=1 sketches_fc=True max_dev=6.0 flagged=1 time=4.404s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_freeform_bump.stp",
@@ -7600,16 +7600,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.08
+      "seconds": 0.06
      }
     },
     "timings": {
-     "open": 0.44,
-     "recompute": 0.01,
-     "deviation": 5.95,
-     "checks": 5.95,
-     "param_sweep": 0.08,
-     "total": 6.5
+     "open": 0.41,
+     "recompute": 0.0,
+     "deviation": 4.51,
+     "checks": 4.51,
+     "param_sweep": 0.06,
+     "total": 5.0
     },
     "ref": {
      "volume": 25241.89613087007,
@@ -7671,19 +7671,19 @@
      "errors: SkPocket4; SkPocket4 rc=-1"
     ]
    ],
-   "convert_s": 70.05,
-   "verify_s": 61.25,
-   "tool_total_s": 68.888,
-   "wall_s": 131.34,
+   "convert_s": 75.64,
+   "verify_s": 50.28,
+   "tool_total_s": 74.593,
+   "wall_s": 125.94,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_kindlestand.stp -o .\\tests\\harness\\results\\work\\t6_kindlestand.FCStd --report .\\tests\\harness\\results\\work\\t6_kindlestand.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_kindlestand.stp -o .\\tests\\harness\\results\\work\\t6_kindlestand.FCStd --report .\\tests\\harness\\results\\work\\t6_kindlestand.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_kindlestand.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_kindlestand.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_kindlestand.convert.log",
     "exit": 2,
     "timeout": false,
-    "seconds": 70.05,
-    "log_tail": "status=partial features=9 sketches_fc=True max_dev=0.46753 flagged=1 time=68.888s\n"
+    "seconds": 75.64,
+    "log_tail": "status=partial features=9 sketches_fc=True max_dev=0.46753 flagged=1 time=74.593s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_kindlestand.stp",
@@ -8125,16 +8125,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 31.08
+      "seconds": 26.23
      }
     },
     "timings": {
-     "open": 0.9,
-     "recompute": 0.34,
-     "deviation": 27.27,
-     "checks": 27.28,
-     "param_sweep": 31.09,
-     "total": 60.16
+     "open": 0.79,
+     "recompute": 0.27,
+     "deviation": 21.48,
+     "checks": 21.49,
+     "param_sweep": 26.23,
+     "total": 49.23
     },
     "ref": {
      "volume": 254122.80484035643,
@@ -8207,19 +8207,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "6/6",
    "param_failing": [],
-   "convert_s": 2.93,
-   "verify_s": 4.72,
-   "tool_total_s": 1.645,
-   "wall_s": 7.68,
+   "convert_s": 2.75,
+   "verify_s": 3.96,
+   "tool_total_s": 1.592,
+   "wall_s": 6.74,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_multisolid_coplanar.stp -o .\\tests\\harness\\results\\work\\t6_multisolid_coplanar.FCStd --report .\\tests\\harness\\results\\work\\t6_multisolid_coplanar.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_multisolid_coplanar.stp -o .\\tests\\harness\\results\\work\\t6_multisolid_coplanar.FCStd --report .\\tests\\harness\\results\\work\\t6_multisolid_coplanar.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_multisolid_coplanar.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_multisolid_coplanar.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_multisolid_coplanar.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 2.93,
-    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.645s\n"
+    "seconds": 2.75,
+    "log_tail": "status=ok features=1 sketches_fc=True max_dev=0.0 flagged=0 time=1.592s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_multisolid_coplanar.stp",
@@ -8330,7 +8330,7 @@
        "volume": 26400.0,
        "area": 7640.0,
        "bbox": [
-        -4.440892098500626e-16,
+        0.0,
         0.0,
         0.0,
         88.0,
@@ -8359,16 +8359,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.08
+      "seconds": 0.07
      }
     },
     "timings": {
-     "open": 0.49,
+     "open": 0.4,
      "recompute": 0.01,
-     "deviation": 2.95,
-     "checks": 2.95,
-     "param_sweep": 0.08,
-     "total": 3.54
+     "deviation": 2.23,
+     "checks": 2.23,
+     "param_sweep": 0.07,
+     "total": 2.72
     },
     "ref": {
      "volume": 24000.0,
@@ -8407,19 +8407,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "18/18",
    "param_failing": [],
-   "convert_s": 4.53,
-   "verify_s": 7.29,
-   "tool_total_s": 3.253,
-   "wall_s": 11.85,
+   "convert_s": 4.0,
+   "verify_s": 6.02,
+   "tool_total_s": 2.672,
+   "wall_s": 10.05,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_multisolid_touching.stp -o .\\tests\\harness\\results\\work\\t6_multisolid_touching.FCStd --report .\\tests\\harness\\results\\work\\t6_multisolid_touching.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_multisolid_touching.stp -o .\\tests\\harness\\results\\work\\t6_multisolid_touching.FCStd --report .\\tests\\harness\\results\\work\\t6_multisolid_touching.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_multisolid_touching.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_multisolid_touching.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_multisolid_touching.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.53,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=3.253s\n"
+    "seconds": 4.0,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.672s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_multisolid_touching.stp",
@@ -8573,16 +8573,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.14
+      "seconds": 1.01
      }
     },
     "timings": {
-     "open": 0.52,
-     "recompute": 0.06,
-     "deviation": 4.31,
-     "checks": 4.31,
-     "param_sweep": 1.14,
-     "total": 6.13
+     "open": 0.42,
+     "recompute": 0.04,
+     "deviation": 3.45,
+     "checks": 3.45,
+     "param_sweep": 1.01,
+     "total": 4.99
     },
     "ref": {
      "volume": 60599.99999999999,
@@ -8629,19 +8629,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "16/16",
    "param_failing": [],
-   "convert_s": 4.39,
-   "verify_s": 9.23,
-   "tool_total_s": 3.191,
-   "wall_s": 13.65,
+   "convert_s": 3.68,
+   "verify_s": 7.68,
+   "tool_total_s": 2.564,
+   "wall_s": 11.4,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_slot_one_end_tangent.stp -o .\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.FCStd --report .\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_slot_one_end_tangent.stp -o .\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.FCStd --report .\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_slot_one_end_tangent.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.39,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=3.191s\n"
+    "seconds": 3.68,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.564s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_slot_one_end_tangent.stp",
@@ -8796,16 +8796,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.65
+      "seconds": 0.58
      }
     },
     "timings": {
-     "open": 0.45,
-     "recompute": 0.03,
-     "deviation": 6.82,
-     "checks": 6.82,
-     "param_sweep": 0.65,
-     "total": 8.01
+     "open": 0.44,
+     "recompute": 0.02,
+     "deviation": 5.55,
+     "checks": 5.55,
+     "param_sweep": 0.58,
+     "total": 6.64
     },
     "ref": {
      "volume": 14469.026644707676,
@@ -8848,19 +8848,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.66,
-   "verify_s": 5.68,
-   "tool_total_s": 2.379,
-   "wall_s": 9.37,
+   "convert_s": 3.15,
+   "verify_s": 4.66,
+   "tool_total_s": 1.966,
+   "wall_s": 7.84,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_tangent_boss.stp -o .\\tests\\harness\\results\\work\\t6_tangent_boss.FCStd --report .\\tests\\harness\\results\\work\\t6_tangent_boss.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_tangent_boss.stp -o .\\tests\\harness\\results\\work\\t6_tangent_boss.FCStd --report .\\tests\\harness\\results\\work\\t6_tangent_boss.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_tangent_boss.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_tangent_boss.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_tangent_boss.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.66,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.379s\n"
+    "seconds": 3.15,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.966s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_tangent_boss.stp",
@@ -9013,16 +9013,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.34
+      "seconds": 0.29
      }
     },
     "timings": {
-     "open": 0.42,
+     "open": 0.4,
      "recompute": 0.02,
-     "deviation": 3.68,
-     "checks": 3.68,
-     "param_sweep": 0.34,
-     "total": 4.49
+     "deviation": 2.82,
+     "checks": 2.82,
+     "param_sweep": 0.29,
+     "total": 3.56
     },
     "ref": {
      "volume": 11010.61929829747,
@@ -9065,19 +9065,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 4.11,
-   "verify_s": 7.4,
-   "tool_total_s": 2.8,
-   "wall_s": 11.54,
+   "convert_s": 3.34,
+   "verify_s": 6.32,
+   "tool_total_s": 2.149,
+   "wall_s": 9.68,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_tangent_hole.stp -o .\\tests\\harness\\results\\work\\t6_tangent_hole.FCStd --report .\\tests\\harness\\results\\work\\t6_tangent_hole.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_tangent_hole.stp -o .\\tests\\harness\\results\\work\\t6_tangent_hole.FCStd --report .\\tests\\harness\\results\\work\\t6_tangent_hole.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_tangent_hole.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_tangent_hole.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_tangent_hole.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.11,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.8s\n"
+    "seconds": 3.34,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.149s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_tangent_hole.stp",
@@ -9229,16 +9229,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.41
+      "seconds": 0.33
      }
     },
     "timings": {
-     "open": 0.46,
-     "recompute": 0.03,
-     "deviation": 5.41,
-     "checks": 5.41,
-     "param_sweep": 0.41,
-     "total": 6.36
+     "open": 0.39,
+     "recompute": 0.02,
+     "deviation": 4.56,
+     "checks": 4.56,
+     "param_sweep": 0.33,
+     "total": 5.34
     },
     "ref": {
      "volume": 11214.601836602551,
@@ -9281,19 +9281,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "28/28",
    "param_failing": [],
-   "convert_s": 5.73,
-   "verify_s": 8.6,
-   "tool_total_s": 4.601,
-   "wall_s": 14.37,
+   "convert_s": 5.1,
+   "verify_s": 6.54,
+   "tool_total_s": 3.878,
+   "wall_s": 11.67,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_thin_wall.stp -o .\\tests\\harness\\results\\work\\t6_thin_wall.FCStd --report .\\tests\\harness\\results\\work\\t6_thin_wall.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_thin_wall.stp -o .\\tests\\harness\\results\\work\\t6_thin_wall.FCStd --report .\\tests\\harness\\results\\work\\t6_thin_wall.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_thin_wall.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_thin_wall.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_thin_wall.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.73,
-    "log_tail": "status=ok features=4 sketches_fc=True max_dev=0.0 flagged=0 time=4.601s\n"
+    "seconds": 5.1,
+    "log_tail": "status=ok features=4 sketches_fc=True max_dev=0.0 flagged=0 time=3.878s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_thin_wall.stp",
@@ -9464,16 +9464,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.03
+      "seconds": 1.59
      }
     },
     "timings": {
-     "open": 0.46,
-     "recompute": 0.06,
-     "deviation": 4.87,
-     "checks": 4.87,
-     "param_sweep": 2.04,
-     "total": 7.53
+     "open": 0.41,
+     "recompute": 0.04,
+     "deviation": 3.4,
+     "checks": 3.4,
+     "param_sweep": 1.59,
+     "total": 5.54
     },
     "ref": {
      "volume": 3417.280000000001,
@@ -9524,19 +9524,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "36/36",
    "param_failing": [],
-   "convert_s": 5.7,
-   "verify_s": 13.07,
-   "tool_total_s": 4.501,
-   "wall_s": 18.8,
+   "convert_s": 4.73,
+   "verify_s": 9.76,
+   "tool_total_s": 3.597,
+   "wall_s": 14.52,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_three_bands_two_axis_holes.stp -o .\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.FCStd --report .\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t6_three_bands_two_axis_holes.stp -o .\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.FCStd --report .\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.report.json",
     "log": ".\\tests\\harness\\results\\work\\t6_three_bands_two_axis_holes.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.7,
-    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.0 flagged=0 time=4.501s\n"
+    "seconds": 4.73,
+    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.0 flagged=0 time=3.597s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t6_three_bands_two_axis_holes.stp",
@@ -9717,16 +9717,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 4.34
+      "seconds": 3.34
      }
     },
     "timings": {
-     "open": 0.49,
-     "recompute": 0.1,
-     "deviation": 6.89,
-     "checks": 6.91,
-     "param_sweep": 4.34,
-     "total": 12.03
+     "open": 0.41,
+     "recompute": 0.07,
+     "deviation": 4.86,
+     "checks": 4.86,
+     "param_sweep": 3.34,
+     "total": 8.81
     },
     "ref": {
      "volume": 83680.53108549227,
@@ -9785,19 +9785,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "24/24",
    "param_failing": [],
-   "convert_s": 3.44,
-   "verify_s": 13.97,
-   "tool_total_s": 2.217,
-   "wall_s": 17.44,
+   "convert_s": 2.83,
+   "verify_s": 10.7,
+   "tool_total_s": 1.732,
+   "wall_s": 13.56,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_big_1000mm.stp -o .\\tests\\harness\\results\\work\\t7_big_1000mm.FCStd --report .\\tests\\harness\\results\\work\\t7_big_1000mm.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_big_1000mm.stp -o .\\tests\\harness\\results\\work\\t7_big_1000mm.FCStd --report .\\tests\\harness\\results\\work\\t7_big_1000mm.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_big_1000mm.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_big_1000mm.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_big_1000mm.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.44,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.217s\n"
+    "seconds": 2.83,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=1.732s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_big_1000mm.stp",
@@ -9966,16 +9966,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.1
+      "seconds": 0.91
      }
     },
     "timings": {
-     "open": 0.45,
-     "recompute": 0.04,
-     "deviation": 11.14,
-     "checks": 11.14,
-     "param_sweep": 1.1,
-     "total": 12.79
+     "open": 0.37,
+     "recompute": 0.03,
+     "deviation": 8.4,
+     "checks": 8.4,
+     "param_sweep": 0.91,
+     "total": 9.76
     },
     "ref": {
      "volume": 23021460.183660254,
@@ -10022,19 +10022,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "20/20",
    "param_failing": [],
-   "convert_s": 4.21,
-   "verify_s": 6.55,
-   "tool_total_s": 2.876,
-   "wall_s": 10.79,
+   "convert_s": 3.66,
+   "verify_s": 5.36,
+   "tool_total_s": 2.53,
+   "wall_s": 9.05,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_coaxial_two_dia.stp -o .\\tests\\harness\\results\\work\\t7_coaxial_two_dia.FCStd --report .\\tests\\harness\\results\\work\\t7_coaxial_two_dia.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_coaxial_two_dia.stp -o .\\tests\\harness\\results\\work\\t7_coaxial_two_dia.FCStd --report .\\tests\\harness\\results\\work\\t7_coaxial_two_dia.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_coaxial_two_dia.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_coaxial_two_dia.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_coaxial_two_dia.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.21,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.876s\n"
+    "seconds": 3.66,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0 flagged=0 time=2.53s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_coaxial_two_dia.stp",
@@ -10191,16 +10191,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.76
+      "seconds": 0.57
      }
     },
     "timings": {
-     "open": 0.46,
-     "recompute": 0.03,
-     "deviation": 4.16,
-     "checks": 4.16,
-     "param_sweep": 0.76,
-     "total": 5.45
+     "open": 0.42,
+     "recompute": 0.02,
+     "deviation": 3.33,
+     "checks": 3.33,
+     "param_sweep": 0.57,
+     "total": 4.38
     },
     "ref": {
      "volume": 28858.407346410204,
@@ -10247,19 +10247,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.0,
-   "verify_s": 5.68,
-   "tool_total_s": 1.734,
-   "wall_s": 8.7,
+   "convert_s": 2.66,
+   "verify_s": 4.7,
+   "tool_total_s": 1.595,
+   "wall_s": 7.39,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_d2_hole.stp -o .\\tests\\harness\\results\\work\\t7_d2_hole.FCStd --report .\\tests\\harness\\results\\work\\t7_d2_hole.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_d2_hole.stp -o .\\tests\\harness\\results\\work\\t7_d2_hole.FCStd --report .\\tests\\harness\\results\\work\\t7_d2_hole.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_d2_hole.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_d2_hole.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_d2_hole.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.0,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.734s\n"
+    "seconds": 2.66,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=1.595s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_d2_hole.stp",
@@ -10412,16 +10412,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.35
+      "seconds": 0.26
      }
     },
     "timings": {
-     "open": 0.42,
-     "recompute": 0.02,
-     "deviation": 3.71,
-     "checks": 3.72,
-     "param_sweep": 0.35,
-     "total": 4.54
+     "open": 0.4,
+     "recompute": 0.01,
+     "deviation": 3.02,
+     "checks": 3.02,
+     "param_sweep": 0.26,
+     "total": 3.72
     },
     "ref": {
      "volume": 11981.150444078461,
@@ -10467,19 +10467,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "6/6",
    "param_failing": [],
-   "convert_s": 4.41,
-   "verify_s": 6.7,
-   "tool_total_s": 3.239,
-   "wall_s": 11.14,
+   "convert_s": 3.58,
+   "verify_s": 5.83,
+   "tool_total_s": 2.526,
+   "wall_s": 9.43,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_edge_touch.stp -o .\\tests\\harness\\results\\work\\t7_edge_touch.FCStd --report .\\tests\\harness\\results\\work\\t7_edge_touch.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_edge_touch.stp -o .\\tests\\harness\\results\\work\\t7_edge_touch.FCStd --report .\\tests\\harness\\results\\work\\t7_edge_touch.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_edge_touch.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_edge_touch.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_edge_touch.convert.log",
     "exit": 2,
     "timeout": false,
-    "seconds": 4.41,
-    "log_tail": "status=partial features=1 sketches_fc=True max_dev=14.14214 flagged=1 time=3.239s\n"
+    "seconds": 3.58,
+    "log_tail": "status=partial features=1 sketches_fc=True max_dev=14.14214 flagged=1 time=2.526s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_edge_touch.stp",
@@ -10703,16 +10703,16 @@
       "no_effect": [],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.08
+      "seconds": 0.06
      }
     },
     "timings": {
-     "open": 0.49,
-     "recompute": 0.01,
-     "deviation": 4.99,
-     "checks": 4.99,
-     "param_sweep": 0.08,
-     "total": 5.58
+     "open": 0.54,
+     "recompute": 0.0,
+     "deviation": 4.19,
+     "checks": 4.19,
+     "param_sweep": 0.06,
+     "total": 4.81
     },
     "ref": {
      "volume": 1999.9999999999998,
@@ -10752,19 +10752,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.8,
-   "verify_s": 6.73,
-   "tool_total_s": 2.456,
-   "wall_s": 10.56,
+   "convert_s": 3.31,
+   "verify_s": 5.38,
+   "tool_total_s": 2.159,
+   "wall_s": 8.72,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_inch_box.stp -o .\\tests\\harness\\results\\work\\t7_inch_box.FCStd --report .\\tests\\harness\\results\\work\\t7_inch_box.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_inch_box.stp -o .\\tests\\harness\\results\\work\\t7_inch_box.FCStd --report .\\tests\\harness\\results\\work\\t7_inch_box.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_inch_box.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_inch_box.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_inch_box.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.8,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.456s\n"
+    "seconds": 3.31,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.159s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_inch_box.stp",
@@ -10917,16 +10917,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.34
+      "seconds": 0.27
      }
     },
     "timings": {
-     "open": 0.51,
+     "open": 0.49,
      "recompute": 0.02,
-     "deviation": 4.71,
-     "checks": 4.71,
-     "param_sweep": 0.34,
-     "total": 5.6
+     "deviation": 3.39,
+     "checks": 3.39,
+     "param_sweep": 0.27,
+     "total": 4.2
     },
     "ref": {
      "volume": 24178.396938466354,
@@ -10961,7 +10961,7 @@
    "reported_deviation": 0.0024430497096081583,
    "reported_flagged": 0,
    "measured_deviation": 0.002426542202937908,
-   "volume_rel_error": 1.1484316741934925e-05,
+   "volume_rel_error": 1.1484316741304579e-05,
    "sketches_ok": true,
    "n_sketches": 3,
    "dims_missing": [],
@@ -10969,19 +10969,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "34/34",
    "param_failing": [],
-   "convert_s": 5.68,
-   "verify_s": 12.17,
-   "tool_total_s": 4.395,
-   "wall_s": 17.88,
+   "convert_s": 5.12,
+   "verify_s": 9.61,
+   "tool_total_s": 3.84,
+   "wall_s": 14.76,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_00.stp -o .\\tests\\harness\\results\\work\\t7_rand_00.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_00.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_00.stp -o .\\tests\\harness\\results\\work\\t7_rand_00.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_00.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_00.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_00.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_00.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.68,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00244 flagged=0 time=4.395s\n"
+    "seconds": 5.12,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00244 flagged=0 time=3.84s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_00.stp",
@@ -11004,8 +11004,8 @@
      "volume": {
       "ok": true,
       "ref": 115427.87883903146,
-      "out": 115429.2044493529,
-      "rel_error": 1.1484316741934925e-05,
+      "out": 115429.20444935282,
+      "rel_error": 1.1484316741304579e-05,
       "tol": 0.0007009272734381867
      },
      "deviation": {
@@ -11015,8 +11015,8 @@
       "ref_to_out": {
        "n": 7196,
        "max": 0.002386263000047961,
-       "mean": 0.00042605246052703443,
-       "p99": 0.0017890860000022712,
+       "mean": 0.0004260524605308196,
+       "p99": 0.0017890859999738495,
        "n_above_tol": 0,
        "exact_queries": 946,
        "worst_point": [
@@ -11033,7 +11033,7 @@
       "out_to_ref": {
        "n": 7160,
        "max": 0.002426542202937908,
-       "mean": 0.0004831330401119722,
+       "mean": 0.0004831330401128741,
        "p99": 0.002386263000047961,
        "n_above_tol": 0,
        "exact_queries": 1219,
@@ -11120,20 +11120,20 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 122197.78737806519,
-       "area": 17330.50082760155,
+       "volume": 122197.78737806526,
+       "area": 17330.500827601554,
        "bbox": [
         -201.420651185,
-        99.406937645,
+        99.40693764499999,
         55.589999999999996,
         -100.23448704,
         146.086937645,
         85.989002212
        ],
        "com": [
-        -156.34120432495013,
-        122.7994218382354,
-        69.59591428530436
+        -156.3412043249501,
+        122.79942183823538,
+        69.59591428530432
        ]
       },
       "ok": true
@@ -11159,16 +11159,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.82
+      "seconds": 2.45
      }
     },
     "timings": {
-     "open": 0.48,
-     "recompute": 0.08,
-     "deviation": 7.51,
-     "checks": 7.51,
-     "param_sweep": 2.82,
-     "total": 11.02
+     "open": 0.41,
+     "recompute": 0.06,
+     "deviation": 5.66,
+     "checks": 5.66,
+     "param_sweep": 2.45,
+     "total": 8.68
     },
     "ref": {
      "volume": 115427.87883903146,
@@ -11215,19 +11215,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "34/34",
    "param_failing": [],
-   "convert_s": 5.32,
-   "verify_s": 14.08,
-   "tool_total_s": 3.962,
-   "wall_s": 19.44,
+   "convert_s": 4.32,
+   "verify_s": 11.37,
+   "tool_total_s": 3.306,
+   "wall_s": 15.72,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_01.stp -o .\\tests\\harness\\results\\work\\t7_rand_01.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_01.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_01.stp -o .\\tests\\harness\\results\\work\\t7_rand_01.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_01.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_01.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_01.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_01.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.32,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0035 flagged=0 time=3.962s\n"
+    "seconds": 4.32,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.0035 flagged=0 time=3.306s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_01.stp",
@@ -11421,16 +11421,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.17
+      "seconds": 1.75
      }
     },
     "timings": {
-     "open": 0.49,
+     "open": 0.45,
      "recompute": 0.04,
-     "deviation": 10.04,
-     "checks": 10.04,
-     "param_sweep": 2.17,
-     "total": 12.84
+     "deviation": 8.05,
+     "checks": 8.06,
+     "param_sweep": 1.75,
+     "total": 10.37
     },
     "ref": {
      "volume": 113237.26515608927,
@@ -11477,19 +11477,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "68/68",
    "param_failing": [],
-   "convert_s": 7.93,
-   "verify_s": 27.0,
-   "tool_total_s": 6.568,
-   "wall_s": 34.96,
+   "convert_s": 6.41,
+   "verify_s": 21.68,
+   "tool_total_s": 5.316,
+   "wall_s": 28.11,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_02.stp -o .\\tests\\harness\\results\\work\\t7_rand_02.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_02.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_02.stp -o .\\tests\\harness\\results\\work\\t7_rand_02.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_02.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_02.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_02.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_02.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 7.93,
-    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00469 flagged=0 time=6.568s\n"
+    "seconds": 6.41,
+    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00469 flagged=0 time=5.316s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_02.stp",
@@ -11719,16 +11719,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 12.64
+      "seconds": 10.14
      }
     },
     "timings": {
-     "open": 0.56,
-     "recompute": 0.15,
-     "deviation": 12.27,
-     "checks": 12.27,
-     "param_sweep": 12.64,
-     "total": 25.86
+     "open": 0.5,
+     "recompute": 0.13,
+     "deviation": 9.65,
+     "checks": 9.66,
+     "param_sweep": 10.14,
+     "total": 20.61
     },
     "ref": {
      "volume": 43222.43446799868,
@@ -11787,19 +11787,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "28/28",
    "param_failing": [],
-   "convert_s": 5.67,
-   "verify_s": 11.24,
-   "tool_total_s": 4.472,
-   "wall_s": 16.95,
+   "convert_s": 4.66,
+   "verify_s": 9.14,
+   "tool_total_s": 3.612,
+   "wall_s": 13.82,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_03.stp -o .\\tests\\harness\\results\\work\\t7_rand_03.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_03.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_03.stp -o .\\tests\\harness\\results\\work\\t7_rand_03.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_03.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_03.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_03.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_03.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.67,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.0031 flagged=0 time=4.472s\n"
+    "seconds": 4.66,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.0031 flagged=0 time=3.612s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_03.stp",
@@ -11977,16 +11977,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 3.25
+      "seconds": 2.42
      }
     },
     "timings": {
-     "open": 0.47,
-     "recompute": 0.09,
-     "deviation": 6.17,
-     "checks": 6.17,
-     "param_sweep": 3.25,
-     "total": 10.13
+     "open": 0.51,
+     "recompute": 0.08,
+     "deviation": 4.92,
+     "checks": 4.92,
+     "param_sweep": 2.42,
+     "total": 8.04
     },
     "ref": {
      "volume": 355494.49072051194,
@@ -12041,19 +12041,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "56/56",
    "param_failing": [],
-   "convert_s": 7.95,
-   "verify_s": 19.56,
-   "tool_total_s": 6.571,
-   "wall_s": 27.53,
+   "convert_s": 6.81,
+   "verify_s": 15.42,
+   "tool_total_s": 5.635,
+   "wall_s": 22.25,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_04.stp -o .\\tests\\harness\\results\\work\\t7_rand_04.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_04.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_04.stp -o .\\tests\\harness\\results\\work\\t7_rand_04.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_04.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_04.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_04.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_04.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 7.95,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00582 flagged=0 time=6.571s\n"
+    "seconds": 6.81,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00582 flagged=0 time=5.635s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_04.stp",
@@ -12277,16 +12277,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 6.17
+      "seconds": 4.82
      }
     },
     "timings": {
-     "open": 0.57,
-     "recompute": 0.1,
-     "deviation": 11.38,
-     "checks": 11.39,
-     "param_sweep": 6.17,
-     "total": 18.39
+     "open": 0.45,
+     "recompute": 0.07,
+     "deviation": 8.92,
+     "checks": 8.93,
+     "param_sweep": 4.82,
+     "total": 14.4
     },
     "ref": {
      "volume": 121815.14856923974,
@@ -12333,7 +12333,7 @@
    "reported_deviation": 0.004236249112240133,
    "reported_flagged": 0,
    "measured_deviation": 0.004214841521812796,
-   "volume_rel_error": 1.4199039166275973e-05,
+   "volume_rel_error": 1.4199039165899957e-05,
    "sketches_ok": true,
    "n_sketches": 8,
    "dims_missing": [],
@@ -12341,19 +12341,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "64/64",
    "param_failing": [],
-   "convert_s": 10.7,
-   "verify_s": 36.05,
-   "tool_total_s": 9.359,
-   "wall_s": 46.79,
+   "convert_s": 8.33,
+   "verify_s": 28.73,
+   "tool_total_s": 7.237,
+   "wall_s": 37.09,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_05.stp -o .\\tests\\harness\\results\\work\\t7_rand_05.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_05.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_05.stp -o .\\tests\\harness\\results\\work\\t7_rand_05.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_05.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_05.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_05.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_05.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 10.7,
-    "log_tail": "status=ok features=8 sketches_fc=True max_dev=0.00424 flagged=0 time=9.359s\n"
+    "seconds": 8.33,
+    "log_tail": "status=ok features=8 sketches_fc=True max_dev=0.00424 flagged=0 time=7.237s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_05.stp",
@@ -12376,8 +12376,8 @@
      "volume": {
       "ok": true,
       "ref": 154800.5363060939,
-      "out": 154802.73432497188,
-      "rel_error": 1.4199039166275973e-05,
+      "out": 154802.73432497183,
+      "rel_error": 1.4199039165899957e-05,
       "tol": 0.0007629285214944618
      },
      "deviation": {
@@ -12386,8 +12386,8 @@
       "tol": 0.01,
       "ref_to_out": {
        "n": 7916,
-       "max": 0.0041730208153604705,
-       "mean": 0.0006104958593442135,
+       "max": 0.004173020815360708,
+       "mean": 0.0006104958593436213,
        "p99": 0.0035197211605471346,
        "n_above_tol": 0,
        "exact_queries": 2810,
@@ -12405,7 +12405,7 @@
       "out_to_ref": {
        "n": 7916,
        "max": 0.004214841521812796,
-       "mean": 0.0006414948482695715,
+       "mean": 0.0006414948482682993,
        "p99": 0.0035203175679773004,
        "n_above_tol": 0,
        "exact_queries": 2906,
@@ -12596,16 +12596,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 14.35
+      "seconds": 12.01
      }
     },
     "timings": {
-     "open": 0.61,
-     "recompute": 0.19,
-     "deviation": 19.36,
-     "checks": 19.37,
-     "param_sweep": 14.35,
-     "total": 34.85
+     "open": 0.52,
+     "recompute": 0.16,
+     "deviation": 14.63,
+     "checks": 14.64,
+     "param_sweep": 12.01,
+     "total": 27.58
     },
     "ref": {
      "volume": 154800.5363060939,
@@ -12672,19 +12672,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "70/70",
    "param_failing": [],
-   "convert_s": 10.7,
-   "verify_s": 40.62,
-   "tool_total_s": 9.351,
-   "wall_s": 51.35,
+   "convert_s": 8.77,
+   "verify_s": 32.68,
+   "tool_total_s": 7.663,
+   "wall_s": 41.48,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_06.stp -o .\\tests\\harness\\results\\work\\t7_rand_06.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_06.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_06.stp -o .\\tests\\harness\\results\\work\\t7_rand_06.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_06.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_06.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_06.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_06.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 10.7,
-    "log_tail": "status=ok features=7 sketches_fc=True max_dev=0.00556 flagged=0 time=9.351s\n"
+    "seconds": 8.77,
+    "log_tail": "status=ok features=7 sketches_fc=True max_dev=0.00556 flagged=0 time=7.663s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_06.stp",
@@ -12913,16 +12913,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 17.14
+      "seconds": 14.36
      }
     },
     "timings": {
-     "open": 0.54,
-     "recompute": 0.21,
-     "deviation": 21.24,
-     "checks": 21.25,
-     "param_sweep": 17.15,
-     "total": 39.51
+     "open": 0.49,
+     "recompute": 0.15,
+     "deviation": 16.45,
+     "checks": 16.45,
+     "param_sweep": 14.36,
+     "total": 31.76
     },
     "ref": {
      "volume": 225394.22830233868,
@@ -12985,19 +12985,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "28/28",
    "param_failing": [],
-   "convert_s": 6.29,
-   "verify_s": 16.34,
-   "tool_total_s": 5.102,
-   "wall_s": 22.66,
+   "convert_s": 4.97,
+   "verify_s": 13.16,
+   "tool_total_s": 3.945,
+   "wall_s": 18.16,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_07.stp -o .\\tests\\harness\\results\\work\\t7_rand_07.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_07.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_07.stp -o .\\tests\\harness\\results\\work\\t7_rand_07.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_07.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_07.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_07.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_07.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 6.29,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00544 flagged=0 time=5.102s\n"
+    "seconds": 4.97,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00544 flagged=0 time=3.945s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_07.stp",
@@ -13138,7 +13138,7 @@
         -4.045000000000005
        ],
        "com": [
-        221.16532568580428,
+        221.16532568580422,
         -5.152671092972103,
         -20.14745947797458
        ]
@@ -13162,16 +13162,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.37
+      "seconds": 1.86
      }
     },
     "timings": {
-     "open": 0.46,
-     "recompute": 0.06,
-     "deviation": 12.11,
-     "checks": 12.12,
-     "param_sweep": 2.37,
-     "total": 15.15
+     "open": 0.4,
+     "recompute": 0.05,
+     "deviation": 9.79,
+     "checks": 9.79,
+     "param_sweep": 1.86,
+     "total": 12.19
     },
     "ref": {
      "volume": 86534.59744779805,
@@ -13214,19 +13214,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "26/26",
    "param_failing": [],
-   "convert_s": 4.1,
-   "verify_s": 8.49,
-   "tool_total_s": 2.885,
-   "wall_s": 12.62,
+   "convert_s": 3.79,
+   "verify_s": 7.18,
+   "tool_total_s": 2.631,
+   "wall_s": 11.0,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_08.stp -o .\\tests\\harness\\results\\work\\t7_rand_08.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_08.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_08.stp -o .\\tests\\harness\\results\\work\\t7_rand_08.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_08.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_08.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_08.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_08.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.1,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00284 flagged=0 time=2.885s\n"
+    "seconds": 3.79,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00284 flagged=0 time=2.631s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_08.stp",
@@ -13396,16 +13396,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.54
+      "seconds": 1.18
      }
     },
     "timings": {
-     "open": 0.47,
-     "recompute": 0.05,
-     "deviation": 5.25,
-     "checks": 5.25,
-     "param_sweep": 1.54,
-     "total": 7.39
+     "open": 0.4,
+     "recompute": 0.04,
+     "deviation": 4.49,
+     "checks": 4.5,
+     "param_sweep": 1.18,
+     "total": 6.16
     },
     "ref": {
      "volume": 123418.21451922893,
@@ -13441,10 +13441,10 @@
    "exit": 0,
    "timeout": false,
    "status": "ok",
-   "reported_deviation": 0.004864143028471996,
+   "reported_deviation": 0.004864143028471182,
    "reported_flagged": 0,
-   "measured_deviation": 0.004864143028471996,
-   "volume_rel_error": 5.496380939067127e-05,
+   "measured_deviation": 0.004864143028471182,
+   "volume_rel_error": 5.49638093908729e-05,
    "sketches_ok": true,
    "n_sketches": 4,
    "dims_missing": [],
@@ -13452,19 +13452,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "50/50",
    "param_failing": [],
-   "convert_s": 7.38,
-   "verify_s": 21.63,
-   "tool_total_s": 6.212,
-   "wall_s": 29.04,
+   "convert_s": 6.24,
+   "verify_s": 18.87,
+   "tool_total_s": 5.16,
+   "wall_s": 25.14,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_09.stp -o .\\tests\\harness\\results\\work\\t7_rand_09.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_09.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_09.stp -o .\\tests\\harness\\results\\work\\t7_rand_09.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_09.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_09.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_09.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_09.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 7.38,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00486 flagged=0 time=6.212s\n"
+    "seconds": 6.24,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00486 flagged=0 time=5.16s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_09.stp",
@@ -13480,25 +13480,25 @@
       "valid": true,
       "n_solids": 1,
       "recompute_errors": [],
-      "stored_vs_recomputed_rel": 0.0,
+      "stored_vs_recomputed_rel": 2.0162731600673014e-16,
       "stored_valid": true,
       "stored_n_solids": 1
      },
      "volume": {
       "ok": true,
       "ref": 144336.74694301325,
-      "out": 144344.6802404603,
-      "rel_error": 5.496380939067127e-05,
+      "out": 144344.68024046032,
+      "rel_error": 5.49638093908729e-05,
       "tol": 0.0007397891583311117
      },
      "deviation": {
       "ok": true,
-      "max": 0.004864143028471996,
+      "max": 0.004864143028471182,
       "tol": 0.01,
       "ref_to_out": {
        "n": 8106,
-       "max": 0.004805108757920457,
-       "mean": 0.001001457555363806,
+       "max": 0.004805108757919632,
+       "mean": 0.0010014575553601958,
        "p99": 0.0037285999513936565,
        "n_above_tol": 0,
        "exact_queries": 3441,
@@ -13515,8 +13515,8 @@
       },
       "out_to_ref": {
        "n": 8106,
-       "max": 0.004864143028471996,
-       "mean": 0.0010581571099758718,
+       "max": 0.004864143028471182,
+       "mean": 0.0010581571099735861,
        "p99": 0.003990400781769814,
        "n_above_tol": 0,
        "exact_queries": 3642,
@@ -13624,20 +13624,20 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 160010.55535061774,
-       "area": 22962.662925140652,
+       "volume": 160010.55535061777,
+       "area": 22962.662925140656,
        "bbox": [
-        -11.907199611999916,
-        -172.58745163300003,
-        47.67999999999998,
-        85.9268003880001,
+        -11.907199611999914,
+        -172.587451633,
+        47.679999999999986,
+        85.92680038800009,
         -109.29745163299998,
         75.543182391
        ],
        "com": [
-        37.637370143704395,
-        -140.84219663754254,
-        61.27420799053913
+        37.63737014370441,
+        -140.84219663754251,
+        61.274207990539146
        ]
       },
       "ok": true
@@ -13677,16 +13677,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 6.38
+      "seconds": 5.44
      }
     },
     "timings": {
-     "open": 0.51,
+     "open": 0.48,
      "recompute": 0.11,
-     "deviation": 13.27,
-     "checks": 13.28,
-     "param_sweep": 6.38,
-     "total": 20.47
+     "deviation": 11.66,
+     "checks": 11.66,
+     "param_sweep": 5.44,
+     "total": 17.86
     },
     "ref": {
      "volume": 144336.74694301325,
@@ -13733,7 +13733,7 @@
    "reported_deviation": 0.004438589261625119,
    "reported_flagged": 0,
    "measured_deviation": 0.004412769164618698,
-   "volume_rel_error": 7.50080117881949e-05,
+   "volume_rel_error": 7.500801178805255e-05,
    "sketches_ok": true,
    "n_sketches": 5,
    "dims_missing": [],
@@ -13741,19 +13741,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "48/48",
    "param_failing": [],
-   "convert_s": 6.54,
-   "verify_s": 17.65,
-   "tool_total_s": 5.274,
-   "wall_s": 24.22,
+   "convert_s": 6.03,
+   "verify_s": 15.18,
+   "tool_total_s": 4.917,
+   "wall_s": 21.24,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_10.stp -o .\\tests\\harness\\results\\work\\t7_rand_10.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_10.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_10.stp -o .\\tests\\harness\\results\\work\\t7_rand_10.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_10.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_10.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_10.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_10.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 6.54,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00444 flagged=0 time=5.274s\n"
+    "seconds": 6.03,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00444 flagged=0 time=4.917s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_10.stp",
@@ -13776,8 +13776,8 @@
      "volume": {
       "ok": true,
       "ref": 102223.14879819179,
-      "out": 102230.81635334187,
-      "rel_error": 7.50080117881949e-05,
+      "out": 102230.81635334186,
+      "rel_error": 7.500801178805255e-05,
       "tol": 0.0008916950902353719
      },
      "deviation": {
@@ -13787,8 +13787,8 @@
       "ref_to_out": {
        "n": 7736,
        "max": 0.00441272415904267,
-       "mean": 0.0009555751105320617,
-       "p99": 0.0041942910000045686,
+       "mean": 0.0009555751105318566,
+       "p99": 0.004194290999990358,
        "n_above_tol": 0,
        "exact_queries": 2685,
        "worst_point": [
@@ -13805,8 +13805,8 @@
       "out_to_ref": {
        "n": 7733,
        "max": 0.004412769164618698,
-       "mean": 0.0010386372244685466,
-       "p99": 0.004193025331059292,
+       "mean": 0.0010386372244683556,
+       "p99": 0.0041930253310450815,
        "n_above_tol": 0,
        "exact_queries": 3161,
        "worst_point": [
@@ -13962,16 +13962,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 5.61
+      "seconds": 4.69
      }
     },
     "timings": {
-     "open": 0.5,
-     "recompute": 0.09,
-     "deviation": 10.16,
-     "checks": 10.17,
-     "param_sweep": 5.61,
-     "total": 16.54
+     "open": 0.53,
+     "recompute": 0.08,
+     "deviation": 8.64,
+     "checks": 8.65,
+     "param_sweep": 4.69,
+     "total": 14.1
     },
     "ref": {
      "volume": 102223.14879819179,
@@ -14026,19 +14026,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "46/46",
    "param_failing": [],
-   "convert_s": 7.37,
-   "verify_s": 14.63,
-   "tool_total_s": 6.163,
-   "wall_s": 22.02,
+   "convert_s": 6.89,
+   "verify_s": 12.3,
+   "tool_total_s": 5.745,
+   "wall_s": 19.22,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_11.stp -o .\\tests\\harness\\results\\work\\t7_rand_11.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_11.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_11.stp -o .\\tests\\harness\\results\\work\\t7_rand_11.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_11.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_11.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_11.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_11.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 7.37,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00575 flagged=0 time=6.163s\n"
+    "seconds": 6.89,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00575 flagged=0 time=5.745s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_11.stp",
@@ -14233,16 +14233,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 5.47
+      "seconds": 4.47
      }
     },
     "timings": {
-     "open": 0.49,
-     "recompute": 0.1,
-     "deviation": 7.26,
-     "checks": 7.26,
-     "param_sweep": 5.47,
-     "total": 13.48
+     "open": 0.44,
+     "recompute": 0.09,
+     "deviation": 6.19,
+     "checks": 6.19,
+     "param_sweep": 4.47,
+     "total": 11.32
     },
     "ref": {
      "volume": 222064.17084730254,
@@ -14297,19 +14297,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "32/32",
    "param_failing": [],
-   "convert_s": 5.64,
-   "verify_s": 13.91,
-   "tool_total_s": 4.489,
-   "wall_s": 19.59,
+   "convert_s": 4.89,
+   "verify_s": 11.29,
+   "tool_total_s": 3.781,
+   "wall_s": 16.21,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_12.stp -o .\\tests\\harness\\results\\work\\t7_rand_12.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_12.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_12.stp -o .\\tests\\harness\\results\\work\\t7_rand_12.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_12.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_12.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_12.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_12.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.64,
-    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00236 flagged=0 time=4.489s\n"
+    "seconds": 4.89,
+    "log_tail": "status=ok features=3 sketches_fc=True max_dev=0.00236 flagged=0 time=3.781s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_12.stp",
@@ -14447,7 +14447,7 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 27030.73400732368,
+       "volume": 27030.734007323685,
        "area": 7912.873735975882,
        "bbox": [
         -178.65620992319998,
@@ -14458,9 +14458,9 @@
         -35.72109329899999
        ],
        "com": [
-        -149.8646651997938,
-        224.76191516149854,
-        -47.08301595934282
+        -149.86466519979376,
+        224.7619151614985,
+        -47.083015959342816
        ]
       },
       "ok": true
@@ -14486,16 +14486,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.92
+      "seconds": 2.44
      }
     },
     "timings": {
-     "open": 0.6,
-     "recompute": 0.07,
-     "deviation": 9.02,
-     "checks": 9.03,
-     "param_sweep": 2.92,
-     "total": 12.75
+     "open": 0.44,
+     "recompute": 0.06,
+     "deviation": 7.21,
+     "checks": 7.22,
+     "param_sweep": 2.44,
+     "total": 10.26
     },
     "ref": {
      "volume": 24971.9614994349,
@@ -14542,19 +14542,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "36/36",
    "param_failing": [],
-   "convert_s": 5.59,
-   "verify_s": 14.71,
-   "tool_total_s": 4.382,
-   "wall_s": 20.32,
+   "convert_s": 4.33,
+   "verify_s": 11.93,
+   "tool_total_s": 3.227,
+   "wall_s": 16.29,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_13.stp -o .\\tests\\harness\\results\\work\\t7_rand_13.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_13.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_13.stp -o .\\tests\\harness\\results\\work\\t7_rand_13.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_13.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_13.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_13.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_13.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 5.59,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00349 flagged=0 time=4.382s\n"
+    "seconds": 4.33,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00349 flagged=0 time=3.227s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_13.stp",
@@ -14746,16 +14746,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 2.01
+      "seconds": 1.67
      }
     },
     "timings": {
-     "open": 0.47,
-     "recompute": 0.04,
-     "deviation": 10.88,
-     "checks": 10.88,
-     "param_sweep": 2.01,
-     "total": 13.49
+     "open": 0.45,
+     "recompute": 0.03,
+     "deviation": 8.59,
+     "checks": 8.59,
+     "param_sweep": 1.67,
+     "total": 10.83
     },
     "ref": {
      "volume": 85057.75847262728,
@@ -14798,19 +14798,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "54/54",
    "param_failing": [],
-   "convert_s": 22.91,
-   "verify_s": 37.15,
-   "tool_total_s": 21.556,
-   "wall_s": 60.1,
+   "convert_s": 18.93,
+   "verify_s": 35.29,
+   "tool_total_s": 17.816,
+   "wall_s": 54.25,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_14.stp -o .\\tests\\harness\\results\\work\\t7_rand_14.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_14.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_14.stp -o .\\tests\\harness\\results\\work\\t7_rand_14.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_14.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_14.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_14.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_14.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 22.91,
-    "log_tail": "status=ok features=11 sketches_fc=True max_dev=0.00755 flagged=0 time=21.556s\n"
+    "seconds": 18.93,
+    "log_tail": "status=ok features=11 sketches_fc=True max_dev=0.00755 flagged=0 time=17.816s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_14.stp",
@@ -15040,16 +15040,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 13.04
+      "seconds": 14.59
      }
     },
     "timings": {
-     "open": 0.6,
-     "recompute": 0.3,
-     "deviation": 21.83,
-     "checks": 21.84,
-     "param_sweep": 13.05,
-     "total": 36.1
+     "open": 0.5,
+     "recompute": 0.24,
+     "deviation": 18.62,
+     "checks": 18.63,
+     "param_sweep": 14.59,
+     "total": 34.29
     },
     "ref": {
      "volume": 124093.99569076377,
@@ -15120,7 +15120,7 @@
    "reported_deviation": 0.0085310254123458,
    "reported_flagged": 0,
    "measured_deviation": 0.005224650752640307,
-   "volume_rel_error": 1.4639577662333568e-05,
+   "volume_rel_error": 1.4639577662151237e-05,
    "sketches_ok": true,
    "n_sketches": 6,
    "dims_missing": [],
@@ -15128,19 +15128,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "68/68",
    "param_failing": [],
-   "convert_s": 10.21,
-   "verify_s": 34.16,
-   "tool_total_s": 8.909,
-   "wall_s": 44.4,
+   "convert_s": 8.5,
+   "verify_s": 27.96,
+   "tool_total_s": 7.246,
+   "wall_s": 36.49,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_15.stp -o .\\tests\\harness\\results\\work\\t7_rand_15.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_15.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_15.stp -o .\\tests\\harness\\results\\work\\t7_rand_15.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_15.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_15.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_15.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_15.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 10.21,
-    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00853 flagged=0 time=8.909s\n"
+    "seconds": 8.5,
+    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00853 flagged=0 time=7.246s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_15.stp",
@@ -15163,8 +15163,8 @@
      "volume": {
       "ok": true,
       "ref": 159622.427778429,
-      "out": 159620.0909735009,
-      "rel_error": 1.4639577662333568e-05,
+      "out": 159620.09097350092,
+      "rel_error": 1.4639577662151237e-05,
       "tol": 0.000968069550041116
      },
      "deviation": {
@@ -15173,8 +15173,8 @@
       "tol": 0.01,
       "ref_to_out": {
        "n": 7658,
-       "max": 0.004822662539330412,
-       "mean": 0.0018074442455320884,
+       "max": 0.004822662539327417,
+       "mean": 0.0018074442455327895,
        "p99": 0.004604689000018425,
        "n_above_tol": 0,
        "exact_queries": 6563,
@@ -15192,7 +15192,7 @@
       "out_to_ref": {
        "n": 11720,
        "max": 0.005224650752640307,
-       "mean": 0.0020614112714099045,
+       "mean": 0.0020614112714103404,
        "p99": 0.004604689000018425,
        "n_above_tol": 0,
        "exact_queries": 10611,
@@ -15325,7 +15325,7 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 171744.82031375964,
+       "volume": 171744.82031375967,
        "area": 33403.17073417967,
        "bbox": [
         -170.04107754200024,
@@ -15336,9 +15336,9 @@
         -35.879165001000004
        ],
        "com": [
-        -106.10529208517553,
-        277.9825763649798,
-        -45.794290348490364
+        -106.10529208517555,
+        277.98257636497965,
+        -45.79429034849036
        ]
       },
       "ok": true
@@ -15376,16 +15376,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 15.05
+      "seconds": 12.33
      }
     },
     "timings": {
-     "open": 0.56,
-     "recompute": 0.2,
-     "deviation": 16.98,
-     "checks": 16.98,
-     "param_sweep": 15.05,
-     "total": 33.1
+     "open": 0.51,
+     "recompute": 0.15,
+     "deviation": 13.71,
+     "checks": 13.71,
+     "param_sweep": 12.34,
+     "total": 26.96
     },
     "ref": {
      "volume": 159622.427778429,
@@ -15444,19 +15444,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "50/50",
    "param_failing": [],
-   "convert_s": 6.15,
-   "verify_s": 20.0,
-   "tool_total_s": 4.904,
-   "wall_s": 26.18,
+   "convert_s": 5.29,
+   "verify_s": 15.97,
+   "tool_total_s": 4.225,
+   "wall_s": 21.29,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_16.stp -o .\\tests\\harness\\results\\work\\t7_rand_16.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_16.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_16.stp -o .\\tests\\harness\\results\\work\\t7_rand_16.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_16.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_16.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_16.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_16.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 6.15,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00268 flagged=0 time=4.904s\n"
+    "seconds": 5.29,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00268 flagged=0 time=4.225s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_16.stp",
@@ -15666,16 +15666,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 6.85
+      "seconds": 5.33
      }
     },
     "timings": {
-     "open": 0.52,
-     "recompute": 0.11,
-     "deviation": 11.24,
-     "checks": 11.24,
-     "param_sweep": 6.85,
-     "total": 18.92
+     "open": 0.47,
+     "recompute": 0.1,
+     "deviation": 8.89,
+     "checks": 8.89,
+     "param_sweep": 5.33,
+     "total": 14.94
     },
     "ref": {
      "volume": 243024.8978727539,
@@ -15730,19 +15730,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "46/46",
    "param_failing": [],
-   "convert_s": 6.81,
-   "verify_s": 20.17,
-   "tool_total_s": 5.659,
-   "wall_s": 27.01,
+   "convert_s": 5.7,
+   "verify_s": 16.32,
+   "tool_total_s": 4.626,
+   "wall_s": 22.06,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_17.stp -o .\\tests\\harness\\results\\work\\t7_rand_17.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_17.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_17.stp -o .\\tests\\harness\\results\\work\\t7_rand_17.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_17.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_17.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_17.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_17.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 6.81,
-    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00208 flagged=0 time=5.659s\n"
+    "seconds": 5.7,
+    "log_tail": "status=ok features=5 sketches_fc=True max_dev=0.00208 flagged=0 time=4.626s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_17.stp",
@@ -15903,7 +15903,7 @@
        "area": 34421.23556189578,
        "bbox": [
         -203.262916601,
-        -177.816367739,
+        -177.81636773900001,
         -53.110000000000014,
         -99.735937375,
         -69.91999999999997,
@@ -15942,16 +15942,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 6.97
+      "seconds": 5.85
      }
     },
     "timings": {
-     "open": 0.53,
-     "recompute": 0.12,
-     "deviation": 11.22,
-     "checks": 11.23,
-     "param_sweep": 6.97,
-     "total": 19.03
+     "open": 0.45,
+     "recompute": 0.1,
+     "deviation": 8.78,
+     "checks": 8.78,
+     "param_sweep": 5.85,
+     "total": 15.37
     },
     "ref": {
      "volume": 268375.0428632141,
@@ -16006,19 +16006,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "66/66",
    "param_failing": [],
-   "convert_s": 9.22,
-   "verify_s": 27.01,
-   "tool_total_s": 8.069,
-   "wall_s": 36.26,
+   "convert_s": 7.89,
+   "verify_s": 23.54,
+   "tool_total_s": 6.808,
+   "wall_s": 31.45,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_18.stp -o .\\tests\\harness\\results\\work\\t7_rand_18.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_18.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_18.stp -o .\\tests\\harness\\results\\work\\t7_rand_18.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_18.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_18.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_18.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_18.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 9.22,
-    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00474 flagged=0 time=8.069s\n"
+    "seconds": 7.89,
+    "log_tail": "status=ok features=6 sketches_fc=True max_dev=0.00474 flagged=0 time=6.808s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_18.stp",
@@ -16052,7 +16052,7 @@
       "ref_to_out": {
        "n": 7876,
        "max": 0.004764213969373423,
-       "mean": 0.0007569816088690117,
+       "mean": 0.0007569816088687397,
        "p99": 0.0036136836450079814,
        "n_above_tol": 0,
        "exact_queries": 2798,
@@ -16070,7 +16070,7 @@
       "out_to_ref": {
        "n": 7876,
        "max": 0.0047641003007712,
-       "mean": 0.0007118896996363604,
+       "mean": 0.0007118896996361235,
        "p99": 0.0036170949156127696,
        "n_above_tol": 0,
        "exact_queries": 2532,
@@ -16196,19 +16196,19 @@
        "valid": true,
        "n_solids": 1,
        "volume": 436404.50136733084,
-       "area": 49873.57755902583,
+       "area": 49873.57755902581,
        "bbox": [
         47.982923448172585,
         149.27092556417492,
         14.335443601999998,
-        224.10457655182745,
+        224.10457655182742,
         252.3800786678251,
         40.851633589
        ],
        "com": [
         136.94530349335497,
-        200.89505757651216,
-        27.392914008615584
+        200.89505757651213,
+        27.39291400861558
        ]
       },
       "ok": true
@@ -16256,16 +16256,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 9.31
+      "seconds": 8.98
      }
     },
     "timings": {
-     "open": 0.58,
-     "recompute": 0.16,
-     "deviation": 15.63,
-     "checks": 15.63,
-     "param_sweep": 9.31,
-     "total": 25.93
+     "open": 0.51,
+     "recompute": 0.12,
+     "deviation": 12.68,
+     "checks": 12.69,
+     "param_sweep": 8.98,
+     "total": 22.53
     },
     "ref": {
      "volume": 394838.03730132023,
@@ -16316,7 +16316,7 @@
    "reported_deviation": 0.003829895997352365,
    "reported_flagged": 0,
    "measured_deviation": 0.0038386235364613096,
-   "volume_rel_error": 8.629743421904881e-05,
+   "volume_rel_error": 8.62974342194256e-05,
    "sketches_ok": true,
    "n_sketches": 2,
    "dims_missing": [],
@@ -16324,19 +16324,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "30/30",
    "param_failing": [],
-   "convert_s": 4.69,
-   "verify_s": 12.49,
-   "tool_total_s": 3.546,
-   "wall_s": 17.21,
+   "convert_s": 4.12,
+   "verify_s": 10.74,
+   "tool_total_s": 3.013,
+   "wall_s": 14.88,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_19.stp -o .\\tests\\harness\\results\\work\\t7_rand_19.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_19.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_rand_19.stp -o .\\tests\\harness\\results\\work\\t7_rand_19.FCStd --report .\\tests\\harness\\results\\work\\t7_rand_19.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_rand_19.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_rand_19.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_rand_19.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 4.69,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00383 flagged=0 time=3.546s\n"
+    "seconds": 4.12,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.00383 flagged=0 time=3.013s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_rand_19.stp",
@@ -16359,8 +16359,8 @@
      "volume": {
       "ok": true,
       "ref": 38620.07274265256,
-      "out": 38616.73992946552,
-      "rel_error": 8.629743421904881e-05,
+      "out": 38616.739929465504,
+      "rel_error": 8.62974342194256e-05,
       "tol": 0.001049189597692873
      },
      "deviation": {
@@ -16370,7 +16370,7 @@
       "ref_to_out": {
        "n": 7054,
        "max": 0.0038386235364613096,
-       "mean": 0.0011634556730815038,
+       "mean": 0.0011634556730855026,
        "p99": 0.0029298550000005363,
        "n_above_tol": 0,
        "exact_queries": 5318,
@@ -16388,7 +16388,7 @@
       "out_to_ref": {
        "n": 7054,
        "max": 0.0029298550000005363,
-       "mean": 0.0010866051518120053,
+       "mean": 0.001086605151816347,
        "p99": 0.0029298550000005363,
        "n_above_tol": 0,
        "exact_queries": 5310,
@@ -16468,7 +16468,7 @@
       "after": {
        "valid": true,
        "n_solids": 1,
-       "volume": 42509.45840639427,
+       "volume": 42509.45840639426,
        "area": 8810.508542224557,
        "bbox": [
         -5.289999999794223,
@@ -16479,9 +16479,9 @@
         -3.9351779779999987
        ],
        "com": [
-        33.5830456878511,
-        124.675337182146,
-        -12.118781098989333
+        33.58304568785111,
+        124.67533718214602,
+        -12.118781098989334
        ]
       },
       "ok": true
@@ -16513,16 +16513,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 1.12
+      "seconds": 1.18
      }
     },
     "timings": {
-     "open": 0.47,
+     "open": 0.42,
      "recompute": 0.03,
-     "deviation": 9.71,
-     "checks": 9.71,
-     "param_sweep": 1.12,
-     "total": 11.41
+     "deviation": 8.07,
+     "checks": 8.08,
+     "param_sweep": 1.18,
+     "total": 9.77
     },
     "ref": {
      "volume": 38620.07274265256,
@@ -16565,19 +16565,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "14/14",
    "param_failing": [],
-   "convert_s": 3.56,
-   "verify_s": 2.11,
-   "tool_total_s": 2.402,
-   "wall_s": 5.69,
+   "convert_s": 3.12,
+   "verify_s": 1.82,
+   "tool_total_s": 2.031,
+   "wall_s": 4.96,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_tiny_0p5mm.stp -o .\\tests\\harness\\results\\work\\t7_tiny_0p5mm.FCStd --report .\\tests\\harness\\results\\work\\t7_tiny_0p5mm.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_tiny_0p5mm.stp -o .\\tests\\harness\\results\\work\\t7_tiny_0p5mm.FCStd --report .\\tests\\harness\\results\\work\\t7_tiny_0p5mm.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_tiny_0p5mm.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_tiny_0p5mm.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_tiny_0p5mm.convert.log",
     "exit": 0,
     "timeout": false,
-    "seconds": 3.56,
-    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.402s\n"
+    "seconds": 3.12,
+    "log_tail": "status=ok features=2 sketches_fc=True max_dev=0.0 flagged=0 time=2.031s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_tiny_0p5mm.stp",
@@ -16730,16 +16730,16 @@
       ],
       "reloads": 0,
       "truncated": false,
-      "seconds": 0.31
+      "seconds": 0.25
      }
     },
     "timings": {
-     "open": 0.44,
-     "recompute": 0.02,
-     "deviation": 0.24,
-     "checks": 0.24,
-     "param_sweep": 0.31,
-     "total": 1.04
+     "open": 0.38,
+     "recompute": 0.01,
+     "deviation": 0.18,
+     "checks": 0.18,
+     "param_sweep": 0.25,
+     "total": 0.85
     },
     "ref": {
      "volume": 0.03842920367320511,
@@ -16785,19 +16785,19 @@
    "param_robust_ratio": 1.0,
    "param_robust": "6/6",
    "param_failing": [],
-   "convert_s": 3.73,
-   "verify_s": 7.31,
-   "tool_total_s": 2.569,
-   "wall_s": 11.07,
+   "convert_s": 3.36,
+   "verify_s": 6.57,
+   "tool_total_s": 2.307,
+   "wall_s": 9.95,
    "convert": {
-    "cmd": "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_two_disjoint.stp -o .\\tests\\harness\\results\\work\\t7_two_disjoint.FCStd --report .\\tests\\harness\\results\\work\\t7_two_disjoint.report.json --tolerance 0.01 --snap 0.01",
+    "cmd": "C:\\Users\\nic\\step2fcstd-venv\\Scripts\\python.exe -m step2fcstd .\\tests\\corpus\\step/t7_two_disjoint.stp -o .\\tests\\harness\\results\\work\\t7_two_disjoint.FCStd --report .\\tests\\harness\\results\\work\\t7_two_disjoint.report.json --tolerance 0.01 --snap 0.01",
     "fcstd": ".\\tests\\harness\\results\\work\\t7_two_disjoint.FCStd",
     "report_path": ".\\tests\\harness\\results\\work\\t7_two_disjoint.report.json",
     "log": ".\\tests\\harness\\results\\work\\t7_two_disjoint.convert.log",
     "exit": 2,
     "timeout": false,
-    "seconds": 3.73,
-    "log_tail": "status=partial features=1 sketches_fc=True max_dev=40.0 flagged=1 time=2.569s\n"
+    "seconds": 3.36,
+    "log_tail": "status=partial features=1 sketches_fc=True max_dev=40.0 flagged=1 time=2.307s\n"
    },
    "verify": {
     "step": ".\\tests\\corpus\\step/t7_two_disjoint.stp",
@@ -17027,12 +17027,12 @@
      }
     },
     "timings": {
-     "open": 0.47,
-     "recompute": 0.01,
-     "deviation": 5.61,
-     "checks": 5.61,
+     "open": 0.4,
+     "recompute": 0.0,
+     "deviation": 5.06,
+     "checks": 5.06,
      "param_sweep": 0.06,
-     "total": 6.15
+     "total": 5.55
     },
     "ref": {
      "volume": 16000.0,

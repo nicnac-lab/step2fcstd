@@ -1,11 +1,11 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/29_cable_clip.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/29_cable_clip.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\29_cable_clip.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\29_cable_clip.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
-  "volume_ref": 1961.4440786340356,
+  "volume_ref": 1961.4440786340358,
   "volume_out": 1961.4440786876871,
-  "volume_rel_error": 2.7353085305546545e-11,
+  "volume_rel_error": 2.735296938397737e-11,
   "max_deviation_mm": 2.123982767462139e-09,
   "all_sketches_fully_constrained": true,
   "sketches": [
@@ -57,11 +57,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.018,
-    "recognise": 0.452,
-    "build": 0.449,
-    "verify": 1.801,
-    "total": 2.775
+    "load": 0.023,
+    "recognise": 0.358,
+    "build": 0.676,
+    "verify": 2.236,
+    "total": 3.686
   },
   "warnings": [],
   "primary_axis": "Y",

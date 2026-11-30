@@ -1281,11 +1281,11 @@
  "category": "geometry",
  "one_line": "geometry: file/body: 1 objects in error state; Body has 3 solids",
  "stage_times_s": {
-  "file": 0.3,
-  "geometry": 37.1,
-  "constraints": 0.3,
-  "dims": 0.3,
-  "robust": 6.4
+  "file": 1.1,
+  "geometry": 72.5,
+  "constraints": 1.1,
+  "dims": 1.2,
+  "robust": 10.0
  },
  "stage_failures": {},
  "raw": {
@@ -1354,7 +1354,7 @@
     "Body has 3 solids"
    ],
    "ok": false,
-   "_time_s": 0.3
+   "_time_s": 1.1
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -1478,8 +1478,8 @@
      "side": "out_not_in_ref"
     }
    ],
-   "sample_time_s": 36.8,
-   "_time_s": 37.1
+   "sample_time_s": 71.3,
+   "_time_s": 72.5
   },
   "constraints": {
    "sketches": [
@@ -1529,7 +1529,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.3
+   "_time_s": 1.1
   },
   "dims": {
    "has_dims": true,
@@ -1645,7 +1645,7 @@
     "pocket[1]=10 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.3
+   "_time_s": 1.2
   },
   "robust": {
    "skipped_aliases": [
@@ -2870,18 +2870,18 @@
     "Pocket4OffY",
     "Pocket4Width"
    ],
-   "_time_s": 6.4
+   "_time_s": 10.0
   }
  },
  "name": "38_tilted_part",
- "checker_wall_s": 44.4,
+ "checker_wall_s": 86.1,
  "tool_run": {
   "name": "38_tilted_part",
   "band": "D",
   "exit": 2,
   "timeout": false,
   "crash": "",
-  "wall_s": 42.6,
+  "wall_s": 31.8,
   "report_status": "partial"
  }
 }

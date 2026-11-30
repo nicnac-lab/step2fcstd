@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/23_u_bracket.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/23_u_bracket.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\23_u_bracket.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\23_u_bracket.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 13568.893692468486,
   "volume_out": 13568.893692468522,
@@ -92,11 +92,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.027,
-    "recognise": 0.813,
-    "build": 0.669,
-    "verify": 2.689,
-    "total": 4.279
+    "load": 0.023,
+    "recognise": 0.477,
+    "build": 0.749,
+    "verify": 2.387,
+    "total": 4.002
   },
   "warnings": [],
   "primary_axis": "Y",

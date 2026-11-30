@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/18_shelf_peg.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/18_shelf_peg.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\18_shelf_peg.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\18_shelf_peg.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 1301.666556137348,
   "volume_out": 1301.6665561373738,
@@ -26,50 +26,50 @@
     }
   ],
   "dims": {
-    "Revolution1Radius1": 7.0,
-    "Revolution1Radius2": 3.0,
-    "Revolution1Shoulder1": 3.0,
-    "Revolution1Shoulder2": 33.0,
+    "Revolution1Dia1": 14.0,
+    "Revolution1Dia2": 6.0,
+    "Revolution1Section1": 3.0,
+    "Revolution1Section2": 30.0,
     "Revolution1Chamfer1": 1.0
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.007,
-    "recognise": 0.466,
-    "build": 0.109,
-    "verify": 0.703,
-    "total": 1.337
+    "load": 0.006,
+    "recognise": 0.361,
+    "build": 0.42,
+    "verify": 1.049,
+    "total": 2.139
   },
   "warnings": [],
   "primary_axis": "RZ",
   "dims_table": [
     {
-      "alias": "Revolution1Radius1",
-      "value": 7.0,
+      "alias": "Revolution1Dia1",
+      "value": 14.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "turned diameter (twice the distance from the axis)"
     },
     {
-      "alias": "Revolution1Radius2",
+      "alias": "Revolution1Dia2",
+      "value": 6.0,
+      "unit": "mm",
+      "formula": null,
+      "description": "turned diameter (twice the distance from the axis)"
+    },
+    {
+      "alias": "Revolution1Section1",
       "value": 3.0,
       "unit": "mm",
       "formula": null,
-      "description": "turned radius (distance from axis)"
+      "description": "axial length of a section (shoulder to shoulder)"
     },
     {
-      "alias": "Revolution1Shoulder1",
-      "value": 3.0,
+      "alias": "Revolution1Section2",
+      "value": 30.0,
       "unit": "mm",
       "formula": null,
-      "description": "axial position of a shoulder"
-    },
-    {
-      "alias": "Revolution1Shoulder2",
-      "value": 33.0,
-      "unit": "mm",
-      "formula": null,
-      "description": "axial position of a shoulder"
+      "description": "axial length of a section (shoulder to shoulder)"
     },
     {
       "alias": "Revolution1Chamfer1",
@@ -120,8 +120,8 @@
         "dev": 0.0,
         "surface": "Plane",
         "at": [
-          -1.96,
-          0.396,
+          -1.911,
+          0.59,
           33.0
         ],
         "in_flagged_region": false

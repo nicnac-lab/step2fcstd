@@ -65,11 +65,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['block[0]=30']",
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 28.6,
-  "constraints": 1.1,
-  "dims": 0.8,
-  "robust": 3.8
+  "file": 1.1,
+  "geometry": 35.5,
+  "constraints": 1.2,
+  "dims": 1.3,
+  "robust": 1.9
  },
  "stage_failures": {},
  "raw": {
@@ -115,7 +115,7 @@
      "type": "PartDesign::Pad",
      "volume": 12942.477796076939,
      "delta_volume": 942.4777960769388,
-     "addsub_volume": 942.4777960769378
+     "addsub_volume": 942.4777960769379
     }
    ],
    "zero_effect_features": [],
@@ -124,7 +124,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 1.1
   },
   "geometry": {
    "ref_n_solids": 3,
@@ -159,8 +159,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 26.6,
-   "_time_s": 28.6
+   "sample_time_s": 34.3,
+   "_time_s": 35.5
   },
   "constraints": {
    "sketches": [
@@ -229,7 +229,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 1.2
   },
   "dims": {
    "has_dims": true,
@@ -257,7 +257,7 @@
     "block[0]=30 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.8
+   "_time_s": 1.3
   },
   "robust": {
    "skipped_aliases": [
@@ -273,18 +273,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 3.8
+   "_time_s": 1.9
   }
  },
  "name": "43_compound_touching",
- "checker_wall_s": 34.8,
+ "checker_wall_s": 41.4,
  "tool_run": {
   "name": "43_compound_touching",
   "band": "E",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.4,
+  "wall_s": 3.2,
   "report_status": "ok"
  }
 }

@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/48_bspline_extrude.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/48_bspline_extrude.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\48_bspline_extrude.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\48_bspline_extrude.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 35979.31310137199,
   "volume_out": 40468.206394064444,
@@ -127,12 +127,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.038,
-    "recognise": 14.185,
-    "build": 1.323,
-    "verify": 6.644,
-    "total": 32.379,
-    "approximate": 10.007
+    "load": 0.028,
+    "recognise": 5.505,
+    "build": 0.725,
+    "verify": 2.859,
+    "total": 15.181,
+    "approximate": 5.661
   },
   "warnings": [],
   "primary_axis": "X",

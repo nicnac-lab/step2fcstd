@@ -68,11 +68,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['bore_d=8']",
  "stage_times_s": {
-  "file": 0.6,
-  "geometry": 122.9,
-  "constraints": 1.1,
-  "dims": 1.0,
-  "robust": 13.7
+  "file": 1.6,
+  "geometry": 106.1,
+  "constraints": 1.7,
+  "dims": 1.5,
+  "robust": 16.6
  },
  "stage_failures": {},
  "raw": {
@@ -129,7 +129,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.6
+   "_time_s": 1.6
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -163,8 +163,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 122.4,
-   "_time_s": 122.9
+   "sample_time_s": 104.6,
+   "_time_s": 106.1
   },
   "constraints": {
    "sketches": [
@@ -233,7 +233,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 1.1
+   "_time_s": 1.7
   },
   "dims": {
    "has_dims": true,
@@ -287,7 +287,7 @@
     "bore_d=8 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 1.0
+   "_time_s": 1.5
   },
   "robust": {
    "skipped_aliases": [
@@ -307,18 +307,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 13.7
+   "_time_s": 16.6
   }
  },
  "name": "34_gear_polygon",
- "checker_wall_s": 139.4,
+ "checker_wall_s": 127.9,
  "tool_run": {
   "name": "34_gear_polygon",
   "band": "D",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 13.3,
+  "wall_s": 9.0,
   "report_status": "ok"
  }
 }

@@ -1,11 +1,11 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/33_knob_flats.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/33_knob_flats.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\33_knob_flats.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\33_knob_flats.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
-  "volume_ref": 19746.625174676654,
+  "volume_ref": 19746.625174676647,
   "volume_out": 20803.207796206207,
-  "volume_rel_error": 0.053506997382242766,
+  "volume_rel_error": 0.053506997382243154,
   "max_deviation_mm": 2.429774215794446,
   "all_sketches_fully_constrained": true,
   "sketches": [
@@ -250,12 +250,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.062,
-    "recognise": 8.952,
-    "build": 3.253,
-    "verify": 7.901,
-    "total": 67.2,
-    "approximate": 46.813
+    "load": 0.036,
+    "recognise": 5.016,
+    "build": 1.304,
+    "verify": 5.931,
+    "total": 38.041,
+    "approximate": 25.325
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -364,7 +364,7 @@
   "verification": {
     "max_deviation_unflagged_mm": 4.983250523238075e-10,
     "ref_faces_over_tol": 11,
-    "ref_faces_over_tol_area": 924.2166274310179,
+    "ref_faces_over_tol_area": 924.216627431017,
     "worst": [
       {
         "dev": 2.42977,

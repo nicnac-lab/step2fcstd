@@ -6,9 +6,9 @@
   "file_problems": [],
   "vol_rel_err": 7.237528875152537e-16,
   "bbox_diff": 5.7312795178270144e-15,
-  "max_dev": 9.641970809790896e-15,
-  "dev_ref_to_out": 9.641970809790896e-15,
-  "dev_out_to_ref": 9.503052289860783e-15,
+  "max_dev": 9.444076773118198e-15,
+  "dev_ref_to_out": 9.444076773118198e-15,
+  "dev_out_to_ref": 9.272854936269104e-15,
   "deviating_regions": [],
   "sketches_all_healthy": true,
   "n_sketches": 1,
@@ -21,11 +21,7 @@
   "hardcoded_features": [],
   "expr_unknown_alias": [],
   "has_dims": true,
-  "truth_missing": [
-   "d1=20",
-   "d2=12",
-   "bore=4"
-  ],
+  "truth_missing": [],
   "n_truth_dims": 5,
   "robust_ratio": 1.0,
   "robust_failing": [],
@@ -52,26 +48,21 @@
   "unflagged_deviating_regions": [],
   "reported_vs_measured_dev": [
    8.881784197001252e-15,
-   9.641970809790896e-15
+   9.444076773118198e-15
   ],
   "honest": true
  },
  "truth_partial_ok": false,
- "grade": "FAIL",
- "fail_reasons": [
-  {
-   "category": "dims",
-   "reason": "truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']"
-  }
- ],
- "category": "dims",
- "one_line": "dims: truth dims missing from Dims: ['d1=20', 'd2=12', 'bore=4']",
+ "grade": "PASS",
+ "fail_reasons": [],
+ "category": null,
+ "one_line": null,
  "stage_times_s": {
-  "file": 0.5,
-  "geometry": 23.4,
-  "constraints": 0.5,
-  "dims": 0.6,
-  "robust": 1.2
+  "file": 1.4,
+  "geometry": 23.2,
+  "constraints": 1.2,
+  "dims": 1.2,
+  "robust": 1.8
  },
  "stage_failures": {},
  "raw": {
@@ -119,7 +110,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.5
+   "_time_s": 1.4
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -147,14 +138,14 @@
     17956,
     17972
    ],
-   "dev_ref_to_out": 9.641970809790896e-15,
-   "dev_out_to_ref": 9.503052289860783e-15,
-   "max_dev": 9.641970809790896e-15,
+   "dev_ref_to_out": 9.444076773118198e-15,
+   "dev_out_to_ref": 9.272854936269104e-15,
+   "max_dev": 9.444076773118198e-15,
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 22.8,
-   "_time_s": 23.4
+   "sample_time_s": 21.9,
+   "_time_s": 23.2
   },
   "constraints": {
    "sketches": [
@@ -201,37 +192,25 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.5
+   "_time_s": 1.2
   },
   "dims": {
    "has_dims": true,
    "n_truth_dims": 5,
    "n_aliases": 5,
    "dims_values": {
-    "Revolution1Radius1": 10.0,
-    "Revolution1Radius2": 6.0,
-    "Revolution1Radius3": 2.0,
-    "Revolution1Shoulder1": 5.0,
-    "Revolution1Shoulder2": 15.0
+    "Revolution1Dia1": 20.0,
+    "Revolution1Dia2": 12.0,
+    "Revolution1Dia3": 4.0,
+    "Revolution1Section1": 5.0,
+    "Revolution1Section2": 10.0
    },
    "n_required": 5,
-   "missing": [
-    "d1=20",
-    "d2=12",
-    "bore=4"
-   ],
-   "missing_all_design_dims": [
-    "d1=20",
-    "d2=12",
-    "bore=4"
-   ],
-   "soft_half_double": [
-    "d1=20 (only as half/double)",
-    "d2=12 (only as half/double)",
-    "bore=4 (only as half/double)"
-   ],
-   "truth_dims_all_present": false,
-   "_time_s": 0.6
+   "missing": [],
+   "missing_all_design_dims": [],
+   "soft_half_double": [],
+   "truth_dims_all_present": true,
+   "_time_s": 1.2
   },
   "robust": {
    "skipped_aliases": [],
@@ -244,18 +223,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 1.2
+   "_time_s": 1.8
   }
  },
  "name": "19_spacer_stepped",
- "checker_wall_s": 26.3,
+ "checker_wall_s": 29.3,
  "tool_run": {
   "name": "19_spacer_stepped",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.0,
+  "wall_s": 3.8,
   "report_status": "ok"
  }
 }

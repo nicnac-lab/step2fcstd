@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/46_tangent_stadium.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/46_tangent_stadium.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\46_tangent_stadium.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\46_tangent_stadium.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 5529.748908573631,
   "volume_out": 5529.748908573617,
@@ -87,11 +87,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.018,
-    "recognise": 2.807,
-    "build": 1.71,
-    "verify": 3.482,
-    "total": 8.078
+    "load": 0.02,
+    "recognise": 0.773,
+    "build": 0.753,
+    "verify": 2.388,
+    "total": 4.28
   },
   "warnings": [],
   "primary_axis": "Z",

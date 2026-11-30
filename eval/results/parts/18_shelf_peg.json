@@ -21,11 +21,7 @@
   "hardcoded_features": [],
   "expr_unknown_alias": [],
   "has_dims": true,
-  "truth_missing": [
-   "flange_d=14",
-   "pin_d=6",
-   "pin_len=30"
-  ],
+  "truth_missing": [],
   "n_truth_dims": 5,
   "robust_ratio": 1.0,
   "robust_failing": [],
@@ -57,21 +53,16 @@
   "honest": true
  },
  "truth_partial_ok": false,
- "grade": "FAIL",
- "fail_reasons": [
-  {
-   "category": "dims",
-   "reason": "truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30']"
-  }
- ],
- "category": "dims",
- "one_line": "dims: truth dims missing from Dims: ['flange_d=14', 'pin_d=6', 'pin_len=30']",
+ "grade": "PASS",
+ "fail_reasons": [],
+ "category": null,
+ "one_line": null,
  "stage_times_s": {
-  "file": 0.4,
-  "geometry": 11.6,
-  "constraints": 0.6,
-  "dims": 0.4,
-  "robust": 1.6
+  "file": 1.4,
+  "geometry": 14.5,
+  "constraints": 1.3,
+  "dims": 1.4,
+  "robust": 2.1
  },
  "stage_failures": {},
  "raw": {
@@ -119,7 +110,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.4
+   "_time_s": 1.4
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -153,8 +144,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 11.1,
-   "_time_s": 11.6
+   "sample_time_s": 13.0,
+   "_time_s": 14.5
   },
   "constraints": {
    "sketches": [
@@ -201,36 +192,25 @@
    "feature_expr_share": null,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.6
+   "_time_s": 1.3
   },
   "dims": {
    "has_dims": true,
    "n_truth_dims": 5,
    "n_aliases": 5,
    "dims_values": {
-    "Revolution1Radius1": 7.0,
-    "Revolution1Radius2": 3.0,
-    "Revolution1Shoulder1": 3.0,
-    "Revolution1Shoulder2": 33.0,
+    "Revolution1Dia1": 14.0,
+    "Revolution1Dia2": 6.0,
+    "Revolution1Section1": 3.0,
+    "Revolution1Section2": 30.0,
     "Revolution1Chamfer1": 1.0
    },
    "n_required": 5,
-   "missing": [
-    "flange_d=14",
-    "pin_d=6",
-    "pin_len=30"
-   ],
-   "missing_all_design_dims": [
-    "flange_d=14",
-    "pin_d=6",
-    "pin_len=30"
-   ],
-   "soft_half_double": [
-    "flange_d=14 (only as half/double)",
-    "pin_d=6 (only as half/double)"
-   ],
-   "truth_dims_all_present": false,
-   "_time_s": 0.4
+   "missing": [],
+   "missing_all_design_dims": [],
+   "soft_half_double": [],
+   "truth_dims_all_present": true,
+   "_time_s": 1.4
   },
   "robust": {
    "skipped_aliases": [],
@@ -243,18 +223,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 1.6
+   "_time_s": 2.1
   }
  },
  "name": "18_shelf_peg",
- "checker_wall_s": 14.8,
+ "checker_wall_s": 21.0,
  "tool_run": {
   "name": "18_shelf_peg",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 1.6,
+  "wall_s": 3.5,
   "report_status": "ok"
  }
 }

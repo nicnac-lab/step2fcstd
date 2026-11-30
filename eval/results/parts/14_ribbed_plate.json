@@ -65,11 +65,11 @@
  "category": "dims",
  "one_line": "dims: truth dims missing from Dims: ['rib_pitch=15']",
  "stage_times_s": {
-  "file": 0.7,
-  "geometry": 42.9,
-  "constraints": 0.6,
-  "dims": 0.8,
-  "robust": 2.8
+  "file": 1.5,
+  "geometry": 38.6,
+  "constraints": 1.3,
+  "dims": 1.4,
+  "robust": 3.6
  },
  "stage_failures": {},
  "raw": {
@@ -117,7 +117,7 @@
    "tip_is_last": true,
    "problems": [],
    "ok": true,
-   "_time_s": 0.7
+   "_time_s": 1.5
   },
   "geometry": {
    "ref_n_solids": 1,
@@ -151,8 +151,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 42.2,
-   "_time_s": 42.9
+   "sample_time_s": 37.4,
+   "_time_s": 38.6
   },
   "constraints": {
    "sketches": [
@@ -198,7 +198,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.6
+   "_time_s": 1.3
   },
   "dims": {
    "has_dims": true,
@@ -230,7 +230,7 @@
    ],
    "soft_half_double": [],
    "truth_dims_all_present": false,
-   "_time_s": 0.8
+   "_time_s": 1.4
   },
   "robust": {
    "skipped_aliases": [],
@@ -243,18 +243,18 @@
    "failing": [],
    "inert_aliases": [],
    "dead_aliases": [],
-   "_time_s": 2.8
+   "_time_s": 3.6
   }
  },
  "name": "14_ribbed_plate",
- "checker_wall_s": 47.9,
+ "checker_wall_s": 46.8,
  "tool_run": {
   "name": "14_ribbed_plate",
   "band": "B",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 2.1,
+  "wall_s": 3.6,
   "report_status": "ok"
  }
 }

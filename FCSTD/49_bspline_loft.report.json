@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/49_bspline_loft.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/49_bspline_loft.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\49_bspline_loft.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\49_bspline_loft.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 31190.737324179416,
   "volume_out": 42008.28653600001,
@@ -66,12 +66,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.026,
-    "recognise": 3.092,
-    "build": 0.555,
-    "verify": 2.079,
-    "total": 9.902,
-    "approximate": 4.097
+    "load": 0.016,
+    "recognise": 1.342,
+    "build": 0.565,
+    "verify": 2.639,
+    "total": 9.092,
+    "approximate": 4.153
   },
   "warnings": [],
   "primary_axis": "Z",

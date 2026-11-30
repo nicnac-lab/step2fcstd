@@ -69,10 +69,10 @@
  "one_line": "dims: truth dims missing from Dims: ['knuckle_d=8']",
  "stage_times_s": {
   "file": 1.6,
-  "geometry": 93.4,
-  "constraints": 0.7,
-  "dims": 0.8,
-  "robust": 8.9
+  "geometry": 60.5,
+  "constraints": 1.4,
+  "dims": 1.4,
+  "robust": 6.6
  },
  "stage_failures": {},
  "raw": {
@@ -177,8 +177,8 @@
    "regions_ref_missing_in_out": [],
    "regions_out_extra_vs_ref": [],
    "regions": [],
-   "sample_time_s": 92.4,
-   "_time_s": 93.4
+   "sample_time_s": 59.0,
+   "_time_s": 60.5
   },
   "constraints": {
    "sketches": [
@@ -293,7 +293,7 @@
    "feature_expr_share": 1.0,
    "hardcoded_feature_dims": [],
    "total_expr_share": 1.0,
-   "_time_s": 0.7
+   "_time_s": 1.4
   },
   "dims": {
    "has_dims": true,
@@ -334,7 +334,7 @@
     "knuckle_d=8 (only as half/double)"
    ],
    "truth_dims_all_present": false,
-   "_time_s": 0.8
+   "_time_s": 1.4
   },
   "robust": {
    "skipped_aliases": [
@@ -358,18 +358,18 @@
    "dead_aliases": [
     "Overcut"
    ],
-   "_time_s": 8.9
+   "_time_s": 6.6
   }
  },
  "name": "25_hinge_leaf",
- "checker_wall_s": 105.7,
+ "checker_wall_s": 71.8,
  "tool_run": {
   "name": "25_hinge_leaf",
   "band": "C",
   "exit": 0,
   "timeout": false,
   "crash": "",
-  "wall_s": 4.3,
+  "wall_s": 5.0,
   "report_status": "ok"
  }
 }

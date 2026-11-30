@@ -1,12 +1,12 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/17_fillet_top_block.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/17_fillet_top_block.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\17_fillet_top_block.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\17_fillet_top_block.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 29189.527813610253,
-  "volume_out": 29189.5278235117,
-  "volume_rel_error": 3.3921230123078154e-10,
-  "max_deviation_mm": 4.761738139868363e-13,
+  "volume_out": 29189.52782351115,
+  "volume_rel_error": 3.3919348164577906e-10,
+  "max_deviation_mm": 4.736623119368712e-13,
   "all_sketches_fully_constrained": true,
   "sketches": [
     {
@@ -40,11 +40,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.011,
-    "recognise": 0.063,
-    "build": 0.234,
-    "verify": 0.931,
-    "total": 1.299
+    "load": 0.013,
+    "recognise": 0.057,
+    "build": 0.446,
+    "verify": 1.322,
+    "total": 2.169
   },
   "warnings": [],
   "primary_axis": "Z",
@@ -89,7 +89,7 @@
   ],
   "unsupported_input_faces": 0,
   "verification": {
-    "max_deviation_unflagged_mm": 4.761738139868363e-13,
+    "max_deviation_unflagged_mm": 4.736623119368712e-13,
     "ref_faces_over_tol": 0,
     "ref_faces_over_tol_area": 0,
     "worst": [
@@ -98,17 +98,7 @@
         "surface": "Cylinder",
         "at": [
           0.004,
-          29.996,
-          15.196
-        ],
-        "in_flagged_region": false
-      },
-      {
-        "dev": 0.0,
-        "surface": "Cylinder",
-        "at": [
-          49.996,
-          29.996,
+          0.004,
           15.196
         ],
         "in_flagged_region": false
@@ -130,6 +120,16 @@
           49.994,
           29.994,
           15.254
+        ],
+        "in_flagged_region": false
+      },
+      {
+        "dev": 0.0,
+        "surface": "Cylinder",
+        "at": [
+          49.996,
+          29.996,
+          15.196
         ],
         "in_flagged_region": false
       },

@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/42_countersink_plate.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/42_countersink_plate.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\42_countersink_plate.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\42_countersink_plate.FCStd",
+  "freecad_version": "1.1.4",
   "status": "partial",
   "volume_ref": 13827.444738883352,
   "volume_out": 14018.296492588841,
@@ -116,12 +116,12 @@
     }
   ],
   "timings_s": {
-    "load": 0.033,
-    "recognise": 5.009,
-    "build": 0.722,
-    "verify": 7.301,
-    "total": 33.713,
-    "approximate": 20.522
+    "load": 0.018,
+    "recognise": 1.649,
+    "build": 0.531,
+    "verify": 3.084,
+    "total": 20.713,
+    "approximate": 15.063
   },
   "warnings": [],
   "primary_axis": "Z",

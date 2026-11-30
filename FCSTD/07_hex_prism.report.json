@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/07_hex_prism.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/07_hex_prism.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\07_hex_prism.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\07_hex_prism.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 4156.921938164898,
   "volume_out": 4156.92193824,
@@ -33,11 +33,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.008,
-    "recognise": 0.072,
-    "build": 0.124,
-    "verify": 0.66,
-    "total": 0.922
+    "load": 0.007,
+    "recognise": 0.046,
+    "build": 0.377,
+    "verify": 0.851,
+    "total": 1.585
   },
   "warnings": [],
   "primary_axis": "Z",
