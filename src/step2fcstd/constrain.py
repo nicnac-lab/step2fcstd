@@ -479,7 +479,11 @@ class SketchBuilder:
                 continue
             n += 1
             cname = "DistanceY" if k == 1 else "DistanceX"
-            self.add_dim(C(cname, ROOT, 1, g, 1, r), f"{p}Radius{n}", r, "turned radius (distance from axis)")
+            # turned parts are drawn and measured by diameter: the Dims cell holds the diameter
+            # and the half-profile constraint takes half of it
+            self.add_dim(C(cname, ROOT, 1, g, 1, r), f"{p}Dia{n}", 2 * abs(r),
+                         "turned diameter (twice the distance from the axis)",
+                         tmpl="Dims.{alias} / 2" if r > 0 else "-Dims.{alias} / 2")
         # axial positions of the shoulders (lines perpendicular to the axis)
         perp = [(s, g) for s, g in lines if abs(s.p1[1 - k] - s.p0[1 - k]) <= 1e-7 * max(1.0, s.length())]
         perp.sort(key=lambda t: t[0].p0[1 - k])
@@ -494,6 +498,9 @@ class SketchBuilder:
                     return abs(s2.p0[k])
             return None
         xs = [t[0].p0[1 - k] for t in perp]
+        prev = None     # (geo, x) of the last shoulder whose axial position is fixed
+        last = None     # (geo, x, named index, prev before it) of the last section dimension
+        ng = 0
         for idx, (s, g) in enumerate(perp):
             if self.dof == 0:
                 return
@@ -507,14 +514,39 @@ class SketchBuilder:
                     s0, g0 = perp[idx - 1]
                     w = x - xs[idx - 1]
                     if self.add_dim(C(cname, g0, 1, g, 1, w), f"{p}GrooveWidth", w, "groove width") is not None:
+                        if last is not None and last[0] == g0 and last[3] is not None:
+                            # the groove's near wall was sized as a section from the shoulder
+                            # before it: it is the groove's offset in that section, and the
+                            # section itself runs on past the groove to the next shoulder
+                            nk, before = last[2], last[3]
+                            i0, _, v0, u0, _, t0 = self.named[nk]
+                            ng += 1
+                            self.named[nk] = (i0, f"{p}Groove{'' if ng == 1 else ng}Offset", v0, u0,
+                                              "groove position from the shoulder before it", t0)
+                            n -= 1
+                            prev = before
+                        last = None
                         continue
             if abs(x) < 1e-9:
-                self.try_add(C("PointOnObject", g, 1, axis_id))
+                if self.try_add(C("PointOnObject", g, 1, axis_id)) is not None:
+                    prev = (g, x)
+                last = None
                 continue
             n += 1
-            if self.add_dim(C(cname, ROOT, 1, g, 1, x), f"{p}Shoulder{n}", x,
-                            "axial position of a shoulder") is None:
+            if prev is None:
+                ok = self.add_dim(C(cname, ROOT, 1, g, 1, x), f"{p}Shoulder{n}", x,
+                                  "axial position of the first shoulder")
+            else:
+                # each section is sized by its own length, the way a turned part is drawn: an
+                # edit of one section moves the later ones instead of changing their lengths
+                ok = self.add_dim(C(cname, prev[0], 1, g, 1, x - prev[1]), f"{p}Section{n}", x - prev[1],
+                                  "axial length of a section (shoulder to shoulder)")
+            if ok is None:
                 n -= 1
+                last = None
+            else:
+                last = (g, x, len(self.named) - 1, prev)
+                prev = (g, x)
         # chamfers / tapers: their axial leg
         n = 0
         for s, g in lines:

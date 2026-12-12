@@ -224,7 +224,9 @@ def test_turned_part_revolution():
     check_ok(rep, code, 1)
     assert rep["features"][0]["type"] == "Revolution"
     vals = list(rep["dims"].values())
-    assert any(abs(v - 10) < 1e-9 for v in vals) and any(abs(v - 6) < 1e-9 for v in vals)
+    # turned parts are sized by diameter (20, 12) and by section length (20, 30)
+    assert any(abs(v - 20) < 1e-9 for v in vals) and any(abs(v - 12) < 1e-9 for v in vals)
+    assert any(abs(v - 30) < 1e-9 for k, v in rep["dims"].items() if "Section" in k)
     reopen_check(out)
 
 

@@ -6,7 +6,7 @@ Usage: run_all.py [--force] [--only 01,05] [--jobs 2] [--no-robust] [--report-on
 import os, sys, json, glob, subprocess, time, argparse, collections
 from concurrent.futures import ThreadPoolExecutor
 
-ROOT = '/home/claude/step2fcstd'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 STEP = ROOT + '/STEP'
 FCSTD = ROOT + '/FCSTD'
 RES = ROOT + '/eval/results'

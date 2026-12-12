@@ -96,6 +96,7 @@ class Builder:
         self.current = None        # expected body shape so far (our own booleans)
         self.prev_vol = 0.0        # volume of the last good FreeCAD feature
         self.stock_lengths = {}
+        self.stock_range = {}       # axis -> (lo, hi) of the stock pads along it
         self.counters = {}
 
     # ---------------------------------------------------------- helpers
@@ -400,6 +401,8 @@ class Builder:
             len_expr = f"Dims.{len_alias}"
             if f.role == "stock":
                 self.stock_lengths.setdefault(axis, []).append((len_alias, L))
+                r = self.stock_range.get(axis)
+                self.stock_range[axis] = (min(f.lo, r[0]) if r else f.lo, max(f.hi, r[1]) if r else f.hi)
             far_level = ((f"{e_expr} + " if e_expr != "0" else "") + len_expr
                          if f.entry == "lo" else f"{e_expr} - {len_expr}")
             if f.role == "stock" and e_expr != "0" and self.levels.find(axis, far) is None:
@@ -413,6 +416,19 @@ class Builder:
             if far_expr is not None and (e_expr != "0" or far_expr != "0"):
                 a, b = (_strip(e_expr), _strip(far_expr)) if f.entry == "hi" else (_strip(far_expr), _strip(e_expr))
                 formula = a if b == "0" else (f"-({b})" if a == "0" else f"{a} - ({b})")
+            if formula is None and f.role == "pocket" and axis in self.stock_range:
+                # a deep blind pocket over a thin floor (a tray compartment, a cup) is designed by
+                # its floor thickness: the depth follows the stock, so an edit of the stock height
+                # keeps the floor instead of breaking through it
+                s_lo, s_hi = self.stock_range[axis]
+                floor = (far - s_lo) if f.entry == "hi" else (s_hi - far)
+                opp = self.levels.find(axis, s_lo if f.entry == "hi" else s_hi)
+                if opp is not None and 1e-6 < floor < L - 1e-6:
+                    fl = self.dims.add(f"{name}Floor", floor, f"{name} floor thickness under the pocket")
+                    span = (f"{_strip(e_expr)} - ({_strip(opp)})" if opp != "0" else _strip(e_expr)) \
+                        if f.entry == "hi" else \
+                        (f"{_strip(opp)} - ({_strip(e_expr)})" if e_expr != "0" else _strip(opp))
+                    formula = f"{span} - {fl}"
             len_alias = self.dims.add(f"{name}Depth", L, f"{name} depth along {axis}", formula=formula)
             len_expr = f"Dims.{len_alias}"
             self.levels.add(axis, far, f"{e_expr} - {len_expr}" if f.entry == "hi" else

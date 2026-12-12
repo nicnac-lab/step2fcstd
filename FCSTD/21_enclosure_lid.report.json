@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/21_enclosure_lid.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/21_enclosure_lid.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\21_enclosure_lid.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\21_enclosure_lid.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 10805.604419683566,
   "volume_out": 10805.604419683568,
@@ -96,11 +96,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.029,
-    "recognise": 1.239,
-    "build": 1.308,
-    "verify": 2.827,
-    "total": 5.502
+    "load": 0.03,
+    "recognise": 0.949,
+    "build": 1.207,
+    "verify": 1.836,
+    "total": 4.42
   },
   "warnings": [],
   "primary_axis": "Z",

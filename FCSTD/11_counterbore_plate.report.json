@@ -1,7 +1,7 @@
 {
-  "input": "/home/claude/step2fcstd/STEP/11_counterbore_plate.stp",
-  "output": "/home/claude/step2fcstd/FCSTD/11_counterbore_plate.FCStd",
-  "freecad_version": "1.1.3",
+  "input": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\STEP\\11_counterbore_plate.stp",
+  "output": "C:\\Users\\nic\\OneDrive\\Python\\step2fcstd\\FCSTD\\11_counterbore_plate.FCStd",
+  "freecad_version": "1.1.4",
   "status": "ok",
   "volume_ref": 22173.16387193752,
   "volume_out": 22173.163871937515,
@@ -73,11 +73,11 @@
   },
   "flagged": [],
   "timings_s": {
-    "load": 0.015,
-    "recognise": 1.684,
-    "build": 0.579,
-    "verify": 1.774,
-    "total": 4.128
+    "load": 0.022,
+    "recognise": 0.864,
+    "build": 0.565,
+    "verify": 1.604,
+    "total": 3.409
   },
   "warnings": [],
   "primary_axis": "Z",
